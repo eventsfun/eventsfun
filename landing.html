@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- EventsFun | Landing Page | v8.7 22/11/2026: campi aggiuntivi segnati "* Obbligatorio" davvero obbligatori anche per Testo libero, Testo lungo, Scelta singola e Scelta multipla (prima la pagina controllava solo il tipo Numero: l'asterisco compariva ma si poteva inviare senza rispondere). Messaggi: "Compila il campo: ...", "Scegli una risposta per: ...", "Scegli almeno una risposta per: ...". v8.6 22/11/2026: eventi con ritiro: in cima "Prenotazioni fino al [data] · Ritiro entro il [data]" quando l'organizzatore ha indicato l'ultimo giorno di ritiro (letto da events_public, colonna data_fine_ritiro aggiunta il 22/11/2026; senza la colonna resta solo la prima data); dopo la prenotazione niente pulsante "Aggiungi a Google Calendar" (metteva in calendario l'ultimo giorno per prenotare). v8.5 22/11/2026: eventi con ritiro ("Ritirato"): in cima alla pagina, al posto di data e ora dell'evento (che per le prenotazioni di prodotti e' l'ultimo giorno per prenotare, non il giorno del ritiro) compare "Prenotazioni fino al [data]" (o Iscrizioni, Partecipazioni, Registrazioni, secondo la parola scelta); nella scheda Informazioni l'invito in fondo dice "Vuoi prenotare?" ("Vuoi iscriverti?" e cosi' via) invece di "Vuoi partecipare all'evento?". Altri eventi invariati. v8.4 21/11/2026: eventi Agenzia (con lista d'attesa): se restano meno posti di quanti ne chiede il gruppo, la pagina dice "Restano solo N posti disponibili: riduci il numero di persone", come per Base e Pro (prima il gruppo veniva confermato e si superava la capienza). A evento pieno resta la lista d'attesa. I messaggi del modulo (posti rimasti, campi mancanti) ora si vedono sempre: se compaiono fuori dallo schermo la pagina scorre fino a mostrarli (prima, sul telefono, dopo aver toccato Iscriviti in fondo al modulo non si vedeva nulla). v8.3 08/11/2026: titolo dell'evento senza parole spezzate con il trattino (prima "Viz-zolo"): va a capo solo tra parole intere e le righe sono bilanciate. v8.2 07/11/2026: Base e Pro senza lista d'attesa: a evento pieno al posto del modulo compare "Posti esauriti" (anche con "Mostra posti disponibili" spento); se gli ultimi posti finiscono durante la compilazione il modulo lo dice e non salva nulla; con "Capienza per persona" un gruppo piu' grande dei posti rimasti viene fermato con "Restano solo N posti disponibili". Agenzia invariata. B52: l'accompagnatore senza email ora viene salvato (prima il database lo rifiutava e il suo nome andava perso in silenzio). v8.1 05/11/2026: menu a tendina disegnati dalla pagina (con il tema scuro Safari li mostrava bianchi e illeggibili); "Seleziona" senza doppio trattino; data mancante mostrata come "-". v8.0 03/11/2026: le pagine senza data (Punto Info e Agenzia "Solo informazioni") non mostrano la riga di data e ora; con la sola data compare solo la data. v7.9 31/10/2026: titolo della scheda del browser senza doppio trattino. v7.8 28/10/2026: negli eventi con ritiro il messaggio WhatsApp precompilato non cita la data dell'evento (come l'email di conferma). v7.7 28/10/2026: negli eventi con ritiro ("Ritirato") la schermata di ringraziamento non dice piu' "Ci vediamo il [data]" ma rimanda alla scheda Informazioni (o alle indicazioni dell'organizzatore); il pulsante Google Calendar resta. v7.6 28/10/2026: riepilogo delle quantita' scelte nella schermata di ringraziamento; v7.5 campo aggiuntivo "Numero" come tendina 0-50; v7.4 titolo anteprima WhatsApp neutro (senza EventsFun); v7.3 segnaposto email senza indirizzi veri ("La tua email", "Email dell'accompagnatore"); v7.2 Google Calendar legge l'ora scritta in ogni modo (15, 21.30, 15-19); v7.1 richiesta informazioni + pagina sospesa Punto Info scaduto -->
+<!-- EventsFun | Landing Page | v8.8 01/12/2026: sponsor: l'indirizzo del sito scritto senza https:// (es. www.esempio.it) viene completato anche per gli sponsor gia' salvati, prima il link apriva una pagina inesistente; nome e logo messi in sicurezza (esc); uno sponsor senza sito non e' piu' un link vuoto; tolti i doppi trattini nel messaggio di WhatsApp (data tra parentesi) e nei dettagli di Google Calendar. v8.7 22/11/2026: campi aggiuntivi segnati "* Obbligatorio" davvero obbligatori anche per Testo libero, Testo lungo, Scelta singola e Scelta multipla (prima la pagina controllava solo il tipo Numero: l'asterisco compariva ma si poteva inviare senza rispondere). Messaggi: "Compila il campo: ...", "Scegli una risposta per: ...", "Scegli almeno una risposta per: ...". v8.6 22/11/2026: eventi con ritiro: in cima "Prenotazioni fino al [data] · Ritiro entro il [data]" quando l'organizzatore ha indicato l'ultimo giorno di ritiro (letto da events_public, colonna data_fine_ritiro aggiunta il 22/11/2026; senza la colonna resta solo la prima data); dopo la prenotazione niente pulsante "Aggiungi a Google Calendar" (metteva in calendario l'ultimo giorno per prenotare). v8.5 22/11/2026: eventi con ritiro ("Ritirato"): in cima alla pagina, al posto di data e ora dell'evento (che per le prenotazioni di prodotti e' l'ultimo giorno per prenotare, non il giorno del ritiro) compare "Prenotazioni fino al [data]" (o Iscrizioni, Partecipazioni, Registrazioni, secondo la parola scelta); nella scheda Informazioni l'invito in fondo dice "Vuoi prenotare?" ("Vuoi iscriverti?" e cosi' via) invece di "Vuoi partecipare all'evento?". Altri eventi invariati. v8.4 21/11/2026: eventi Agenzia (con lista d'attesa): se restano meno posti di quanti ne chiede il gruppo, la pagina dice "Restano solo N posti disponibili: riduci il numero di persone", come per Base e Pro (prima il gruppo veniva confermato e si superava la capienza). A evento pieno resta la lista d'attesa. I messaggi del modulo (posti rimasti, campi mancanti) ora si vedono sempre: se compaiono fuori dallo schermo la pagina scorre fino a mostrarli (prima, sul telefono, dopo aver toccato Iscriviti in fondo al modulo non si vedeva nulla). v8.3 08/11/2026: titolo dell'evento senza parole spezzate con il trattino (prima "Viz-zolo"): va a capo solo tra parole intere e le righe sono bilanciate. v8.2 07/11/2026: Base e Pro senza lista d'attesa: a evento pieno al posto del modulo compare "Posti esauriti" (anche con "Mostra posti disponibili" spento); se gli ultimi posti finiscono durante la compilazione il modulo lo dice e non salva nulla; con "Capienza per persona" un gruppo piu' grande dei posti rimasti viene fermato con "Restano solo N posti disponibili". Agenzia invariata. B52: l'accompagnatore senza email ora viene salvato (prima il database lo rifiutava e il suo nome andava perso in silenzio). v8.1 05/11/2026: menu a tendina disegnati dalla pagina (con il tema scuro Safari li mostrava bianchi e illeggibili); "Seleziona" senza doppio trattino; data mancante mostrata come "-". v8.0 03/11/2026: le pagine senza data (Punto Info e Agenzia "Solo informazioni") non mostrano la riga di data e ora; con la sola data compare solo la data. v7.9 31/10/2026: titolo della scheda del browser senza doppio trattino. v7.8 28/10/2026: negli eventi con ritiro il messaggio WhatsApp precompilato non cita la data dell'evento (come l'email di conferma). v7.7 28/10/2026: negli eventi con ritiro ("Ritirato") la schermata di ringraziamento non dice piu' "Ci vediamo il [data]" ma rimanda alla scheda Informazioni (o alle indicazioni dell'organizzatore); il pulsante Google Calendar resta. v7.6 28/10/2026: riepilogo delle quantita' scelte nella schermata di ringraziamento; v7.5 campo aggiuntivo "Numero" come tendina 0-50; v7.4 titolo anteprima WhatsApp neutro (senza EventsFun); v7.3 segnaposto email senza indirizzi veri ("La tua email", "Email dell'accompagnatore"); v7.2 Google Calendar legge l'ora scritta in ogni modo (15, 21.30, 15-19); v7.1 richiesta informazioni + pagina sospesa Punto Info scaduto -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
@@ -520,7 +520,7 @@ function buildGCalLink(ev) {
     action: 'TEMPLATE',
     text: ev.nome,
     dates: dates,
-    details: (ev.descrizione || '') + '\n\n' + termWords(ev.terminologia).N + ' gestita con EventsFun -- eventsfun.com',
+    details: (ev.descrizione || '') + '\n\n' + termWords(ev.terminologia).N + ' gestita con EventsFun (eventsfun.com)',
     location: ev.evento_online ? ('Evento online' + (ev.luogo ? ' - ' + ev.luogo : '')) : (ev.luogo || '')
   });
   return 'https://calendar.google.com/calendar/render?' + params.toString();
@@ -545,7 +545,7 @@ function eventPublicUrl(ev) {
 function waShareBtnHtml(ev) {
   var TW = termWords(ev.terminologia);
   var msg = 'Ho appena confermato la mia ' + TW.n + ' a "' + ev.nome + '"'
-    + (ev.data_iso && ev.etichetta_presenza !== 'ritirato' ? ' -- ' + isoToIt(ev.data_iso) : '')
+    + (ev.data_iso && ev.etichetta_presenza !== 'ritirato' ? ' (' + isoToIt(ev.data_iso) + ')' : '')
     + '. ' + TW.imp + ' anche tu: ' + eventPublicUrl(ev);
   var link = 'https://wa.me/?text=' + encodeURIComponent(msg);
   return '<a href="' + link + '" target="_blank" rel="noopener" class="wa-btn">'
@@ -728,6 +728,16 @@ function buildRegFormHtml(closed, TW) {
   return formHtml;
 }
 
+/* v8.8: indirizzo del sito dello sponsor completato con https:// (vale anche per gli sponsor gia' salvati) */
+function sitoSponsor(u) {
+  u = String(u == null ? '' : u).trim();
+  if (!u || u === '#') return '';
+  if (/^https?:\/\//i.test(u)) return u;
+  if (/^\/\//.test(u)) return 'https:' + u;
+  if (/^(javascript|data|vbscript|file):/i.test(u)) return '';
+  return 'https://' + u.replace(/^\/+/, '');
+}
+
 /* Sponsor */
 function buildSponsorsHtml() {
   var sponsors = ev.sponsors || [];
@@ -735,9 +745,12 @@ function buildSponsorsHtml() {
   if (sponsors.length) {
     sponsorsHtml = '<div class="spon-wrap"><div class="spon-title">Con il supporto di</div><div class="spon-list">'
       + sponsors.map(function(s) {
-        return '<a href="' + (s.url || '#') + '" target="_blank" class="spon-item">'
-          + (s.logo ? '<img src="' + s.logo + '" class="spon-logo">' : '')
-          + '<span>' + s.nome + '</span></a>';
+        var sito = sitoSponsor(s.url);
+        var dentro = (s.logo ? '<img src="' + esc(s.logo) + '" class="spon-logo" alt="">' : '')
+          + '<span>' + esc(s.nome) + '</span>';
+        return sito
+          ? '<a href="' + esc(sito) + '" target="_blank" rel="noopener" class="spon-item">' + dentro + '</a>'
+          : '<span class="spon-item">' + dentro + '</span>';
       }).join('')
       + '</div></div>';
   }
