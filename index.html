@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- EventsFun | Sito vetrina | v2.2 16/11/2026: foto di sfondo (generate con AI, file bg-*.webp e bg-*-mobile.webp) in Come funziona, Punto Info, Prenotazioni da ritirare e Newsletter, con i testi sotto i titoli più chiari in quelle sezioni; tutte le emoji sostituite da icone disegnate apposta (linea dorata, uguali su ogni dispositivo), ultima casella di Funzionalità a tutta riga; modulo "Hai domande?" semplificato (un campo "Nome e cognome", in vista solo nome, email e messaggio; telefono, piano e tipo di evento sotto "Aggiungi telefono e dettagli (facoltativo)"), richiede contatti-sito v7; titolo "Come funziona" sostituito da "Metti un QR sulla locandina. Le iscrizioni arrivano da sole." v2.1 16/11/2026: blocco centrale della prima schermata centrato anche su computer (prima spostato a sinistra fino a 100 px) e largo 900 px, così la parola "complicazioni" del titolo non sborda; pulsanti "Prova la demo gratuita" e "Vedi i prezzi" nella prima schermata; "Demo gratuita" dorato nel menu (computer e telefono), "Contatti" come voce normale; nuove etichette "Perfetto per" (Comuni & Pro loco, Associazioni & Parrocchie, Feste & Sagre); Casi d'uso con Agenzie per prime e nuova casella "Comuni, pro loco e associazioni"; titolo prezzi "Quattro piani". v2.0 05/11/2026: menu a tendina del modulo "Hai domande?" disegnati dalla pagina (Safari, su iPhone, iPad e Mac, li mostrava bianchi e illeggibili). v1.9 03/11/2026: Punto Info con pagine anche senza data (casella "Una pagina con tutto", etichetta "Uffici e servizi", frase "Perfetto per") e nuova FAQ "Una pagina del Punto Info deve avere per forza una data?"; link alla nuova guida "Pagina informazioni con QR code" nel fondo pagina. v1.8 28/10/2026: nuova sezione "Prenotazioni da ritirare" dopo il Punto Info, FAQ e link alla guida dedicata. v1.7 04/10/2026: assistenza nelle card (Base, Pro, Punto Info: Assistenza via email; Agenzia: Supporto prioritario), FAQ "Come ottengo assistenza?", tolti i tempi di risposta promessi. v1.6 Punto Info e modulo contatti vero; v1.1 -->
+<!-- EventsFun | Sito vetrina | v2.4 03/12/2026: nuova sezione "Video tutorial" (id video-tutorial) dopo i Casi d'uso: tre video dei Primi passi (Orientarsi nella dashboard, Creare il tuo primo evento, Condividere link e codice QR) con le copertine vere; toccando una scheda il video si apre in una finestra nella pagina (verticale se lo schermo e' piu' alto che largo, orizzontale altrimenti) e si scarica solo allora; si chiude con la X, con Esc o toccando fuori. Tolto il pulsante "Vedi i prezzi" dalla prima schermata (Prezzi resta nel menu e nel fondo pagina). FAQ "Devo avere competenze tecniche": rimando ai video. (v2.3 18/11/2026: simbolo del marchio nel logo del menu e del fondo pagina.) v2.2 16/11/2026: foto di sfondo (generate con AI, file bg-*.webp e bg-*-mobile.webp) in Come funziona, Punto Info, Prenotazioni da ritirare e Newsletter, con i testi sotto i titoli più chiari in quelle sezioni; tutte le emoji sostituite da icone disegnate apposta (linea dorata, uguali su ogni dispositivo), ultima casella di Funzionalità a tutta riga; modulo "Hai domande?" semplificato (un campo "Nome e cognome", in vista solo nome, email e messaggio; telefono, piano e tipo di evento sotto "Aggiungi telefono e dettagli (facoltativo)"), richiede contatti-sito v7; titolo "Come funziona" sostituito da "Metti un QR sulla locandina. Le iscrizioni arrivano da sole." v2.1 16/11/2026: blocco centrale della prima schermata centrato anche su computer (prima spostato a sinistra fino a 100 px) e largo 900 px, così la parola "complicazioni" del titolo non sborda; pulsanti "Prova la demo gratuita" e "Vedi i prezzi" nella prima schermata; "Demo gratuita" dorato nel menu (computer e telefono), "Contatti" come voce normale; nuove etichette "Perfetto per" (Comuni & Pro loco, Associazioni & Parrocchie, Feste & Sagre); Casi d'uso con Agenzie per prime e nuova casella "Comuni, pro loco e associazioni"; titolo prezzi "Quattro piani". v2.0 05/11/2026: menu a tendina del modulo "Hai domande?" disegnati dalla pagina (Safari, su iPhone, iPad e Mac, li mostrava bianchi e illeggibili). v1.9 03/11/2026: Punto Info con pagine anche senza data (casella "Una pagina con tutto", etichetta "Uffici e servizi", frase "Perfetto per") e nuova FAQ "Una pagina del Punto Info deve avere per forza una data?"; link alla nuova guida "Pagina informazioni con QR code" nel fondo pagina. v1.8 28/10/2026: nuova sezione "Prenotazioni da ritirare" dopo il Punto Info, FAQ e link alla guida dedicata. v1.7 04/10/2026: assistenza nelle card (Base, Pro, Punto Info: Assistenza via email; Agenzia: Supporto prioritario), FAQ "Come ottengo assistenza?", tolti i tempi di risposta promessi. v1.6 Punto Info e modulo contatti vero; v1.1 -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
@@ -294,6 +294,40 @@ footer{padding:48px 40px;border-top:1px solid var(--border);position:relative;z-
 
 }
 
+/* ── VIDEO TUTORIAL (v2.4) ── */
+.vtut{padding:100px 40px;position:relative;z-index:1;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);scroll-margin-top:68px}
+.vtut-inner{max-width:1040px;margin:0 auto}
+.vtut-header{text-align:center;margin-bottom:52px}
+.vtut-header .section-sub{margin:0 auto;max-width:560px}
+.vtut-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.vtut-card{display:flex;flex-direction:column;text-align:left;background:var(--bg3);border:1px solid var(--border);border-radius:18px;overflow:hidden;padding:0;cursor:pointer;font-family:inherit;color:inherit;transition:transform .3s,border-color .3s}
+.vtut-card:hover{transform:translateY(-4px);border-color:rgba(201,169,110,0.35)}
+.vtut-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.vtut-thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#0d0d0d;border-bottom:1px solid rgba(255,255,255,0.06)}
+.vtut-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.vtut-play{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:rgba(10,10,10,0.78);border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.vtut-card:hover .vtut-play{transform:scale(1.08)}
+.vtut-body{display:block;padding:20px 22px 24px}
+.vtut-title{display:block;font-family:'Syne',sans-serif;font-size:17px;font-weight:700;letter-spacing:-.3px;line-height:1.3;color:var(--text)}
+.vtut-dur{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:var(--gold);letter-spacing:.3px}
+.vtut-desc{display:block;margin-top:8px;font-size:14px;line-height:1.6;color:var(--text-muted);font-weight:300}
+.vtut-more{text-align:center;margin:40px auto 0;max-width:640px;font-size:15px;line-height:1.7;color:var(--text-muted);font-weight:300}
+.vtut-ov{position:fixed;inset:0;z-index:300;background:rgba(5,5,5,0.92);display:none;align-items:center;justify-content:center;padding:56px 16px 20px}
+.vtut-ov.open{display:flex}
+.vtut-box{position:relative;display:flex;flex-direction:column;align-items:center;max-width:100%;max-height:100%}
+.vtut-box video{display:block;background:#000;border-radius:12px;border:1px solid rgba(201,169,110,0.35);max-width:100%;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px)}
+.vtut-box video.h{width:min(1100px,92vw);aspect-ratio:16/9;height:auto}
+.vtut-box video.v{height:min(calc(100vh - 110px),calc((100vw - 32px) * 16 / 9));height:min(calc(100dvh - 110px),calc((100vw - 32px) * 16 / 9));aspect-ratio:9/16;width:auto}
+.vtut-cap{margin-top:12px;font-size:14px;color:var(--text-muted);text-align:center}
+.vtut-x{position:fixed;top:12px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:rgba(20,20,20,0.9);color:var(--text);font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.vtut-x:hover{border-color:var(--gold);color:var(--gold)}
+.vtut-x:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body.vtut-lock{overflow:hidden}
+@media(max-width:900px){
+  .vtut{padding:70px 20px}
+  .vtut-grid{grid-template-columns:1fr;max-width:460px;margin:0 auto}
+}
+
 /* ── DEMO CTA ── */
 .demo-cta{padding:80px 40px;position:relative;z-index:1;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden}
 .demo-cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 120% at 50% 100%,rgba(201,169,110,0.07),transparent 60%);pointer-events:none}
@@ -439,7 +473,6 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
       <p class="hero-sub">Crea la pagina del tuo evento in pochi minuti. Raggiungi i partecipanti come vuoi - QR code sulla locandina, link sui social, bottone sul sito, o direttamente nella tua newsletter.</p>
       <div class="hero-ctas">
         <a href="demo.html" class="btn-primary">Prova la demo gratuita →</a>
-        <a href="#prezzi" class="btn-secondary">Vedi i prezzi</a>
       </div>
       <p style="font-size:13px;color:var(--text-dim);margin:0 auto;max-width:560px">I dati dei tuoi iscritti restano solo tuoi. Nessun marketplace, nessun intermediario. <a href="#tuoi-dati" style="color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,169,110,0.4);padding-bottom:1px">Scopri perché &darr;</a></p>
 
@@ -878,6 +911,36 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
 
 <!-- USE CASES -->
 
+<!-- VIDEO TUTORIAL (v2.4) -->
+<section class="vtut" id="video-tutorial">
+  <div class="vtut-inner">
+    <div class="vtut-header fade-up">
+      <div class="section-label">Video tutorial</div>
+      <h2 class="section-title">Non sei mai da solo.<br>Ti accompagniamo passo passo.</h2>
+      <p class="section-sub">Brevi video con la voce e le scritte, girati sul programma vero: guardi come si fa e lo rifai. Sul telefono li vedi in verticale, sul computer in orizzontale.</p>
+    </div>
+    <div class="vtut-grid fade-up" style="transition-delay:.1s">
+      <button type="button" class="vtut-card" data-vtut="orientarsi-dashboard" data-tit="Orientarsi nella dashboard" aria-label="Guarda il video: Orientarsi nella dashboard, 1:52">
+        <span class="vtut-thumb"><img src="video/orientarsi-dashboard-orizzontale.jpg" alt="" loading="lazy" width="960" height="540"><span class="vtut-play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="#F5F0E8"/></svg></span></span>
+        <span class="vtut-body"><span class="vtut-title">Orientarsi nella dashboard</span><span class="vtut-dur">Video &middot; 1:52</span><span class="vtut-desc">Dove trovi tutto e come leggere la pagina del tuo evento.</span></span>
+      </button>
+      <button type="button" class="vtut-card" data-vtut="crea-evento" data-tit="Creare il tuo primo evento" aria-label="Guarda il video: Creare il tuo primo evento, 1:36">
+        <span class="vtut-thumb"><img src="video/crea-evento-orizzontale.jpg" alt="" loading="lazy" width="960" height="540"><span class="vtut-play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="#F5F0E8"/></svg></span></span>
+        <span class="vtut-body"><span class="vtut-title">Creare il tuo primo evento</span><span class="vtut-dur">Video &middot; 1:36</span><span class="vtut-desc">Dal modulo alla pagina pronta, in pochi minuti.</span></span>
+      </button>
+      <button type="button" class="vtut-card" data-vtut="condividere-link-qr" data-tit="Condividere link e codice QR" aria-label="Guarda il video: Condividere link e codice QR, 1:08">
+        <span class="vtut-thumb"><img src="video/condividere-link-qr-orizzontale.jpg" alt="" loading="lazy" width="960" height="540"><span class="vtut-play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="#F5F0E8"/></svg></span></span>
+        <span class="vtut-body"><span class="vtut-title">Condividere link e codice QR</span><span class="vtut-dur">Video &middot; 1:08</span><span class="vtut-desc">Locandina, social, WhatsApp: come far arrivare le iscrizioni.</span></span>
+      </button>
+    </div>
+    <p class="vtut-more fade-up">E non finisce qui: con l'acquisto trovi nella guida un video per ogni funzione, dal modulo di iscrizione all'aspetto della pagina, dalle prenotazioni di prodotti ai campi aggiuntivi.</p>
+  </div>
+</section>
+<div class="vtut-ov" id="vtutOv" role="dialog" aria-modal="true" aria-label="Video tutorial">
+  <button type="button" class="vtut-x" id="vtutX" aria-label="Chiudi il video">&times;</button>
+  <div class="vtut-box"><video id="vtutVideo" controls playsinline preload="none"></video><div class="vtut-cap" id="vtutCap"></div></div>
+</div>
+
 <!-- PUNTO INFO (v1.6) -->
 <section class="pinfo has-photo" id="punto-info">
   <div class="sec-photo bg-info" aria-hidden="true"></div>
@@ -1294,7 +1357,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
           <span>Devo avere competenze tecniche per usare EventsFun?</span>
           <span class="faq-icon">+</span>
         </button>
-        <div class="faq-a">No, nessuna. Se sai usare un form online, sai usare EventsFun. Compili i dettagli dell'evento, scarichi il QR e lo metti sulla locandina. Il resto avviene in automatico.</div>
+        <div class="faq-a">No, nessuna. Se sai usare un form online, sai usare EventsFun. Compili i dettagli dell'evento, scarichi il QR e lo metti sulla locandina. Il resto avviene in automatico. E per ogni passaggio c'è un breve video che ti mostra come si fa: <a href="#video-tutorial" style="color:var(--gold);text-decoration:underline">guarda i primi video</a>.</div>
       </div>
 
       <div class="faq-item">
@@ -1580,6 +1643,40 @@ window.addEventListener('load', checkFade);
 checkFade();
 
 // FAQ accordion
+// ---------- Video tutorial (v2.4): il video si apre in una finestra nella pagina e si scarica solo quando si tocca la scheda ----------
+(function(){
+  var ov = document.getElementById('vtutOv'), vid = document.getElementById('vtutVideo'), cap = document.getElementById('vtutCap'), xb = document.getElementById('vtutX');
+  if (!ov || !vid) return;
+  var ultimo = null;
+  function apri(card){
+    var k = card.getAttribute('data-vtut');
+    var v = window.innerHeight > window.innerWidth;
+    var f = v ? 'verticale' : 'orizzontale';
+    ultimo = card;
+    vid.className = v ? 'v' : 'h';
+    vid.setAttribute('poster', 'video/' + k + '-' + f + '.jpg');
+    vid.src = 'video/' + k + '-' + f + '.mp4';
+    cap.textContent = card.getAttribute('data-tit') || '';
+    ov.classList.add('open');
+    document.body.classList.add('vtut-lock');
+    try { xb.focus({preventScroll:true}); } catch (e) { xb.focus(); }
+    var p = vid.play(); if (p && p.catch) p.catch(function(){});
+  }
+  function chiudi(){
+    if (!ov.classList.contains('open')) return;
+    try { vid.pause(); } catch (e) {}
+    vid.removeAttribute('src'); vid.removeAttribute('poster');
+    try { vid.load(); } catch (e) {}
+    ov.classList.remove('open');
+    document.body.classList.remove('vtut-lock');
+    if (ultimo) { try { ultimo.focus({preventScroll:true}); } catch (e) {} }
+  }
+  var cards = document.querySelectorAll('[data-vtut]');
+  for (var i = 0; i < cards.length; i++) cards[i].addEventListener('click', function(){ apri(this); });
+  xb.addEventListener('click', chiudi);
+  ov.addEventListener('click', function(e){ if (e.target === ov) chiudi(); });
+  document.addEventListener('keydown', function(e){ if ((e.key === 'Escape' || e.key === 'Esc') && ov.classList.contains('open')) chiudi(); });
+})();
 function toggleFaq(btn){
   var answer = btn.nextElementSibling;
   var isOpen = btn.classList.contains('open');
@@ -1730,7 +1827,7 @@ document.addEventListener('click', function(e) {
 </script>
 
 <!-- VERSION BADGE -->
-<div style="position:fixed;bottom:6px;right:8px;font-size:9px;color:rgba(255,255,255,0.18);font-family:monospace;z-index:9999;pointer-events:none">v2.2</div>
+<div style="position:fixed;bottom:6px;right:8px;font-size:9px;color:rgba(255,255,255,0.18);font-family:monospace;z-index:9999;pointer-events:none">v2.4</div>
 <script src="/misura.js" defer></script>
 </body>
 </html>
