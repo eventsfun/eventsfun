@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- EventsFun | Base Dashboard | v7.9 22/11/2026: campi aggiuntivi: una domanda gia' salvata tiene il suo codice anche se dalle Impostazioni ne cambi il testo, cosi' le risposte gia' arrivate restano collegate e si vedono ancora nella tabella, nel CSV e nelle card (prima, cambiando il testo, la domanda diventava nuova e le risposte vecchie sparivano). Due domande con lo stesso testo non si sovrappongono piu' (la seconda riceve un codice suo). v7.8 22/11/2026: prenotazioni di prodotti ("Ritirato"): la data dell'evento si chiama "Ultimo giorno per prenotare", l'ora non serve (si nasconde e non si salva), nella sezione "Presenza o ritiro" le due date stanno insieme ("Ultimo giorno per prenotare", lo stesso valore della data in cima al modulo, e "Ultimo giorno di ritiro"); in cima alla dashboard "Prenotazioni fino al [data]" al posto di data e ora. v7.7 22/11/2026: nei giorni fra la chiusura delle prenotazioni e l'ultimo giorno di ritiro non compare piu' la nota "Con Cambia stato chiudi o riapri la pagina" (la pagina pubblica e' gia' chiusa dalla data). Stesso comportamento della dashboard Agenzia v9.5. v7.6 22/11/2026: eventi con ritiro ("Ritirato") con l'ultimo giorno di ritiro dopo la data dell'evento: dal giorno dopo la data (la pagina pubblica non accetta piu' prenotazioni) fino all'ultimo giorno di ritiro lo stato non dice piu' "Iscrizioni aperte" ma "Prenotazioni chiuse" (o Iscrizioni, Partecipazioni, Registrazioni, secondo la parola scelta), e in cima compare il riquadro "Prenotazioni chiuse: puoi segnare i ritiri fino al [giorno] con il pulsante Ritiri". Dopo l'ultimo giorno di ritiro: "Evento concluso" come prima. Nient'altro cambiato. v7.5 22/11/2026: link ai video tutorial della guida: finche' non c'e' nessun evento, sotto l'intestazione il pulsante "Guarda il video: crea il tuo primo evento" (sul telefono sotto "Crea evento"); nell'avviso "Hai bisogno di aiuto per iniziare?" il pulsante "Guarda i video". La guida si apre come con il pulsante Guida (scheda nuova sul computer). v7.4 22/11/2026: scanner QR: quando segna una persona presente, l'elenco Presenze si aggiorna subito (prima accanto al nome restava "Segna presente" anche dopo aver chiuso lo scanner, e toccarlo toglieva la presenza appena segnata); nel riquadro verde "1 adulto" e "1 bambino" al singolare. v7.3 14/11/2026: campi aggiuntivi utilizzabili su ogni dispositivo: la domanda occupa una riga intera (sui telefoni era schiacciata e non si poteva scrivere), pulsante "* Obbligatorio", con Scelta singola e Scelta multipla compare subito la casella della prima opzione, al salvataggio un messaggio chiaro se manca la domanda o le opzioni (prima il campo veniva scartato o salvato vuoto senza avvisare). v7.2 07/11/2026: nota "Evento al completo" sotto lo stato quando i posti sono finiti (Base e Pro non hanno la lista d'attesa: la pagina pubblica ferma le iscrizioni). v7.1 07/11/2026: posti rimasti e posti disponibili calcolati con la stessa regola della pagina pubblica (chi e' in lista d'attesa non conta; con "Capienza per persona" contano adulti e bambini; mai sotto zero). v7.0 05/11/2026: menu a tendina disegnati dalla pagina (Safari, su iPhone, iPad e Mac, li mostrava bianchi e illeggibili sui fondi scuri); "Seleziona" senza doppio trattino; caselle vuote con "-" al posto di "--" o della lineetta lunga. v6.9 03/11/2026: aggiornamento automatico ogni 20 secondi anche nella sezione "Richieste di contatto" (nuove richieste e modifiche da un altro dispositivo, riga "Aggiornamento automatico attivo"); in caso di errore "Caricamento non riuscito" invece di "--". v6.8 03/11/2026: avvisi in basso che vanno a capo sui telefoni invece di uscire dallo schermo; nel modulo dell'evento e nelle impostazioni l'interruttore "Mostra data e ora nella pagina" e' visibile ma bloccato acceso, con la nota che le pagine senza data sono disponibili con Punto Info e Agenzia (link al sito); data obbligatoria anche nelle impostazioni; messaggio del database leggibile. v6.7 31/10/2026: messaggio di benvenuto con il testo "Benvenuto su EventsFun!" e solo la prima volta su ogni dispositivo (poi resta l'avviso per rivederlo); titolo della pagina senza doppio trattino. v6.6 31/10/2026: schermata "Account sospeso" per gli account messi in pausa o bloccati dal gestionale. v6.5 28/10/2026: nuovo tipo di campo aggiuntivo "Numero" (tendina 0-50) con riga Totali in tabella e nel CSV; scelta per evento "Presente" o "Ritirato" con ultimo giorno di ritiro facoltativo e card "Ritirati". v6.3 14/10/2026: pulsante "Copia link" nella finestra del QR Code. v6.2 04/10/2026: voce Assistenza accanto a Guida (apre il modulo della guida). Base: v6.0 Supabase, segnalino v6.1 -->
+<!-- EventsFun | Base Dashboard | v8.0 06/12/2026: nota sotto "Quando inviare il link agli iscritti" piu' precisa: dice che con "Solo nel promemoria" chi si iscrive dopo l'ultimo promemoria trova il link nell'email di conferma e che, se il link si aggiunge o si cambia quando ci sono gia' iscritti, loro lo ricevono solo con i promemoria (se scelti) e per mandarlo subito si usa "Invia link" (prima diceva che veniva inviato automaticamente agli iscritti); nel punto di domanda del link "aggiungerlo dopo dalle Impostazioni". Tolti i doppi trattini visibili rimasti (dashboard senza eventi, benvenuto, Evento online, titolo delle Presenze).  v7.9 22/11/2026: campi aggiuntivi: una domanda gia' salvata tiene il suo codice anche se dalle Impostazioni ne cambi il testo, cosi' le risposte gia' arrivate restano collegate e si vedono ancora nella tabella, nel CSV e nelle card (prima, cambiando il testo, la domanda diventava nuova e le risposte vecchie sparivano). Due domande con lo stesso testo non si sovrappongono piu' (la seconda riceve un codice suo). v7.8 22/11/2026: prenotazioni di prodotti ("Ritirato"): la data dell'evento si chiama "Ultimo giorno per prenotare", l'ora non serve (si nasconde e non si salva), nella sezione "Presenza o ritiro" le due date stanno insieme ("Ultimo giorno per prenotare", lo stesso valore della data in cima al modulo, e "Ultimo giorno di ritiro"); in cima alla dashboard "Prenotazioni fino al [data]" al posto di data e ora. v7.7 22/11/2026: nei giorni fra la chiusura delle prenotazioni e l'ultimo giorno di ritiro non compare piu' la nota "Con Cambia stato chiudi o riapri la pagina" (la pagina pubblica e' gia' chiusa dalla data). Stesso comportamento della dashboard Agenzia v9.5. v7.6 22/11/2026: eventi con ritiro ("Ritirato") con l'ultimo giorno di ritiro dopo la data dell'evento: dal giorno dopo la data (la pagina pubblica non accetta piu' prenotazioni) fino all'ultimo giorno di ritiro lo stato non dice piu' "Iscrizioni aperte" ma "Prenotazioni chiuse" (o Iscrizioni, Partecipazioni, Registrazioni, secondo la parola scelta), e in cima compare il riquadro "Prenotazioni chiuse: puoi segnare i ritiri fino al [giorno] con il pulsante Ritiri". Dopo l'ultimo giorno di ritiro: "Evento concluso" come prima. Nient'altro cambiato. v7.5 22/11/2026: link ai video tutorial della guida: finche' non c'e' nessun evento, sotto l'intestazione il pulsante "Guarda il video: crea il tuo primo evento" (sul telefono sotto "Crea evento"); nell'avviso "Hai bisogno di aiuto per iniziare?" il pulsante "Guarda i video". La guida si apre come con il pulsante Guida (scheda nuova sul computer). v7.4 22/11/2026: scanner QR: quando segna una persona presente, l'elenco Presenze si aggiorna subito (prima accanto al nome restava "Segna presente" anche dopo aver chiuso lo scanner, e toccarlo toglieva la presenza appena segnata); nel riquadro verde "1 adulto" e "1 bambino" al singolare. v7.3 14/11/2026: campi aggiuntivi utilizzabili su ogni dispositivo: la domanda occupa una riga intera (sui telefoni era schiacciata e non si poteva scrivere), pulsante "* Obbligatorio", con Scelta singola e Scelta multipla compare subito la casella della prima opzione, al salvataggio un messaggio chiaro se manca la domanda o le opzioni (prima il campo veniva scartato o salvato vuoto senza avvisare). v7.2 07/11/2026: nota "Evento al completo" sotto lo stato quando i posti sono finiti (Base e Pro non hanno la lista d'attesa: la pagina pubblica ferma le iscrizioni). v7.1 07/11/2026: posti rimasti e posti disponibili calcolati con la stessa regola della pagina pubblica (chi e' in lista d'attesa non conta; con "Capienza per persona" contano adulti e bambini; mai sotto zero). v7.0 05/11/2026: menu a tendina disegnati dalla pagina (Safari, su iPhone, iPad e Mac, li mostrava bianchi e illeggibili sui fondi scuri); "Seleziona" senza doppio trattino; caselle vuote con "-" al posto di "--" o della lineetta lunga. v6.9 03/11/2026: aggiornamento automatico ogni 20 secondi anche nella sezione "Richieste di contatto" (nuove richieste e modifiche da un altro dispositivo, riga "Aggiornamento automatico attivo"); in caso di errore "Caricamento non riuscito" invece di "--". v6.8 03/11/2026: avvisi in basso che vanno a capo sui telefoni invece di uscire dallo schermo; nel modulo dell'evento e nelle impostazioni l'interruttore "Mostra data e ora nella pagina" e' visibile ma bloccato acceso, con la nota che le pagine senza data sono disponibili con Punto Info e Agenzia (link al sito); data obbligatoria anche nelle impostazioni; messaggio del database leggibile. v6.7 31/10/2026: messaggio di benvenuto con il testo "Benvenuto su EventsFun!" e solo la prima volta su ogni dispositivo (poi resta l'avviso per rivederlo); titolo della pagina senza doppio trattino. v6.6 31/10/2026: schermata "Account sospeso" per gli account messi in pausa o bloccati dal gestionale. v6.5 28/10/2026: nuovo tipo di campo aggiuntivo "Numero" (tendina 0-50) con riga Totali in tabella e nel CSV; scelta per evento "Presente" o "Ritirato" con ultimo giorno di ritiro facoltativo e card "Ritirati". v6.3 14/10/2026: pulsante "Copia link" nella finestra del QR Code. v6.2 04/10/2026: voce Assistenza accanto a Guida (apre il modulo della guida). Base: v6.0 Supabase, segnalino v6.1 -->
 <html lang="it">
 <head>
 <!-- EVENTSFUN-BUILD-205149-pro -->
@@ -339,7 +339,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     <div class="dash-header">
       <div class="dash-header-left">
         <h1 id="dash-title">Dashboard Base</h1>
-        <p id="dash-sub">Nessun evento creato -- clicca su "Crea evento" per iniziare</p>
+        <p id="dash-sub">Nessun evento creato: clicca su "Crea evento" per iniziare</p>
       </div>
       <div class="dash-btns">
         <button class="btn-sm btn-sm-green" id="btnAddReg" onclick="openAddReg()" style="display:none">+ Aggiungi iscritto</button>
@@ -462,7 +462,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
         </div>
         <div style="display:flex;align-items:flex-start;gap:14px">
           <div style="width:36px;height:36px;border-radius:50%;background:rgba(201,169,110,0.15);border:1px solid rgba(201,169,110,0.3);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">👥</div>
-          <div><div style="font-weight:700;font-size:14px;margin-bottom:3px">Gestisci gli iscritti</div><div style="font-size:13px;color:var(--text-muted);line-height:1.5">Visualizza gli iscritti e segna le presenze -- tutto da qui.</div></div>
+          <div><div style="font-weight:700;font-size:14px;margin-bottom:3px">Gestisci gli iscritti</div><div style="font-size:13px;color:var(--text-muted);line-height:1.5">Visualizza gli iscritti e segna le presenze, tutto da qui.</div></div>
         </div>
       </div>
       <button onclick="obStep(3)" style="width:100%;padding:14px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#0A0A0A;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer">Ho capito, creo il mio evento →</button>
@@ -519,7 +519,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     <div class="opt-row" style="border-top:1px solid var(--border2);border-bottom:none;padding-top:14px;margin-bottom:6px">
       <div>
         <div class="opt-lbl">Evento online</div>
-        <div class="opt-sub">Webinar o videoconferenza -- nessun luogo fisico, il link arriva via email</div>
+        <div class="opt-sub">Webinar o videoconferenza: nessun luogo fisico, il link arriva via email</div>
       </div>
       <div class="tog" id="otog_online" onclick="otog('online')"><div class="tog-dot"></div></div>
     </div>
@@ -527,7 +527,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     <div id="o_online_fields" style="display:none">
       <div class="mf">
         <label>Link di partecipazione <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-dim)">(opzionale)</span>
-          <span class="tip"><span class="tip-icon" tabindex="0">?</span><span class="tip-box">Il link per collegarsi (Zoom, Meet, Teams...). Non viene mostrato nella pagina pubblica: arriva via email solo agli iscritti, come comunicazione di servizio. Puoi lasciarlo vuoto ora e inviarlo in seguito dalla scheda evento.</span></span>
+          <span class="tip"><span class="tip-icon" tabindex="0">?</span><span class="tip-box">Il link per collegarsi (Zoom, Meet, Teams...). Non viene mostrato nella pagina pubblica: arriva via email solo agli iscritti, come comunicazione di servizio. Puoi lasciarlo vuoto ora e aggiungerlo dopo dalle Impostazioni.</span></span>
         </label>
         <input id="ev_link_part" placeholder="Es. https://zoom.us/j/123456789">
       </div>
@@ -540,7 +540,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
         </select>
       </div>
       <div style="background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.2);border-radius:8px;padding:10px 13px;font-size:12px;color:var(--text-muted);line-height:1.5">
-        Una volta inserito il link, viene inviato automaticamente agli iscritti secondo l'opzione qui sopra. Puoi comunque inviarlo o reinviarlo a mano in qualsiasi momento con il pulsante "📧 Invia link" nella dashboard.
+        Il link parte da solo con le email scelte qui sopra (con "Solo nel promemoria", chi si iscrive dopo l'ultimo promemoria lo trova nell'email di conferma). Se lo aggiungi o lo cambi quando ci sono gi&agrave; iscritti, loro lo ricevono solo con i promemoria, se li hai scelti: per mandarlo subito a tutti usa il pulsante "📧 Invia link" nella dashboard.
       </div>
     </div>
     <div class="mf"><label>Descrizione</label><textarea id="ev_desc" placeholder="Descrivi il tuo evento..."></textarea></div>
@@ -778,7 +778,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     <div class="opt-row" style="border-top:1px solid var(--border2);border-bottom:none;padding-top:14px;margin-bottom:6px">
       <div>
         <div class="opt-lbl">Evento online</div>
-        <div class="opt-sub">Webinar o videoconferenza -- nessun luogo fisico, il link arriva via email</div>
+        <div class="opt-sub">Webinar o videoconferenza: nessun luogo fisico, il link arriva via email</div>
       </div>
       <div class="tog" id="stog_online" onclick="stog('online')"><div class="tog-dot"></div></div>
     </div>
@@ -799,7 +799,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
         </select>
       </div>
       <div style="background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.2);border-radius:8px;padding:10px 13px;font-size:12px;color:var(--text-muted);line-height:1.5">
-        Una volta inserito il link, viene inviato automaticamente agli iscritti secondo l'opzione qui sopra. Puoi comunque inviarlo o reinviarlo a mano in qualsiasi momento con il pulsante "📧 Invia link" nella dashboard.
+        Il link parte da solo con le email scelte qui sopra (con "Solo nel promemoria", chi si iscrive dopo l'ultimo promemoria lo trova nell'email di conferma). Se lo aggiungi o lo cambi quando ci sono gi&agrave; iscritti, loro lo ricevono solo con i promemoria, se li hai scelti: per mandarlo subito a tutti usa il pulsante "📧 Invia link" nella dashboard.
       </div>
     </div>
     <div class="mf"><label>Descrizione</label><textarea id="se_desc"></textarea></div>
@@ -1423,7 +1423,7 @@ function renderDash() {
   document.getElementById('dash-title').textContent = ev ? ev.nome : 'Dashboard Base';
   document.getElementById('dash-sub').textContent = ev
     ? (dataEvTesto(ev) + (ev.luogo ? ' · ' + ev.luogo : '') + (ev.etichetta_presenza === 'ritirato' && ev.data_fine_ritiro ? ' · Ritiro entro il ' + isoToIt(ev.data_fine_ritiro) : ''))
-    : 'Nessun evento creato -- clicca su "Crea evento" per iniziare';
+    : 'Nessun evento creato: clicca su "Crea evento" per iniziare';
 
   /* v7.5: video "crea il tuo primo evento" finche' non c'e' nessun evento */
   setDisp('vtPrimo', hasEv ? 'none' : 'block');
@@ -2102,7 +2102,7 @@ function renderPresenze() {
   var ptl = document.getElementById('presTitle'); if (ptl) ptl.textContent = pt.vista;
   document.getElementById('presPres').textContent = presenti + ' ' + pt.okPl;
   document.getElementById('presAss').textContent = (regs.length - presenti) + ' ' + pt.noPl;
-  document.getElementById('presSub').textContent = ev.nome + ' -- ' + regs.length + ' ' + pt.tot;
+  document.getElementById('presSub').textContent = ev.nome + ' · ' + regs.length + ' ' + pt.tot;
   // Mostra pulsante scanner solo se opt_qr_checkin attivo
   var scanBtn = document.getElementById('btnQrScanner');
   if (scanBtn) scanBtn.style.display = (ev.opt_qr_checkin && !isClosedPres(ev)) ? 'inline-block' : 'none';
@@ -3438,6 +3438,6 @@ applyOpts = function(ev) {
 })();
 </script>
 
-<div style="position:fixed;bottom:6px;right:8px;font-size:9px;color:rgba(255,255,255,0.18);font-family:monospace;z-index:9999;pointer-events:none">v7.9 base</div>
+<div style="position:fixed;bottom:6px;right:8px;font-size:9px;color:rgba(255,255,255,0.18);font-family:monospace;z-index:9999;pointer-events:none">v8.0 base</div>
 </body>
 </html>
