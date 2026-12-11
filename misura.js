@@ -1,4 +1,6 @@
-/* EventsFun - misurazione anonima delle visite (misura.js v1)
+/* EventsFun - misurazione anonima delle visite (misura.js v2)
+   v2 11/12/2026: nuova pagina "agenzie" (agenzie-eventi.html): agenzie_vista (con dettaglio da_home se si arriva dai link
+   della home, ?via=home), clic_demo e clic_acquisto anche da li'. Nient'altro cambiato.
    Nessun cookie, nessun identificativo, nessun testo digitato dai visitatori.
    Invia solo: pagina, passaggio, etichetta ?src=, provenienza generica, mobile/desktop, dettaglio (es. piano cliccato).
    Rispetta Do Not Track e Global Privacy Control. Mai usata su landing.html, dashboard e area personale. */
@@ -39,6 +41,7 @@
   function paginaCorrente() {
     var p = window.location.pathname || '/';
     if (/\/demo\.html$/.test(p)) return 'demo';
+    if (/\/agenzie-eventi\.html$/.test(p)) return 'agenzie';
     if (/^\/guide(\/|$)/.test(p) || /\/alternativa-a-eventbrite\.html$/.test(p)) return 'guide';
     if (p === '/' || /\/index\.html$/.test(p)) return 'home';
     return null;
@@ -164,11 +167,11 @@
       invia('clic_invito', el.getAttribute('data-ef-pacchetti') || 'link');
       return;
     }
-    if (/buy\.stripe\.com/.test(href) && PAGINA === 'home') {
+    if (/buy\.stripe\.com/.test(href) && (PAGINA === 'home' || PAGINA === 'agenzie')) {
       invia('clic_acquisto', pianoDa(href));
       return;
     }
-    if (/(^|\/)demo\.html(\?|#|$)/.test(href) && (PAGINA === 'home' || PAGINA === 'guide')) {
+    if (/(^|\/)demo\.html(\?|#|$)/.test(href) && (PAGINA === 'home' || PAGINA === 'guide' || PAGINA === 'agenzie')) {
       invia('clic_demo', null);
     }
   }
@@ -196,6 +199,7 @@
       if (PAGINA === 'home') invia('home_vista', param('via') === 'demo' ? 'da_demo' : null);
       else if (PAGINA === 'demo') invia('demo_aperta', null);
       else if (PAGINA === 'guide') invia('guida_vista', null);
+      else if (PAGINA === 'agenzie') invia('agenzie_vista', param('via') === 'home' ? 'da_home' : null);
     } catch (e) {}
   }
 
