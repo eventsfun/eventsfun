@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- EventsFun | Area Personale | v4.8 31/10/2026: titolo della pagina senza doppio trattino. v4.7 31/10/2026: i pacchetti messi in pausa o bloccati dal gestionale compaiono come "Sospeso", senza accesso alla dashboard; v4.6 meta noindex (pagina privata); v4.5 disdetta programmata dal portale Stripe (stato "Disdetta programmata" con data di fine), letta da orders.subscription_cancel_at scritta da stripe-webhook v13 (base: v4.4 regola di fine abbonamento Agenzia + stato pagamento non riuscito + collegamento ai dettagli (base: v4.3 Supabase Auth, Punto Info, avviso dopo il pagamento, recupero password, data di rinnovo solo se futura) -->
+<!-- EventsFun | Area Personale | v4.9 15/12/2026: occhiolino nei campi password (accesso e cambio password) per vedere o nascondere quello che si scrive. v4.8 31/10/2026: titolo della pagina senza doppio trattino. v4.7 31/10/2026: i pacchetti messi in pausa o bloccati dal gestionale compaiono come "Sospeso", senza accesso alla dashboard; v4.6 meta noindex (pagina privata); v4.5 disdetta programmata dal portale Stripe (stato "Disdetta programmata" con data di fine), letta da orders.subscription_cancel_at scritta da stripe-webhook v13 (base: v4.4 regola di fine abbonamento Agenzia + stato pagamento non riuscito + collegamento ai dettagli (base: v4.3 Supabase Auth, Punto Info, avviso dopo il pagamento, recupero password, data di rinnovo solo se futura) -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
@@ -105,6 +105,14 @@ body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);min
 .btn-account:hover{border-color:rgba(201,169,110,0.4);color:var(--gold)}
 .acc-section-title{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);margin:18px 0 10px}
 @media(max-width:520px){.pkg-grid{grid-template-columns:1fr}}
+
+/* occhiolino per mostrare o nascondere la password */
+.pwd-wrap{position:relative;display:block;width:100%}
+.pwd-wrap input{width:100%;padding-right:48px !important}
+.pwd-eye{position:absolute;top:50%;right:4px;transform:translateY(-50%);width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:none;border:none;border-radius:6px;color:var(--text-dim);cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+.pwd-eye:hover,.pwd-eye:focus-visible{color:var(--gold)}
+.pwd-eye:focus-visible{outline:2px solid rgba(201,169,110,0.5);outline-offset:-2px}
+.pwd-eye svg{width:20px;height:20px;pointer-events:none}
 </style>
 </head>
 <body>
@@ -658,6 +666,32 @@ function doLogout(){
   if(at&&em){accessToken=at;currentEmail=em;document.getElementById('loginCard').style.display='none';}
   updateBuyNotice();
   if(at&&em){loadDashboards();}
+})();
+</script>
+<script>
+/* Occhiolino sui campi password: tocca per vedere quello che stai scrivendo, tocca di nuovo per nasconderlo */
+(function(){
+  var OCCHIO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var CHIUSO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-7 0-11-7-11-7a18.5 18.5 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.1 9.1 0 0 1 12 4c7 0 11 7 11 7a18.6 18.6 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+  function aggiungi(inp){
+    if(!inp||inp.getAttribute('data-occhio'))return;
+    inp.setAttribute('data-occhio','1');
+    var w=document.createElement('span');w.className='pwd-wrap';
+    inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
+    var b=document.createElement('button');b.type='button';b.className='pwd-eye';
+    function stato(vis){b.innerHTML=vis?CHIUSO:OCCHIO;b.setAttribute('aria-label',vis?'Nascondi password':'Mostra password');b.setAttribute('aria-pressed',vis?'true':'false');b.title=vis?'Nascondi password':'Mostra password';}
+    stato(false);
+    b.addEventListener('mousedown',function(e){e.preventDefault();});
+    b.addEventListener('click',function(){
+      var vis=inp.type==='password';
+      var a=inp.selectionStart,z=inp.selectionEnd,foc=document.activeElement===inp;
+      inp.type=vis?'text':'password';stato(vis);
+      if(foc){try{inp.focus();if(a!=null)inp.setSelectionRange(a,z);}catch(e){}}
+    });
+    w.appendChild(b);
+  }
+  function tutti(){var l=document.querySelectorAll('input[type="password"]');for(var i=0;i<l.length;i++)aggiungi(l[i]);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tutti);else tutti();
 })();
 </script>
 </body>
