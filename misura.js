@@ -1,4 +1,9 @@
-/* EventsFun - misurazione anonima delle visite (misura.js v2)
+/* EventsFun - misurazione anonima delle visite (misura.js v3)
+   v3 15/12/2026: la VISITA di una pagina (home_vista, demo_aperta, guida_vista, agenzie_vista) si registra solo quando la
+   persona c'e' davvero: al primo tocco, clic, tasto o rotella del mouse, oppure dopo 10 secondi con la pagina in primo piano.
+   I controlli automatici (es. quelli di Meta sui link pubblicati su Facebook) aprono la pagina e vanno via: non contano piu'.
+   Lo scorrimento automatico verso un'ancora (#prezzi, #punto-info) NON conta come gesto. Clic e passi della demo invariati.
+   Dal 15/12/2026 i numeri delle visite contano quindi solo visite vere: non confrontarli 1 a 1 con quelli di prima.
    v2 11/12/2026: nuova pagina "agenzie" (agenzie-eventi.html): agenzie_vista (con dettaglio da_home se si arriva dai link
    della home, ?via=home), clic_demo e clic_acquisto anche da li'. Nient'altro cambiato.
    Nessun cookie, nessun identificativo, nessun testo digitato dai visitatori.
@@ -161,6 +166,7 @@
     var el = e.target;
     while (el && el !== document && !(el.tagName === 'A' || el.tagName === 'BUTTON')) el = el.parentNode;
     if (!el || el === document) return;
+    confermaVista(); /* un clic e' sempre una persona: la visita si registra prima del clic */
     var href = el.getAttribute('href') || '';
     if (el.getAttribute('data-ef-pacchetti') !== null) {
       aggiornaLinkPacchetti();
@@ -176,16 +182,54 @@
     }
   }
 
+  /* visita della pagina: inviata solo alla prima prova che c'e' una persona (gesto o 10 s in primo piano) */
+  var VISTA = null;
+  var vistaFatta = false;
+  var GESTI = ['pointerdown', 'touchstart', 'keydown', 'wheel'];
+  var SECONDI_VISTA = 10;
+  var secondiVisibili = 0;
+  var timerVista = null;
+
+  function inPrimoPiano() {
+    try { return !document.visibilityState || document.visibilityState === 'visible'; } catch (e) { return true; }
+  }
+
+  function smettiDiAspettare() {
+    for (var i = 0; i < GESTI.length; i++) {
+      try { window.removeEventListener(GESTI[i], confermaVista, true); } catch (e) {}
+    }
+    if (timerVista) { clearInterval(timerVista); timerVista = null; }
+  }
+
+  function confermaVista() {
+    if (vistaFatta) return;
+    vistaFatta = true;
+    smettiDiAspettare();
+    if (VISTA) invia(VISTA[0], VISTA[1]);
+  }
+
+  function aspettaPersona(evento, dettaglio) {
+    VISTA = [evento, dettaglio];
+    for (var i = 0; i < GESTI.length; i++) {
+      try { window.addEventListener(GESTI[i], confermaVista, { capture: true, passive: true }); }
+      catch (e) { try { window.addEventListener(GESTI[i], confermaVista, true); } catch (e2) {} }
+    }
+    timerVista = setInterval(function () {
+      if (inPrimoPiano()) secondiVisibili++;
+      if (secondiVisibili >= SECONDI_VISTA) confermaVista();
+    }, 1000);
+  }
+
   var PASSI_DEMO = { created: 'evento_creato', landing_opened: 'invito_visto', registered: 'iscrizione_prova' };
 
   window.EFMisura = {
     /* chiamata da demo.html a ogni passo della guida */
     passo: function (id) {
-      try { if (PASSI_DEMO[id]) invia(PASSI_DEMO[id], null); } catch (e) {}
+      try { if (PASSI_DEMO[id]) { confermaVista(); invia(PASSI_DEMO[id], null); } } catch (e) {}
     },
     /* chiamata da demo.html quando l'utente preme "Inizia la demo" */
     inizio: function () {
-      try { invia('demo_iniziata', null); } catch (e) {}
+      try { confermaVista(); invia('demo_iniziata', null); } catch (e) {}
     }
   };
 
@@ -196,10 +240,10 @@
       propagaSrc();
       aggiornaLinkPacchetti();
       document.addEventListener('click', clic, true);
-      if (PAGINA === 'home') invia('home_vista', param('via') === 'demo' ? 'da_demo' : null);
-      else if (PAGINA === 'demo') invia('demo_aperta', null);
-      else if (PAGINA === 'guide') invia('guida_vista', null);
-      else if (PAGINA === 'agenzie') invia('agenzie_vista', param('via') === 'home' ? 'da_home' : null);
+      if (PAGINA === 'home') aspettaPersona('home_vista', param('via') === 'demo' ? 'da_demo' : null);
+      else if (PAGINA === 'demo') aspettaPersona('demo_aperta', null);
+      else if (PAGINA === 'guide') aspettaPersona('guida_vista', null);
+      else if (PAGINA === 'agenzie') aspettaPersona('agenzie_vista', param('via') === 'home' ? 'da_home' : null);
     } catch (e) {}
   }
 
