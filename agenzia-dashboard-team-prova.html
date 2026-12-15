@@ -429,9 +429,17 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
 .team-role-btn strong{display:block;color:var(--text);font-size:14px;margin-bottom:2px}
 .team-role-btn.on{border-color:rgba(201,169,110,0.6);background:rgba(201,169,110,0.08)}
 .team-role-btn.on strong{color:var(--gold)}
+.team-evbox{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:18px}
+.team-evbox-tit{font-family:"Syne",sans-serif;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.team-evbox-row{display:flex;gap:10px;font-size:13px;line-height:1.55;padding:5px 0;border-bottom:1px solid var(--border2)}
+.team-evbox-row:last-of-type{border-bottom:none}
+.team-evbox-lbl{flex:0 0 130px;color:var(--text-dim);font-size:12px;padding-top:1px}
+.team-evbox-val{flex:1;min-width:0;color:var(--text);word-break:break-word}
+.team-evbox-val small{display:block;color:var(--text-dim);font-size:12px}
+.team-evbox-val .vuoto{color:var(--text-dim)}
 body.light .team-prova{color:#3d6e98;border-color:rgba(61,110,152,0.35);background:rgba(61,110,152,0.08)}
 body.light .team-stato.off{color:#b54848}
-@media(max-width:600px){.team-role-seg{grid-template-columns:1fr}.team-actions .btn-sm{flex:1 1 auto}}
+@media(max-width:600px){.team-role-seg{grid-template-columns:1fr}.team-evbox-row{flex-direction:column;gap:0}.team-evbox-lbl{flex:none}.team-actions .btn-sm{flex:1 1 auto}}
 </style>
 </head>
 <body>
@@ -547,6 +555,20 @@ body.light .team-stato.off{color:#b54848}
         <button class="btn-create" id="btnCreateMain" onclick="openCreateEvent()">+ Crea evento</button>
       </div>
       <div id="vtPrimo" style="display:none;flex-basis:100%"><a href="https://eventsfun.com/guida.html?dash=agenzia#crea-evento" onclick="if(window.matchMedia('(min-width:769px) and (pointer:fine)').matches){window.open(this.href,'_blank','noopener');return false;}" style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--gold);text-decoration:none;padding:8px 14px;border-radius:8px;border:1px solid rgba(201,169,110,0.45);background:rgba(201,169,110,0.08)">&#9654; Guarda il video: crea il tuo primo evento <span style="font-weight:400;color:var(--text-dim)">(1:36)</span></a></div>
+    </div>
+
+<!-- TEAM SU QUESTO EVENTO (Agenzia Team, prova) -->
+    <div class="team-evbox" id="teamEvBox" style="display:none">
+      <div class="team-evbox-tit">Team su questo evento
+        <span class="tip tip-down"><span class="tip-icon" tabindex="0">?</span><span class="tip-box">Chi gestisce questo evento e quale cliente ne segue l&#39;andamento. Puoi cambiarli qui o nella sezione Team: le due cose sono sempre allineate. Tu vedi e modifichi comunque tutto.</span></span>
+      </div>
+      <div class="team-evbox-row"><div class="team-evbox-lbl">Collaboratore</div><div class="team-evbox-val" id="teamEvOp"></div></div>
+      <div class="team-evbox-row"><div class="team-evbox-lbl">Cliente in visione</div><div class="team-evbox-val" id="teamEvCli"></div></div>
+      <div class="team-actions">
+        <button class="btn-sm btn-sm-gold" onclick="openTeamEv()">Cambia</button>
+        <button class="btn-sm" onclick="openTeamNuovo('operativo', currentEv ? currentEv.id : null)">+ Aggiungi persona</button>
+        <button class="btn-sm" onclick="openTeam()">Vai al Team</button>
+      </div>
     </div>
 
     <div class="closed-banner" id="closedBanner">
@@ -1720,8 +1742,22 @@ body.light .team-stato.off{color:#b54848}
     <div id="tnPermCli" style="display:none">
       <div class="opt-row"><div><div class="opt-lbl">Vede nomi e contatti degli iscritti</div><div class="opt-sub">Spento: vede solo i numeri. Decidi tu cosa mostrare</div></div><div class="tog" id="tn_nomi" onclick="this.classList.toggle('on')"><div class="tog-dot"></div></div></div>
     </div>
+    <label class="check-row" id="tnAffidaRow" style="display:none;margin-top:14px"><input type="checkbox" id="tn_affida" checked><span id="tnAffidaTxt">Affida a questo evento</span></label>
     <label class="check-row" style="margin-top:14px"><input type="checkbox" id="tn_invito" checked><span>Manda subito l'invito via email</span></label>
     <button class="btn-full" style="margin-top:8px" id="tnSaveBtn" onclick="teamSalvaNuovo()">Aggiungi</button>
+  </div>
+</div>
+
+<!-- MODAL: TEAM, CHI SEGUE QUESTO EVENTO -->
+<div class="ov" id="ovTeamEv" style="display:none" onclick="if(event.target===this)closeOv('ovTeamEv')">
+  <div class="modal sm">
+    <button class="mcls" onclick="closeOv('ovTeamEv')">&#10005;</button>
+    <h2>Chi segue questo evento</h2>
+    <p class="modal-sub" id="tevNome"></p>
+    <div class="mf"><label for="tev_op">Collaboratore che lo gestisce</label><select id="tev_op"></select></div>
+    <div class="mf"><label for="tev_cli">Cliente in visione</label><select id="tev_cli"></select></div>
+    <p style="font-size:13px;color:var(--text-muted);line-height:1.6;margin:4px 0 12px">Non &egrave; ancora nel tuo team? <a href="#" style="color:var(--gold)" onclick="closeOv('ovTeamEv');openTeamNuovo('operativo', currentEv ? currentEv.id : null);return false;">Aggiungi una persona</a> e affidagli subito questo evento.</p>
+    <button class="btn-full" id="tevSaveBtn" onclick="teamSalvaEv()">Salva</button>
   </div>
 </div>
 
@@ -5595,6 +5631,7 @@ var teamDati = null;
 var teamCaricato = false;
 var teamDelId = null;
 var teamRuoloNuovo = 'operativo';
+var teamAffidaEv = null;
 
 async function teamRpc(nome, args) {
   var r = await fetch(SB_URL + '/rest/v1/rpc/' + nome, { method: 'POST', headers: sbH(), body: JSON.stringify(args || {}) });
@@ -5618,12 +5655,14 @@ async function teamInit() {
   } catch (e) {
     teamDati = null; teamCaricato = false;
   }
+  teamRenderEvento();
 }
 
 async function teamRicarica() {
   try { teamDati = await teamRpc('team_membri', {}); teamCaricato = true; }
   catch (e) { showToast(e.message || 'Team non disponibile', 'r'); }
   teamRender();
+  teamRenderEvento();
 }
 
 async function openTeam() {
@@ -5727,16 +5766,33 @@ function teamScegliRuolo(r) {
   document.getElementById('tnRuoloCli').classList.toggle('on', r === 'cliente');
   setDisp('tnPermOp', r === 'operativo' ? 'block' : 'none');
   setDisp('tnPermCli', r === 'cliente' ? 'block' : 'none');
+  teamTestoAffida();
 }
 
-function openTeamNuovo() {
+function teamTestoAffida() {
+  var ev = teamAffidaEv ? allEvents.find(function (e) { return e.id === teamAffidaEv; }) : null;
+  setDisp('tnAffidaRow', ev ? 'flex' : 'none');
+  if (!ev) return;
+  var campo = teamRuoloNuovo === 'operativo' ? 'membro_operativo_id' : 'membro_cliente_id';
+  var ora = teamMembro(ev[campo]);
+  setText('tnAffidaTxt', 'Affida subito a "' + (ev.nome || '') + '"' + (ora ? ' al posto di ' + (ora.nome || '') : ''));
+}
+
+function teamMembro(id) {
+  if (!id || !teamDati) return null;
+  return (teamDati.membri || []).find(function (m) { return m.id === id; }) || null;
+}
+
+function openTeamNuovo(ruolo, evId) {
+  teamAffidaEv = evId || null;
+  var ca = document.getElementById('tn_affida'); if (ca) ca.checked = true;
   setVal('tn_nome', ''); setVal('tn_email', '');
   document.getElementById('tn_crea').classList.add('on');
   document.getElementById('tn_nl').classList.remove('on');
   document.getElementById('tn_exp').classList.remove('on');
   document.getElementById('tn_nomi').classList.remove('on');
   document.getElementById('tn_invito').checked = true;
-  teamScegliRuolo('operativo');
+  teamScegliRuolo(ruolo === 'cliente' ? 'cliente' : 'operativo');
   openOv('ovTeamNuovo');
 }
 
@@ -5771,6 +5827,16 @@ async function teamSalvaNuovo() {
   try {
     var m = await teamRpc('team_membro_crea', { p_dati: dati });
     closeOv('ovTeamNuovo');
+    var affida = teamAffidaEv && document.getElementById('tn_affida').checked && m && m.id;
+    if (affida) {
+      var campoA = teamRuoloNuovo === 'operativo' ? 'membro_operativo_id' : 'membro_cliente_id';
+      try {
+        var datiA = {}; datiA[campoA] = m.id;
+        await sbPatch('events', teamAffidaEv, datiA);
+        allEvents.forEach(function (e) { if (e.id === teamAffidaEv) e[campoA] = m.id; });
+        if (currentEv && currentEv.id === teamAffidaEv) currentEv[campoA] = m.id;
+      } catch (eA) { showToast('Aggiunto, ma non affidato all\'evento: riprova da "Cambia"', 'r', 5000); }
+    }
     if (invita && m && m.id) {
       try { await teamManda(m.id); showToast('Aggiunto. Invito inviato a ' + email, 'g', 4500); }
       catch (e2) { showToast('Aggiunto, ma l\'invito non è partito: ' + e2.message, 'r', 6000); }
@@ -5852,6 +5918,7 @@ async function teamAssegna(evId, ruolo, sel) {
     showToast(val ? 'Assegnato' : 'Assegnazione tolta', 'g');
     teamDati = await teamRpc('team_membri', {});
     teamRender();
+    teamRenderEvento();
   } catch (e) {
     sel.value = prima;
     var msg = String(e.message || '');
@@ -5860,6 +5927,75 @@ async function teamAssegna(evId, ruolo, sel) {
   }
   sel.disabled = false;
 }
+/* ---- Team su questo evento (dashboard principale) ---- */
+function teamStatoBreve(m) {
+  if (!m.attivo) return 'disattivato: non pu\u00f2 entrare';
+  if (m.primo_accesso_fatto) return '\u00e8 gi\u00e0 entrato';
+  if (m.invito_inviato_il) return 'invito inviato, non ancora accettato';
+  return 'invito non ancora inviato';
+}
+
+function teamRenderEvento() {
+  var box = document.getElementById('teamEvBox');
+  if (!box) return;
+  if (!teamCaricato || !teamDati || !currentEv) { box.style.display = 'none'; return; }
+  box.style.display = 'block';
+  var op = teamMembro(currentEv.membro_operativo_id);
+  var cli = teamMembro(currentEv.membro_cliente_id);
+  setHTML('teamEvOp', op
+    ? escHtml(op.nome || '') + '<small>' + escHtml(teamStatoBreve(op)) + '</small>'
+    : '<span class="vuoto">Nessun collaboratore: lo gestisci solo tu</span>');
+  setHTML('teamEvCli', cli
+    ? escHtml(cli.nome || '') + '<small>' + (cli.vede_nomi ? 'vede anche nomi e contatti degli iscritti' : 'vede solo i numeri') + ', ' + escHtml(teamStatoBreve(cli)) + '</small>'
+    : '<span class="vuoto">Nessun cliente in visione</span>');
+}
+
+function openTeamEv() {
+  if (!currentEv || !teamDati) return;
+  var membri = teamDati.membri || [];
+  setText('tevNome', currentEv.nome || '');
+  setHTML('tev_op', teamOpzioni(membri.filter(function (m) { return m.ruolo === 'operativo'; }), currentEv.membro_operativo_id));
+  setHTML('tev_cli', teamOpzioni(membri.filter(function (m) { return m.ruolo === 'cliente'; }), currentEv.membro_cliente_id));
+  openOv('ovTeamEv');
+}
+
+async function teamSalvaEv() {
+  if (!currentEv) return;
+  var op = getVal('tev_op') || null, cli = getVal('tev_cli') || null;
+  var dati = {};
+  if (op !== (currentEv.membro_operativo_id || null)) dati.membro_operativo_id = op;
+  if (cli !== (currentEv.membro_cliente_id || null)) dati.membro_cliente_id = cli;
+  if (!Object.keys(dati).length) { closeOv('ovTeamEv'); return; }
+  var btn = document.getElementById('tevSaveBtn');
+  btn.disabled = true;
+  try {
+    var evId = currentEv.id;
+    await sbPatch('events', evId, dati);
+    allEvents.forEach(function (e) { if (e.id === evId) Object.assign(e, dati); });
+    Object.assign(currentEv, dati);
+    closeOv('ovTeamEv');
+    showToast('Salvato', 'g');
+    teamDati = await teamRpc('team_membri', {});
+    teamRenderEvento();
+    if (document.getElementById('view-team') && document.getElementById('view-team').classList.contains('on')) teamRender();
+  } catch (e) {
+    var msg = String(e.message || '');
+    var mm = msg.match(/"message"\s*:\s*"([^"]+)"/);
+    showToast(mm ? mm[1] : 'Non salvato', 'r', 5000);
+  }
+  btn.disabled = false;
+}
+
+/* il riquadro si aggiorna ogni volta che la dashboard ridisegna l'evento (cambio evento, modifiche) */
+if (typeof renderDash === 'function') {
+  var teamRenderDashOrig = renderDash;
+  renderDash = function () {
+    var r = teamRenderDashOrig.apply(this, arguments);
+    try { teamRenderEvento(); } catch (e) {}
+    return r;
+  };
+}
+
 /* avvio rimandato: la dashboard aveva gia' finito di caricarsi prima che questo script fosse letto */
 if (window.__teamAvvio) { window.__teamAvvio = false; teamInit(); }
 </script>

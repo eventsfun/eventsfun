@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<!-- EventsFun | Area Personale TEAM (AMBIENTE DI PROVA) | team v1.0 15/12/2026: copia di area-personale v4.8. In piu': dopo l'accesso chiede al server gli accessi del team collegati all'email (membro_miei_accessi) e li mostra come schede "Team di ..." con gli eventi affidati (membro_eventi); chi e' solo membro di un team non vede piu' "Nessun acquisto trovato". La dashboard Agenzia apre la copia di prova (agenzia-dashboard-team-prova.html). Il resto e' identico. -->
+<!-- EventsFun | Area Personale | v4.8 31/10/2026: titolo della pagina senza doppio trattino. v4.7 31/10/2026: i pacchetti messi in pausa o bloccati dal gestionale compaiono come "Sospeso", senza accesso alla dashboard; v4.6 meta noindex (pagina privata); v4.5 disdetta programmata dal portale Stripe (stato "Disdetta programmata" con data di fine), letta da orders.subscription_cancel_at scritta da stripe-webhook v13 (base: v4.4 regola di fine abbonamento Agenzia + stato pagamento non riuscito + collegamento ai dettagli (base: v4.3 Supabase Auth, Punto Info, avviso dopo il pagamento, recupero password, data di rinnovo solo se futura) -->
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<title>Area Personale | EventsFun</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--bg2:#111;--bg3:#161616;--border:rgba(255,255,255,0.1);--border2:rgba(255,255,255,0.07);--text:#F5F0E8;--text-muted:rgba(240,237,232,0.75);--text-dim:rgba(240,237,232,0.6);--gold:#C9A96E;--gold-dark:#8a6e3e;--green:#7ED99A;--red:#e08080;--inp-bg:rgba(255,255,255,0.07);--inp-border:rgba(255,255,255,0.12);}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;background:var(--bg2);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:"Syne",sans-serif;font-size:17px;font-weight:800;color:var(--text);text-decoration:none;letter-spacing:-.3px}
+.nav-logo span{color:var(--gold)}
+.nav-back{font-size:13px;color:var(--text-dim);text-decoration:none;transition:color .2s}
+.nav-back:hover{color:var(--gold)}
+.wrap{max-width:640px;margin:0 auto;padding:60px 20px 80px}
+.hero{text-align:center;margin-bottom:40px}
+.hero h1{font-family:"Syne",sans-serif;font-size:32px;font-weight:800;letter-spacing:-.5px;margin-bottom:10px}
+.hero p{font-size:14px;color:var(--text-muted);line-height:1.7}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:36px;margin-bottom:20px}
+.login-icon{font-size:40px;text-align:center;margin-bottom:16px}
+.card h2{font-family:"Syne",sans-serif;font-size:20px;font-weight:700;margin-bottom:6px;text-align:center}
+.card .card-sub{font-size:13px;color:var(--text-muted);text-align:center;margin-bottom:24px;line-height:1.6}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-dim)}
+.field input{background:var(--inp-bg);border:1px solid var(--inp-border);border-radius:8px;padding:13px 15px;font-family:"DM Sans",sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color .2s}
+.field input:focus{border-color:rgba(201,169,110,0.5)}
+.field input::placeholder{color:var(--text-dim)}
+.btn-gold{width:100%;padding:14px;border:none;border-radius:9px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#0A0A0A;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:opacity .2s}
+.btn-gold:hover{opacity:.88}
+.btn-gold:disabled{opacity:.5;cursor:not-allowed}
+.alert{border-radius:8px;padding:11px 15px;font-size:13px;margin-bottom:16px;display:none;line-height:1.6}
+.alert-err{background:rgba(200,80,80,0.1);border:1px solid rgba(200,80,80,0.3);color:var(--red)}
+.alert-ok{background:rgba(110,201,130,0.1);border:1px solid rgba(110,201,130,0.3);color:var(--green)}
+.muted{font-size:12px;color:var(--text-dim);text-align:center;margin-top:18px;line-height:1.6}
+.link-btn{background:none;border:none;color:var(--gold);font-family:inherit;font-size:12px;cursor:pointer;text-decoration:underline;padding:0}
+.link-btn:hover{opacity:.8}
+.plan-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:16px}
+.plan-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.plan-name{font-family:"Syne",sans-serif;font-size:18px;font-weight:700}
+.plan-badge{font-size:10px;padding:4px 12px;border-radius:20px;font-weight:700;letter-spacing:.5px}
+.badge-base{background:rgba(120,160,200,0.12);color:#8ab4d8;border:1px solid rgba(120,160,200,0.25)}
+.badge-pro{background:rgba(201,169,110,0.12);color:var(--gold);border:1px solid rgba(201,169,110,0.25)}
+.badge-agenzia{background:rgba(168,130,201,0.12);color:#b89cd8;border:1px solid rgba(168,130,201,0.25)}
+.badge-info{background:rgba(110,190,180,0.12);color:#8fd0c6;border:1px solid rgba(110,190,180,0.25)}
+.plan-info{font-size:13px;color:var(--text-muted);line-height:1.7;margin-bottom:18px}
+.plan-info strong{color:var(--text)}
+.btn-dashboard{display:block;width:100%;padding:14px;border:none;border-radius:9px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#0A0A0A;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;transition:opacity .2s}
+.btn-dashboard:hover{opacity:.88}
+.status-line{display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:14px}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-green{background:var(--green)}.dot-gray{background:var(--text-dim)}.dot-gold{background:var(--gold)}
+.upsell{background:linear-gradient(135deg,rgba(201,169,110,0.1),rgba(201,169,110,0.03));border:1px solid rgba(201,169,110,0.3);border-radius:14px;padding:28px;margin-top:20px;text-align:center}
+.upsell h3{font-family:"Syne",sans-serif;font-size:19px;font-weight:700;margin-bottom:8px}
+.upsell p{font-size:13px;color:var(--text-muted);line-height:1.7;margin-bottom:20px}
+.pkg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.pkg{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:18px;text-align:left;transition:border-color .2s}
+.pkg:hover{border-color:rgba(201,169,110,0.4)}
+.pkg-name{font-family:"Syne",sans-serif;font-size:14px;font-weight:700;margin-bottom:4px}
+.pkg-price{font-size:20px;font-weight:300;font-family:"Syne",sans-serif;color:var(--gold);margin-bottom:10px}
+.pkg-price span{font-size:12px;color:var(--text-dim)}
+.pkg a{display:block;padding:9px;border-radius:7px;background:rgba(201,169,110,0.12);border:1px solid rgba(201,169,110,0.3);color:var(--gold);font-size:12px;font-weight:700;text-align:center;text-decoration:none;transition:background .2s}
+.pkg a:hover{background:rgba(201,169,110,0.2)}
+.loading{text-align:center;padding:30px}
+.spinner{width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.topbar-user{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:10px}
+.topbar-user p{font-size:14px;color:var(--text-muted)}
+.upgrade-link{display:block;text-align:center;margin-top:12px;font-size:12px;color:var(--text-dim);text-decoration:none;padding:9px;border-radius:7px;border:1px solid var(--border);transition:all .2s}
+.upgrade-link:hover{border-color:rgba(201,169,110,0.4);color:var(--gold);background:rgba(201,169,110,0.05)}
+.upgrade-link strong{color:var(--gold)}
+.acc-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:20px;display:none}
+.acc-card h3{font-family:"Syne",sans-serif;font-size:16px;font-weight:700;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border2)}
+.acc-row{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.acc-row label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-dim)}
+.acc-row input{background:var(--inp-bg);border:1px solid var(--inp-border);border-radius:8px;padding:11px 14px;font-family:"DM Sans",sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color .2s}
+.acc-row input:focus{border-color:rgba(201,169,110,0.5)}
+.acc-row input::placeholder{color:var(--text-dim)}
+.acc-toggle-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border2)}
+.acc-toggle-row:last-child{border-bottom:none}
+.acc-toggle-label{font-size:13px;color:var(--text-muted)}
+.acc-tog{width:40px;height:22px;border-radius:11px;background:var(--inp-bg);border:1px solid var(--inp-border);cursor:pointer;position:relative;transition:background .2s;flex-shrink:0}
+.acc-tog.on{background:var(--gold);border-color:var(--gold)}
+.acc-tog-dot{width:16px;height:16px;border-radius:50%;background:#fff;position:absolute;top:2px;left:2px;transition:left .2s}
+.acc-tog.on .acc-tog-dot{left:20px}
+.btn-acc-save{padding:11px 22px;border:none;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#0A0A0A;font-family:"DM Sans",sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:opacity .2s}
+.btn-acc-save:hover{opacity:.88}
+.btn-acc-save:disabled{opacity:.5;cursor:not-allowed}
+.btn-acc-secondary{padding:11px 22px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text-muted);font-family:"DM Sans",sans-serif;font-size:13px;cursor:pointer;transition:all .2s}
+.btn-acc-secondary:hover{border-color:rgba(201,169,110,0.4);color:var(--gold)}
+.btn-stripe{display:flex;align-items:center;gap:8px;padding:13px 18px;border:1px solid rgba(201,169,110,0.3);border-radius:9px;background:rgba(201,169,110,0.06);color:var(--gold);font-family:"DM Sans",sans-serif;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:all .2s;width:100%;justify-content:center}
+.btn-stripe:hover{background:rgba(201,169,110,0.12);border-color:rgba(201,169,110,0.5)}
+.acc-alert{border-radius:7px;padding:9px 13px;font-size:12px;margin-bottom:12px;display:none;line-height:1.5}
+.acc-alert-err{background:rgba(200,80,80,0.1);border:1px solid rgba(200,80,80,0.3);color:var(--red)}
+.acc-alert-ok{background:rgba(110,201,130,0.1);border:1px solid rgba(110,201,130,0.3);color:var(--green)}
+.btn-account{background:none;border:1px solid var(--border);border-radius:7px;color:var(--text-muted);font-family:"DM Sans",sans-serif;font-size:12px;padding:5px 12px;cursor:pointer;transition:all .2s}
+.btn-account:hover{border-color:rgba(201,169,110,0.4);color:var(--gold)}
+.acc-section-title{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);margin:18px 0 10px}
+@media(max-width:520px){.pkg-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="https://eventsfun.com" class="nav-logo">Events<span>Fun</span></a>
+  <a href="https://eventsfun.com" class="nav-back">← Torna al sito</a>
+</nav>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Area Personale</h1>
+    <p>Accedi per gestire i tuoi eventi da qualsiasi dispositivo.</p>
+  </div>
+
+  <!-- AVVISO DOPO IL PAGAMENTO (indirizzo con ?acquisto=1) -->
+  <div class="alert alert-ok" id="buyNotice"></div>
+
+  <!-- LOGIN -->
+  <div class="card" id="loginCard">
+    <div class="login-icon">🔑</div>
+    <h2>Accedi</h2>
+    <p class="card-sub">Inserisci email e password del tuo account.</p>
+    <div class="alert alert-err" id="loginAlert"></div>
+    <div class="field">
+      <label>Email</label>
+      <input type="email" id="emailInput" placeholder="latua@email.it">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="pwdInput" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="btn-gold" id="loginBtn" onclick="doLogin()">Accedi →</button>
+    <p class="muted">
+      <button class="link-btn" onclick="forgotPwd()">Password dimenticata?</button>
+      &nbsp;·&nbsp;
+      Non hai un account? <a href="https://eventsfun.com/#prezzi" style="color:var(--gold)">Acquista</a>
+    </p>
+  </div>
+
+  <div id="resultArea"></div>
+
+  <!-- SEZIONE IL MIO ACCOUNT -->
+  <div class="acc-card" id="accCard">
+    <h3>&#128100; Il mio account</h3>
+    <div class="acc-alert acc-alert-err" id="accAlertErr"></div>
+    <div class="acc-alert acc-alert-ok" id="accAlertOk"></div>
+
+    <div class="acc-section-title">Dati personali</div>
+    <div class="acc-row">
+      <label>Nome</label>
+      <input type="text" id="accNome" placeholder="Il tuo nome">
+    </div>
+    <div class="acc-row">
+      <label>Cognome</label>
+      <input type="text" id="accCognome" placeholder="Il tuo cognome">
+    </div>
+    <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+      <button class="btn-acc-save" id="accSaveProfile" onclick="saveProfile()">Salva dati</button>
+    </div>
+
+    <div class="acc-section-title">Password</div>
+    <div class="acc-row">
+      <label>Nuova password</label>
+      <input type="password" id="accNewPwd" placeholder="Minimo 6 caratteri">
+    </div>
+    <div class="acc-row">
+      <label>Conferma password</label>
+      <input type="password" id="accConfPwd" placeholder="Ripeti la password">
+    </div>
+    <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+      <button class="btn-acc-save" id="accSavePwd" onclick="savePassword()">Cambia password</button>
+    </div>
+
+    <div class="acc-section-title">Preferenze</div>
+    <div class="acc-toggle-row">
+      <span class="acc-toggle-label">Newsletter EventsFun <span style="font-size:11px;color:var(--text-dim)">(novit&agrave;, aggiornamenti, consigli)</span></span>
+      <div class="acc-tog" id="accTogNewsletter" onclick="toggleAccNewsletter()"><div class="acc-tog-dot"></div></div>
+    </div>
+
+    <div id="accStripeSection" style="display:none;margin-top:20px;padding-top:18px;border-top:1px solid var(--border2)">
+      <div class="acc-section-title">Abbonamento</div>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;line-height:1.6">Gestisci il tuo abbonamento, aggiorna il metodo di pagamento o annulla dal portale Stripe.</p>
+      <a href="https://billing.stripe.com/p/login/bJe6ozfIO0gE9EkcKE14400" target="_blank" class="btn-stripe" id="accStripeLink">
+        &#128279; Gestisci abbonamento su Stripe &#8594;
+      </a>
+    </div>
+
+    <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border2);text-align:right">
+      <button class="btn-acc-secondary" onclick="closeAccount()">Chiudi</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var SB_URL = 'https://vousendridklswygvqpl.supabase.co';
+var SB_KEY = 'sb_publishable_E1TzusZXAVuEY5aFqqsv6g_ilytdBP1';
+
+function authH(){return {'apikey':SB_KEY,'Content-Type':'application/json'};}
+function sbH(token){return {'apikey':SB_KEY,'Authorization':'Bearer '+(token||SB_KEY),'Content-Type':'application/json'};}
+
+async function authLogin(email,pwd){
+  var r=await fetch(SB_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:authH(),body:JSON.stringify({email:email,password:pwd})});
+  var data=await r.json();
+  if(!r.ok)throw new Error(data.msg||data.error_description||data.error||'Credenziali non valide');
+  return data;
+}
+async function authReset(email){
+  /* la pagina di ritorno va indicata nell'indirizzo (redirect_to): nel corpo verrebbe ignorata */
+  var r=await fetch(SB_URL+'/auth/v1/recover?redirect_to='+encodeURIComponent('https://eventsfun.com/imposta-password.html'),{method:'POST',headers:authH(),body:JSON.stringify({email:email})});
+  if(r.status===429)throw new Error('TROPPE_RICHIESTE');
+  if(!r.ok){var d={};try{d=await r.json();}catch(x){}throw new Error(d.msg||'Errore');}
+  return true;
+}
+async function sbGet(table, filters, sel, token){
+  var url=SB_URL+'/rest/v1/'+table+'?';
+  if(sel)url+='select='+sel+'&';
+  Object.entries(filters||{}).forEach(function(e){url+=e[0]+'=eq.'+encodeURIComponent(e[1])+'&';});
+  var r=await fetch(url,{headers:sbH(token)});
+  if(!r.ok)throw new Error(await r.text());
+  return r.json();
+}
+
+var PAYMENT_LINKS={base:'https://buy.stripe.com/bJe6ozfIO0gE9EkcKE14400',pro:'https://buy.stripe.com/fZu28j7ci7J6bMs8uo14401',agenzia_mensile:'https://buy.stripe.com/3cIaEPbsye7ug2I7qk14402',agenzia_annuale:'https://buy.stripe.com/aFa6ozgMSfby8Agh0U14403',info_mensile:'https://buy.stripe.com/5kQbITcwC2oMg2I3a414406',info_annuale:'https://buy.stripe.com/fZu5kv2W27J65o4dOI14407'};
+var DASH_FILE={base:'base-dashboard.html',pro:'pro-dashboard.html',agenzia:'agenzia-dashboard-team-prova.html',info:'info-dashboard.html'};
+var PLAN_LABEL={base:'Base',pro:'Pro',agenzia:'Agenzia',info:'Punto Info'};
+var PORTAL_URL='https://billing.stripe.com/p/login/bJe6ozfIO0gE9EkcKE14400';
+var currentEmail='',accessToken='';
+var ACQUISTO=new URLSearchParams(window.location.search).get('acquisto')==='1';
+
+function isClosed(ev){if(!ev||!ev.data_iso)return false;var t=new Date();t.setHours(0,0,0,0);var d=new Date(ev.data_iso);d.setHours(0,0,0,0);d.setDate(d.getDate()+1);return t>=d;}
+function isoToIt(iso){if(!iso)return '';var p=iso.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
+
+function showAlert(msg,type){var a=document.getElementById('loginAlert');a.className='alert alert-'+(type||'err');a.textContent=(type==='ok'?'':'⚠️ ')+msg;a.style.display='block';}
+function hideAlert(){document.getElementById('loginAlert').style.display='none';}
+
+async function doLogin(){
+  var email=(document.getElementById('emailInput').value||'').trim().toLowerCase();
+  var pwd=document.getElementById('pwdInput').value;
+  hideAlert();
+  if(!email||!email.includes('@')){showAlert('Inserisci un\'email valida.');return;}
+  if(!pwd){showAlert('Inserisci la password.');return;}
+  var btn=document.getElementById('loginBtn');btn.disabled=true;btn.textContent='Accesso...';
+  try{
+    var data=await authLogin(email,pwd);
+    accessToken=data.access_token;currentEmail=email;
+    sessionStorage.setItem('ef_at',accessToken);
+    sessionStorage.setItem('ef_email',email);
+    document.getElementById('loginCard').style.display='none';
+    updateBuyNotice();
+    await loadDashboards();
+  }catch(e){
+    btn.disabled=false;btn.textContent='Accedi →';
+    var m=(e.message||'').toLowerCase();
+    if(m.includes('not confirmed')){showAlert('Devi prima impostare la password dal link ricevuto via email.');}
+    else{showAlert('Email o password non corretti.');}
+  }
+}
+
+async function forgotPwd(){
+  var email=(document.getElementById('emailInput').value||'').trim().toLowerCase();
+  if(!email||!email.includes('@')){showAlert('Inserisci prima la tua email, poi clicca "Password dimenticata".');return;}
+  try{
+    await authReset(email);
+    showAlert('Se l\'email corrisponde a un account, ti abbiamo inviato il link per reimpostare la password. Controlla anche la cartella spam.','ok');
+  }catch(e){
+    if(e.message==='TROPPE_RICHIESTE'){showAlert('Hai già chiesto un link da poco. Attendi un minuto e riprova.');}
+    else{showAlert('Errore nell\'invio. Riprova.');}
+  }
+}
+
+async function loadDashboards(){
+  var area=document.getElementById('resultArea');
+  area.innerHTML='<div class="card"><div class="loading"><div class="spinner"></div><p style="font-size:13px;color:var(--text-muted)">Carico le tue dashboard...</p></div></div>';
+  try{
+    var orders=await sbGet('orders',{email:currentEmail},'id,piano,nome,subscription_status,subscription_expires_at,subscription_renews_at,subscription_cancel_at,created_at,sospeso_tipo',accessToken);
+    var teamHtml=await teamSchede();
+    if((!orders||!orders.length)&&teamHtml){
+      area.innerHTML='<div class="topbar-user"><p>Ciao'+(teamNomeUtente?', <strong style="color:var(--text)">'+teamEsc(teamNomeUtente)+'</strong>':'')+'</p><div style="display:flex;gap:8px;align-items:center"><button class="link-btn" onclick="doLogout()">Esci</button></div></div>'+teamHtml;
+      return;
+    }
+    if(!orders||!orders.length){
+      area.innerHTML='<div class="card"><p style="text-align:center;color:var(--text-muted);font-size:14px">Nessun acquisto trovato con questa email.</p><div style="text-align:center;margin-top:14px"><button class="link-btn" onclick="doLogout()">Esci</button></div></div>';
+      return;
+    }
+    orders.sort(function(a,b){return (b.created_at||'').localeCompare(a.created_at||'');});
+    var nome=orders[0].nome||'';
+    var html='<div class="topbar-user"><p>Bentornato'+(nome?', <strong style="color:var(--text)">'+nome+'</strong>':'')+'</p><div style="display:flex;gap:8px;align-items:center"><button class="btn-account" onclick="openAccount()">&#128100; Il mio account</button><button class="link-btn" onclick="doLogout()">Esci</button></div></div>';
+
+    for(var i=0;i<orders.length;i++){
+      var order=orders[i];var piano=order.piano||'base';var token=null;
+      try{var acts=await sbGet('activations',{order_id:order.id},'token',accessToken);if(acts&&acts.length)token=acts[0].token;}catch(e){}
+      if(!token){
+        html+=cardWrap(piano,'<div class="status-line"><span class="dot dot-gray"></span><span style="color:var(--text-dim)">Attivazione in corso</span></div><div class="plan-info">Acquisto registrato. Ricarica tra poco.</div>');
+        continue;
+      }
+      var dashUrl=DASH_FILE[piano]+'?token='+token;
+      /* v4.7 -- account in pausa o bloccato dal gestionale: nessun accesso alla dashboard */
+      if(order.sospeso_tipo){html+=cardWrap(piano,renderSospeso());continue;}
+      if(piano==='agenzia'){
+        html+=cardWrap(piano,renderAgenzia(order,dashUrl));
+      }else if(piano==='info'){
+        html+=cardWrap(piano,renderInfo(order,dashUrl));
+      }else{
+        var ev=null;
+        try{
+          var evs=await sbGet('events',{activation_token:token},'nome,data_iso,bozza',accessToken);
+          if(evs&&evs.length){evs=evs.filter(function(e){return !e.bozza;});if(evs.length)ev=evs[0];}
+        }catch(e){}
+        html+=cardWrap(piano,renderSingle(piano,dashUrl,ev));
+      }
+    }
+
+    var hasActiveAgenzia=orders.some(function(o){var st=agenziaState(o);return o.piano==='agenzia'&&(st==='active'||st==='payment_issue'||st==='scheduled');});
+    var hasSingleUse=orders.some(function(o){return o.piano==='base'||o.piano==='pro';});
+    /* abbonamenti gestibili dal portale Stripe: Agenzia e Punto Info */
+    hasAgenzia = orders.some(function(o){ return o.piano==='agenzia'||o.piano==='info'; });
+    var hasInfo=orders.some(function(o){return o.piano==='info';});
+    if(hasSingleUse&&!hasActiveAgenzia){html+=buildUpsell();}
+    else if(hasInfo&&!hasActiveAgenzia){html+=buildUpsellInfo();}
+    html+=teamHtml;
+    area.innerHTML=html;
+  }catch(e){
+    area.innerHTML='<div class="card"><p style="text-align:center;color:var(--red);font-size:14px">Errore nel caricamento. <button class="link-btn" onclick="loadDashboards()">Riprova</button></p></div>';
+  }
+}
+
+/* v4.7 -- pacchetto sospeso dal gestionale (pausa o blocco): stesso testo per tutti i piani */
+function renderSospeso(){
+  return '<div class="status-line"><span class="dot dot-gray"></span><span style="color:var(--text-dim)">Sospeso</span></div>'
+    +'<div class="plan-info">Il tuo account &egrave; momentaneamente sospeso. Per informazioni scrivi a <a href="mailto:info@eventsfun.com" style="color:var(--gold)">info@eventsfun.com</a>.</div>';
+}
+
+function cardWrap(piano,inner){
+  var titolo=(piano==='info')?PLAN_LABEL[piano]:('Pacchetto '+PLAN_LABEL[piano]);
+  var etichetta=(piano==='info')?'PUNTO INFO':piano.toUpperCase();
+  return '<div class="plan-card"><div class="plan-card-head"><span class="plan-name">'+titolo+'</span><span class="plan-badge badge-'+piano+'">'+etichetta+'</span></div>'+inner+'</div>';
+}
+
+function payLink(url){return url+(url.indexOf('?')>=0?'&':'?')+'prefilled_email='+encodeURIComponent(currentEmail);}
+function fmtDate(d){if(!d)return '';var dd=('0'+d.getDate()).slice(-2);var mm=('0'+(d.getMonth()+1)).slice(-2);return dd+'/'+mm+'/'+d.getFullYear();}
+function addDays(iso,n){var d=new Date(iso);d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return d;}
+
+function agenziaState(order){
+  var st=order.subscription_status;
+  /* v4.4 -- pagamento non riuscito senza data di fine: Stripe sta riprovando, l'abbonamento
+     e' ancora valido (stesso criterio del database, private.ef_abbonamento_scaduto) */
+  if(st==='past_due'&&!order.subscription_expires_at)return 'payment_issue';
+  if(st==='canceled'||st==='past_due'){
+    var now=new Date();
+    var exp=order.subscription_expires_at?new Date(order.subscription_expires_at):null;
+    if(exp&&now<exp)return 'grace';
+    return 'expired';
+  }
+  /* v4.5 -- disdetta programmata dal portale: resta attivo fino alla data, poi non si rinnova */
+  if(order.subscription_cancel_at&&new Date(order.subscription_cancel_at)>new Date())return 'scheduled';
+  return 'active';
+}
+
+/* v4.5 -- disdetta programmata (Agenzia e Punto Info): stesso testo per entrambi */
+function renderScheduled(order,dashUrl,nomeDash){
+  var fine=fmtDate(new Date(order.subscription_cancel_at));
+  return '<div class="status-line"><span class="dot dot-gold"></span><span style="color:var(--gold)">Disdetta programmata</span></div>'
+    +'<div class="plan-info">Hai disdetto l\'abbonamento: resta attivo fino al <strong>'+fine+'</strong> e non si rinnoverà. Fino a quella data puoi usare tutto come prima, e dopo avrai ancora 7 giorni per consultare e scaricare quello che ti serve. Se cambi idea, puoi riattivarlo prima di quella data da "Gestisci abbonamento".</div>'
+    +'<a href="'+dashUrl+'" class="btn-dashboard">Accedi alla Dashboard '+nomeDash+' →</a>'
+    +'<a href="'+PORTAL_URL+'" target="_blank" class="upgrade-link">Gestisci abbonamento o riattiva →</a>'
+    +linkDettagli();
+}
+
+function reactivateBlock(){
+  return '<div class="pkg-grid" style="margin-top:14px">'
+    +'<div class="pkg"><div class="pkg-name">Agenzia mensile</div><div class="pkg-price">€69<span>/mese</span></div><a href="'+payLink(PAYMENT_LINKS.agenzia_mensile)+'" target="_blank">Riattiva</a></div>'
+    +'<div class="pkg"><div class="pkg-name">Agenzia annuale</div><div class="pkg-price">€588<span>/anno</span></div><a href="'+payLink(PAYMENT_LINKS.agenzia_annuale)+'" target="_blank">Riattiva</a></div>'
+    +'</div>';
+}
+
+/* v4.4 -- collegamento alla sezione della privacy che spiega la regola di fine abbonamento */
+function linkDettagli(){
+  return '<a href="https://eventsfun.com/privacy.html#fine-abbonamento" target="_blank" class="upgrade-link">Tutti i dettagli sulla fine dell\'abbonamento</a>';
+}
+
+/* v4.4 -- pagamento non riuscito (Agenzia e Punto Info): la dashboard resta accessibile */
+function renderPaymentIssue(dashUrl,nomeDash){
+  return '<div class="status-line"><span class="dot dot-gold"></span><span style="color:var(--gold)">Pagamento non riuscito</span></div>'
+    +'<div class="plan-info">Non siamo riusciti a rinnovare l\'abbonamento. Il sistema di pagamento riproverà automaticamente nei prossimi giorni: per evitare interruzioni, aggiorna il metodo di pagamento.</div>'
+    +'<a href="'+dashUrl+'" class="btn-dashboard">Accedi alla Dashboard '+nomeDash+' →</a>'
+    +'<a href="'+PORTAL_URL+'" target="_blank" class="upgrade-link">Aggiorna il metodo di pagamento →</a>';
+}
+
+/* v4.4 -- data fino alla quale restano conservati eventi e pagine (fine accesso + 12 mesi) */
+function fineConservazione(order){
+  if(!order.subscription_expires_at)return null;
+  var fine=new Date(order.subscription_expires_at);fine.setMonth(fine.getMonth()+12);
+  return fine;
+}
+
+function renderAgenzia(order,dashUrl){
+  var state=agenziaState(order);
+  if(state==='active'){
+    var rinnovo=(order.subscription_renews_at&&new Date(order.subscription_renews_at)>new Date())?('<br>Attivo fino al <strong>'+fmtDate(new Date(order.subscription_renews_at))+'</strong>, poi si rinnova automaticamente.'):'';
+    return '<div class="status-line"><span class="dot dot-green"></span><span style="color:var(--green)">Abbonamento attivo</span></div>'
+      +'<div class="plan-info">Eventi illimitati. Gestisci tutto dalla tua dashboard.'+rinnovo+'</div>'
+      +'<a href="'+dashUrl+'" class="btn-dashboard">Accedi alla Dashboard Agenzia →</a>'
+      +'<a href="'+PORTAL_URL+'" target="_blank" class="upgrade-link">Gestisci abbonamento, metodo di pagamento o cambio piano →</a>';
+  }
+  if(state==='payment_issue'){
+    return renderPaymentIssue(dashUrl,'Agenzia');
+  }
+  if(state==='scheduled'){
+    return renderScheduled(order,dashUrl,'Agenzia');
+  }
+  if(state==='grace'){
+    var exp=order.subscription_expires_at?fmtDate(new Date(order.subscription_expires_at)):'';
+    return '<div class="status-line"><span class="dot dot-gold"></span><span style="color:var(--gold)">Abbonamento annullato</span></div>'
+      +'<div class="plan-info">Puoi accedere ancora fino al <strong>'+exp+'</strong>. Prima di questa data puoi scaricare dalla dashboard gli elenchi degli iscritti e delle presenze.<br>Dopo, le pagine dei tuoi eventi non saranno più visibili e verranno cancellati iscritti, liste d\'attesa, richieste di contatto e newsletter programmate. Eventi, pagine, rubrica e fornitori resteranno conservati per 12 mesi: se ti riabboni entro questo periodo li ritroverai.</div>'
+      +'<a href="'+dashUrl+'" class="btn-dashboard">Accedi alla Dashboard Agenzia →</a>'
+      +reactivateBlock()
+      +linkDettagli();
+  }
+  /* v4.4 -- scaduto: niente pulsante verso la dashboard (non e' piu' accessibile) */
+  var testo='Riattiva l\'abbonamento per tornare a usare la dashboard.';
+  var fine=fineConservazione(order);
+  if(fine){
+    if(new Date()<=fine){testo='Eventi, pagine, rubrica e fornitori restano conservati fino al <strong>'+fmtDate(fine)+'</strong>: riabbonati entro questa data per ritrovarli.';}
+    else{testo='Il periodo di conservazione &egrave; terminato: riabbonati per ricominciare.';}
+  }
+  return '<div class="status-line"><span class="dot dot-gray"></span><span style="color:var(--red)">Abbonamento scaduto</span></div>'
+    +'<div class="plan-info">'+testo+'</div>'
+    +reactivateBlock()
+    +linkDettagli();
+}
+
+function renderSingle(piano,dashUrl,ev){
+  if(!ev){
+    return '<div class="status-line"><span class="dot dot-gold"></span><span style="color:var(--gold)">Pronto</span></div>'
+      +'<div class="plan-info">Crea il tuo evento per iniziare.</div>'
+      +'<a href="'+dashUrl+'" class="btn-dashboard">Crea il tuo evento →</a>';
+  }
+  var nomeEv=ev.nome||'Il tuo evento';
+  var dataEv=ev.data_iso?(' &middot; '+isoToIt(ev.data_iso)):'';
+  if(!isClosed(ev)){
+    return '<div class="status-line"><span class="dot dot-green"></span><span style="color:var(--green)">Evento attivo</span></div>'
+      +'<div class="plan-info"><strong>'+nomeEv+'</strong>'+dataEv+'<br>Gestisci iscritti e presenze dalla dashboard.</div>'
+      +'<a href="'+dashUrl+'" class="btn-dashboard">Accedi alla Dashboard '+PLAN_LABEL[piano]+' →</a>';
+  }
+  var ret=ev.data_iso?addDays(ev.data_iso,30):null;
+  var now=new Date();now.setHours(0,0,0,0);
+  if(ret&&now<=ret){
+    return '<div class="status-line"><span class="dot dot-gray"></span><span style="color:var(--text-dim)">Evento concluso</span></div>'
+      +'<div class="plan-info"><strong>'+nomeEv+'</strong>'+dataEv+'<br>I tuoi dati restano disponibili fino al <strong>'+fmtDate(ret)+'</strong>.</div>'
+      +'<a href="'+dashUrl+'" class="btn-dashboard">Scarica i tuoi dati →</a>';
+  }
+  return '<div class="status-line"><span class="dot dot-gray"></span><span style="color:var(--text-dim)">Evento concluso</span></div>'
+    +'<div class="plan-info">Il periodo di disponibilit&agrave; dei dati di questo evento &egrave; terminato.</div>';
+}
+
+function buildUpsell(){
+  return '<div class="upsell"><h3>🎉 Organizza un nuovo evento</h3><p>Pronto per il prossimo? Scegli il pacchetto.</p><div class="pkg-grid">'
+    +'<div class="pkg"><div class="pkg-name">Evento Base</div><div class="pkg-price">€29</div><a href="'+payLink(PAYMENT_LINKS.base)+'" target="_blank">Acquista</a></div>'
+    +'<div class="pkg"><div class="pkg-name">Evento Pro</div><div class="pkg-price">€79</div><a href="'+payLink(PAYMENT_LINKS.pro)+'" target="_blank">Acquista</a></div>'
+    +'<div class="pkg"><div class="pkg-name">Agenzia mensile</div><div class="pkg-price">€69<span>/mese</span></div><a href="'+payLink(PAYMENT_LINKS.agenzia_mensile)+'" target="_blank">Abbonati</a></div>'
+    +'<div class="pkg"><div class="pkg-name">Agenzia annuale</div><div class="pkg-price">€588<span>/anno</span></div><a href="'+payLink(PAYMENT_LINKS.agenzia_annuale)+'" target="_blank">Abbonati</a></div>'
+    +'</div></div>';
+}
+
+/* ---------- Punto Info (regola alla disdetta: accesso fino a fine periodo + 7 giorni,
+   poi cancellate le richieste; pagine degli eventi conservate 12 mesi) ---------- */
+function reactivateInfoBlock(){
+  return '<div class="pkg-grid" style="margin-top:14px">'
+    +'<div class="pkg"><div class="pkg-name">Punto Info mensile</div><div class="pkg-price">€9,90<span>/mese</span></div><a href="'+payLink(PAYMENT_LINKS.info_mensile)+'" target="_blank">Riattiva</a></div>'
+    +'<div class="pkg"><div class="pkg-name">Punto Info annuale</div><div class="pkg-price">€79<span>/anno</span></div><a href="'+payLink(PAYMENT_LINKS.info_annuale)+'" target="_blank">Riattiva</a></div>'
+    +'</div>';
+}
+
+function renderInfo(order,dashUrl){
+  var state=agenziaState(order);
+  if(state==='active'){
+    var rinnovo=(order.subscription_renews_at&&new Date(order.subscription_renews_at)>new Date())?('<br>Attivo fino al <strong>'+fmtDate(new Date(order.subscription_renews_at))+'</strong>, poi si rinnova automaticamente.'):'';
+    return '<div class="status-line"><span class="dot dot-green"></span><span style="color:var(--green)">Abbonamento attivo</span></div>'
+      +'<div class="plan-info">Eventi illimitati: pagina informativa e richieste di contatto.'+rinnovo+'</div>'
+      +'<a href="'+dashUrl+'" class="btn-dashboard">Accedi alla Dashboard Punto Info →</a>'
+      +'<a href="'+PORTAL_URL+'" target="_blank" class="upgrade-link">Gestisci abbonamento o metodo di pagamento →</a>';
+  }
+  if(state==='payment_issue'){
+    return renderPaymentIssue(dashUrl,'Punto Info');
+  }
+  if(state==='scheduled'){
+    return renderScheduled(order,dashUrl,'Punto Info');
+  }
+  if(state==='grace'){
+    var exp=order.subscription_expires_at?fmtDate(new Date(order.subscription_expires_at)):'';
+    return '<div class="status-line"><span class="dot dot-gold"></span><span style="color:var(--gold)">Abbonamento annullato</span></div>'
+      +'<div class="plan-info">Puoi accedere ancora fino al <strong>'+exp+'</strong>. Dopo questa data le richieste di contatto ricevute verranno cancellate, mentre le pagine dei tuoi eventi resteranno conservate per 12 mesi: se ti riabboni entro questo periodo le ritroverai.</div>'
+      +'<a href="'+dashUrl+'" class="btn-dashboard">Accedi alla Dashboard Punto Info →</a>'
+      +reactivateInfoBlock()
+      +linkDettagli();
+  }
+  var testo='Riattiva l\'abbonamento per tornare a usare la dashboard.';
+  var fine=fineConservazione(order);
+  if(fine){
+    if(new Date()<=fine){testo='Le pagine dei tuoi eventi restano conservate fino al <strong>'+fmtDate(fine)+'</strong>: riabbonati entro questa data per ritrovarle.';}
+    else{testo='Il periodo di conservazione &egrave; terminato: riabbonati per ricominciare.';}
+  }
+  return '<div class="status-line"><span class="dot dot-gray"></span><span style="color:var(--red)">Abbonamento scaduto</span></div>'
+    +'<div class="plan-info">'+testo+'</div>'
+    +reactivateInfoBlock()
+    +linkDettagli();
+}
+
+function buildUpsellInfo(){
+  return '<div class="upsell"><h3>🎟️ Vuoi anche raccogliere iscrizioni?</h3><p>Con Base, Pro e Agenzia le persone si iscrivono direttamente dalla pagina del tuo evento e tu gestisci iscritti e presenze dalla dashboard.</p><div class="pkg-grid">'
+    +'<div class="pkg"><div class="pkg-name">Evento Base</div><div class="pkg-price">€29</div><a href="'+payLink(PAYMENT_LINKS.base)+'" target="_blank">Acquista</a></div>'
+    +'<div class="pkg"><div class="pkg-name">Evento Pro</div><div class="pkg-price">€79</div><a href="'+payLink(PAYMENT_LINKS.pro)+'" target="_blank">Acquista</a></div>'
+    +'<div class="pkg"><div class="pkg-name">Agenzia mensile</div><div class="pkg-price">€69<span>/mese</span></div><a href="'+payLink(PAYMENT_LINKS.agenzia_mensile)+'" target="_blank">Abbonati</a></div>'
+    +'<div class="pkg"><div class="pkg-name">Agenzia annuale</div><div class="pkg-price">€588<span>/anno</span></div><a href="'+payLink(PAYMENT_LINKS.agenzia_annuale)+'" target="_blank">Abbonati</a></div>'
+    +'</div></div>';
+}
+
+/* Avviso per chi arriva dal pagamento Stripe (area-personale.html?acquisto=1) */
+function updateBuyNotice(){
+  var n=document.getElementById('buyNotice');
+  if(!n)return;
+  if(!ACQUISTO){n.style.display='none';return;}
+  n.textContent=accessToken
+    ?'✅ Pagamento ricevuto! Il nuovo acquisto compare qui sotto: se non lo vedi ancora, ricarica la pagina tra qualche istante.'
+    :'✅ Pagamento ricevuto! Controlla la tua email, anche nella cartella spam: ti abbiamo mandato il link per impostare la password. Se hai già un account, puoi accedere subito qui sotto.';
+  n.style.display='block';
+}
+
+var accNewsletterState = false;
+var hasAgenzia = false;
+
+function openAccount(){
+  var card = document.getElementById('accCard');
+  card.style.display = 'block';
+  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  hideAccAlerts();
+  /* Pre-carica nome/cognome dall'ordine */
+  var nm = document.querySelector('#resultArea strong');
+  /* Carica dati utente da Supabase Auth */
+  loadAccountData();
+}
+
+function closeAccount(){
+  document.getElementById('accCard').style.display = 'none';
+}
+
+function hideAccAlerts(){
+  document.getElementById('accAlertErr').style.display = 'none';
+  document.getElementById('accAlertOk').style.display = 'none';
+}
+
+function showAccErr(msg){ hideAccAlerts(); var a=document.getElementById('accAlertErr'); a.textContent='⚠️ '+msg; a.style.display='block'; }
+function showAccOk(msg){ hideAccAlerts(); var a=document.getElementById('accAlertOk'); a.textContent='✓ '+msg; a.style.display='block'; }
+
+async function loadAccountData(){
+  try {
+    /* Legge dati Auth + orders in parallelo */
+    var rAuth = fetch(SB_URL+'/auth/v1/user', { headers: sbH(accessToken) });
+    var rOrders = sbGet('orders', { email: currentEmail }, 'nome,cognome,newsletter', accessToken);
+    var u = await (await rAuth).json();
+    var orders = await rOrders;
+
+    /* Nome e cognome: priorita' a user_metadata, fallback su orders */
+    var nomeAuth = (u && u.user_metadata && u.user_metadata.nome) ? u.user_metadata.nome : '';
+    var cognomeAuth = (u && u.user_metadata && u.user_metadata.cognome) ? u.user_metadata.cognome : '';
+    var nomeOrd = (orders && orders.length && orders[0].nome) ? orders[0].nome : '';
+    var cognomeOrd = (orders && orders.length && orders[0].cognome) ? orders[0].cognome : '';
+
+    document.getElementById('accNome').value = nomeAuth || nomeOrd;
+    document.getElementById('accCognome').value = cognomeAuth || cognomeOrd;
+
+    /* Newsletter */
+    if(orders && orders.length){
+      accNewsletterState = !!orders[0].newsletter;
+      var tog = document.getElementById('accTogNewsletter');
+      if(accNewsletterState) tog.classList.add('on'); else tog.classList.remove('on');
+    }
+    /* Mostra sezione Stripe solo se ha un abbonamento (Agenzia o Punto Info) */
+    var stripeLink = document.getElementById('accStripeLink');
+    if(stripeLink) stripeLink.href = PORTAL_URL;
+    document.getElementById('accStripeSection').style.display = hasAgenzia ? 'block' : 'none';
+  } catch(e) { showAccErr('Errore nel caricamento dei dati.'); }
+}
+
+function toggleAccNewsletter(){
+  accNewsletterState = !accNewsletterState;
+  var tog = document.getElementById('accTogNewsletter');
+  if(accNewsletterState) tog.classList.add('on'); else tog.classList.remove('on');
+}
+
+async function saveProfile(){
+  var nome = (document.getElementById('accNome').value || '').trim();
+  var cognome = (document.getElementById('accCognome').value || '').trim();
+  if(!nome){ showAccErr('Inserisci almeno il nome.'); return; }
+  var btn = document.getElementById('accSaveProfile');
+  btn.disabled = true; btn.textContent = 'Salvo...';
+  try {
+    /* Aggiorna user_metadata su Supabase Auth */
+    var r = await fetch(SB_URL+'/auth/v1/user', {
+      method: 'PUT',
+      headers: sbH(accessToken),
+      body: JSON.stringify({ data: { nome: nome, cognome: cognome } })
+    });
+    if(!r.ok) throw new Error('Errore aggiornamento');
+    /* Aggiorna anche orders (nome/cognome) */
+    var orders = await sbGet('orders', { email: currentEmail }, 'id', accessToken);
+    if(orders && orders.length){
+      await fetch(SB_URL+'/rest/v1/orders?id=eq.'+orders[0].id, {
+        method: 'PATCH',
+        headers: { ...sbH(accessToken), 'Prefer': 'return=minimal' },
+        body: JSON.stringify({ nome: nome, cognome: cognome, newsletter: accNewsletterState })
+      });
+    }
+    showAccOk('Dati salvati correttamente.');
+    /* Aggiorna il saluto nella topbar */
+    var nm = document.querySelector('#resultArea strong');
+    if(nm) nm.textContent = nome;
+  } catch(e){ showAccErr('Errore nel salvataggio. Riprova.'); }
+  btn.disabled = false; btn.textContent = 'Salva dati';
+}
+
+async function savePassword(){
+  var pwd = document.getElementById('accNewPwd').value;
+  var conf = document.getElementById('accConfPwd').value;
+  if(!pwd || pwd.length < 8){ showAccErr('La password deve essere di almeno 8 caratteri.'); return; }
+  if(pwd !== conf){ showAccErr('Le due password non coincidono.'); return; }
+  var btn = document.getElementById('accSavePwd');
+  btn.disabled = true; btn.textContent = 'Salvo...';
+  try {
+    var r = await fetch(SB_URL+'/auth/v1/user', {
+      method: 'PUT',
+      headers: sbH(accessToken),
+      body: JSON.stringify({ password: pwd })
+    });
+    if(!r.ok) throw new Error('Errore aggiornamento password');
+    document.getElementById('accNewPwd').value = '';
+    document.getElementById('accConfPwd').value = '';
+    showAccOk('Password aggiornata correttamente.');
+  } catch(e){ showAccErr('Errore nel cambio password. Riprova.'); }
+  btn.disabled = false; btn.textContent = 'Cambia password';
+}
+
+function doLogout(){
+  sessionStorage.removeItem('ef_at');sessionStorage.removeItem('ef_email');
+  accessToken='';currentEmail='';hasAgenzia=false;
+  document.getElementById('resultArea').innerHTML='';
+  document.getElementById('accCard').style.display='none';
+  document.getElementById('emailInput').value='';document.getElementById('pwdInput').value='';
+  document.getElementById('loginBtn').disabled=false;document.getElementById('loginBtn').textContent='Accedi →';
+  document.getElementById('loginCard').style.display='block';
+  hideAlert();
+  updateBuyNotice();
+}
+
+/* ============================================================
+   TEAM (ambiente di prova): accessi come collaboratore o cliente di un'agenzia
+   ============================================================ */
+var teamNomeUtente='';
+function teamEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+async function teamPost(nome,headers){
+  var r=await fetch(SB_URL+'/rest/v1/rpc/'+nome,{method:'POST',headers:headers,body:'{}'});
+  if(!r.ok)throw new Error('rpc');
+  return r.json();
+}
+async function teamSchede(){
+  teamNomeUtente='';
+  var accessi=[];
+  try{accessi=await teamPost('membro_miei_accessi',sbH(accessToken))||[];}catch(e){accessi=[];}
+  if(!accessi.length)return '';
+  var out='';
+  for(var i=0;i<accessi.length;i++){
+    var a=accessi[i];
+    if(!teamNomeUtente&&a.nome)teamNomeUtente=a.nome;
+    var h=sbH(accessToken);h['x-ef-token']=a.token;
+    var evs=null;
+    try{evs=await teamPost('membro_eventi',h);}catch(e){evs=null;}
+    var cliente=a.ruolo==='cliente';
+    var lista;
+    if(evs===null){lista='<div class="plan-info">Non riesco a leggere gli eventi in questo momento. <button class="link-btn" onclick="loadDashboards()">Riprova</button></div>';}
+    else if(!evs.length){lista='<div class="plan-info">'+(cliente?'Per ora non ti &egrave; stato assegnato nessun evento da seguire.':'Per ora non ti &egrave; stato affidato nessun evento.')+'</div>';}
+    else{
+      lista='<div class="plan-info" style="margin-bottom:8px">'+(cliente?'Eventi che puoi seguire:':'Eventi affidati a te:')+'</div><ul style="list-style:none;margin:0 0 16px;padding:0">';
+      evs.forEach(function(e){lista+='<li style="font-size:13px;line-height:1.6;padding:6px 0;border-bottom:1px solid var(--border)"><strong style="color:var(--text)">'+teamEsc(e.nome||'')+'</strong>'+(e.data_iso?' <span style="color:var(--text-dim)">'+isoToIt(e.data_iso)+'</span>':'')+'</li>';});
+      lista+='</ul>';
+    }
+    out+='<div class="plan-card"><div class="plan-card-head"><span class="plan-name">Team di '+teamEsc(a.agenzia||'un\'agenzia')+'</span><span class="plan-badge badge-agenzia">'+(cliente?'CLIENTE':'COLLABORATORE')+'</span></div>'
+      +'<div class="status-line"><span class="dot dot-green"></span><span style="color:var(--green)">Accesso attivo</span></div>'
+      +'<div class="plan-info">'+(cliente?'Puoi seguire l\'andamento dei tuoi eventi: iscrizioni, posti disponibili e presenze.':'Gestisci gli eventi che l\'agenzia ti affida, con i permessi che ha scelto per te.')+'</div>'
+      +lista
+      +'<div class="plan-info" style="font-size:12px;color:var(--text-dim);margin-bottom:0">Ambiente di prova: '+(cliente?'la pagina per seguire gli eventi arriva nella fase 4.':'la tua dashboard di collaboratore arriva nella fase 3.')+'</div>'
+      +'</div>';
+  }
+  return out;
+}
+
+(function(){
+  var at=sessionStorage.getItem('ef_at'),em=sessionStorage.getItem('ef_email');
+  if(at&&em){accessToken=at;currentEmail=em;document.getElementById('loginCard').style.display='none';}
+  updateBuyNotice();
+  if(at&&em){loadDashboards();}
+})();
+</script>
+</body>
+</html>
