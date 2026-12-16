@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<!-- EventsFun | Newsletter Agenzia TEAM (AMBIENTE DI PROVA) | team v1.0 16/12/2026: copia di newsletter-agenzia v2.5 con la modalita' collaboratore: aperta dalla dashboard di prova da un collaboratore con il permesso newsletter, mostra solo i suoi eventi; invio e allegati passano dalla funzione team-membro (che controlla permesso ed eventi e chiama send-newsletter e materiale-signed-upload con il codice del capogruppo, che non arriva mai alla pagina); newsletter programmate con le regole del collaboratore; nello storico solo le sue newsletter (membro_newsletter_storico). Con ?token= funziona come la pagina vera. Area personale verso la copia di prova. -->
+<!-- EventsFun | Newsletter Agenzia | v2.5 05/11/2026: menu a tendina con la freccina, uguali su tutti i dispositivi (Safari compreso); nella scelta degli eventi "data - N iscritti newsletter" senza doppio trattino. v2.4 31/10/2026: titolo della pagina senza doppio trattino. v2.3 31/10/2026: schermata "Account sospeso" per gli account messi in pausa o bloccati dal gestionale. v2.2 B27: invio immediato protetto (codice di accesso + eventi, destinatari calcolati dal server, limite 24 ore, storico scritto dal server) -->
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+<meta name="robots" content="noindex,nofollow">
+<script>
+/* Team (prova) -- collaboratore? Se nell'indirizzo c'e' ?token= e' il capogruppo, come sempre.
+   Altrimenti, se su questo dispositivo l'ultima modalita' usata e' "collaboratore", si usa il suo codice personale. */
+(function () {
+  try {
+    var p = new URLSearchParams(window.location.search);
+    if (p.get('token')) return;
+    if (localStorage.getItem('ef_team_prova_modo') === 'membro') window.EF_MEMBRO = localStorage.getItem('ef_membro_team_prova') || null;
+  } catch (e) {}
+})();
+function efMembroMessaggio(icona, titolo, testo) {
+  document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:#0A0A0A;font-family:DM Sans,Arial,sans-serif">'
+    + '<div style="max-width:440px;width:100%;background:#111;border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:32px 26px;text-align:center">'
+    + '<div style="font-size:34px">' + icona + '</div><h2 style="font-size:20px;color:#F5F0E8;margin:10px 0">' + titolo + '</h2>'
+    + '<p style="font-size:14px;line-height:1.6;color:rgba(240,237,232,0.75);margin:0 0 18px">' + testo + '</p>'
+    + '<a href="agenzia-dashboard-team-prova.html" style="display:inline-block;padding:12px 22px;border-radius:10px;background:#C9A96E;color:#0A0A0A;font-weight:700;font-size:14px;text-decoration:none">Torna alla dashboard</a></div></div>';
+}
+async function efMembroRpc(nome, args, token) {
+  var r = await fetch('https://vousendridklswygvqpl.supabase.co/rest/v1/rpc/' + nome, {
+    method: 'POST',
+    headers: { 'apikey': 'sb_publishable_E1TzusZXAVuEY5aFqqsv6g_ilytdBP1', 'Authorization': 'Bearer sb_publishable_E1TzusZXAVuEY5aFqqsv6g_ilytdBP1', 'Content-Type': 'application/json', 'x-ef-token': token },
+    body: JSON.stringify(args || {})
+  });
+  var t = await r.text(); var j = null;
+  try { j = t ? JSON.parse(t) : null; } catch (e) { j = null; }
+  if (!r.ok) throw new Error((j && j.message) ? j.message : 'Operazione non riuscita');
+  return j;
+}
+</script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Newsletter | EventsFun</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0A0A0A;
+      --bg2: #111111;
+      --bg3: #1A1A1A;
+      --border: #2A2A2A;
+      --gold: #C9A96E;
+      --gold-dim: rgba(201,169,110,0.15);
+      --gold-hover: #D9BC8A;
+      --text: #E8E8E8;
+      --text-dim: #b0b0b0;
+      --text-muted: #909090;
+      --danger: #E05555;
+      --danger-dim: rgba(224,85,85,0.12);
+      --success: #4CAF7D;
+      --success-dim: rgba(76,175,125,0.12);
+      --warn: #E0A855;
+      --warn-dim: rgba(224,168,85,0.12);
+      --radius: 10px;
+      --radius-sm: 6px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .navbar-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+    }
+    .navbar-logo span { color: var(--gold); }
+    .navbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .nav-btn.active { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+    .nav-hamburger {
+      display: none;
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-mob-menu {
+      display: none;
+      position: absolute;
+      top: 60px; right: 12px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      z-index: 200;
+      min-width: 180px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-mob-menu.open { display: flex; }
+    .nav-mob-item {
+      display: block;
+      font-size: 13px;
+      color: var(--text-dim);
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+    .nav-mob-item:hover { background: rgba(255,255,255,0.06); color: var(--text); }
+
+    /* ===== LAYOUT ===== */
+    #auth-screen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 60px);
+      padding: 24px;
+    }
+    .auth-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+    .auth-card h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .auth-card p { color: var(--text-dim); font-size: 14px; margin-bottom: 24px; }
+
+    #main-app { display: none; }
+
+    .page-header {
+      padding: 32px 24px 0;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .page-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .page-subtitle { color: var(--text-dim); font-size: 14px; }
+
+    /* ===== TABS ===== */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      padding: 24px 24px 0;
+      max-width: 1100px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 18px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+    .tab-badge {
+      background: var(--gold-dim);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 20px;
+    }
+
+    .tab-content { display: none; padding: 28px 24px; max-width: 1100px; margin: 0 auto; }
+    .tab-content.active { display: block; }
+
+    /* ===== CARDS ===== */
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* ===== FORM ===== */
+    .form-group { margin-bottom: 18px; }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      padding: 10px 14px;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-textarea { min-height: 120px; resize: vertical; }
+    .form-select { appearance: none; cursor: pointer; }
+    .form-hint { font-size: 12px; color: var(--text-muted); margin-top: 5px; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #0A0A0A;
+      font-weight: 600;
+    }
+    .btn-gold:hover { background: var(--gold-hover); }
+    .btn-gold:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-danger {
+      background: transparent;
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      font-size: 13px;
+      padding: 5px 12px;
+    }
+    .btn-danger:hover { background: var(--danger-dim); }
+    .btn-sm { padding: 5px 12px; font-size: 13px; }
+
+    /* ===== BADGES ===== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .badge-gold { background: var(--gold-dim); color: var(--gold); }
+    .badge-green { background: var(--success-dim); color: var(--success); }
+    .badge-red { background: var(--danger-dim); color: var(--danger); }
+    .badge-gray { background: rgba(255,255,255,0.05); color: var(--text-muted); }
+
+    /* ===== EVENTO CARD (lista) ===== */
+    .evento-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .evento-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      cursor: pointer;
+      user-select: none;
+      gap: 12px;
+      transition: background 0.15s;
+    }
+    .evento-card-header:hover { background: var(--bg3); }
+    .evento-card-info { flex: 1; min-width: 0; }
+    .evento-nome {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .evento-meta { font-size: 13px; color: var(--text-dim); margin-top: 2px; }
+    .evento-card-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .toggle-icon { color: var(--text-muted); font-size: 18px; transition: transform 0.2s; }
+    .evento-card.open .toggle-icon { transform: rotate(180deg); }
+    .evento-iscritti-list {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 0;
+    }
+    .evento-card.open .evento-iscritti-list { display: block; }
+
+    .iscritto-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .iscritto-row:last-child { border-bottom: none; }
+    .iscritto-info { flex: 1; min-width: 0; }
+    .iscritto-nome { font-size: 14px; font-weight: 500; }
+    .iscritto-email { font-size: 13px; color: var(--text-dim); }
+
+    /* ===== NEWSLETTER SEND ===== */
+    .eventi-selector {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .evento-check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .evento-check-item:hover { border-color: var(--gold); }
+    .evento-check-item input[type="checkbox"] {
+      accent-color: var(--gold);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .evento-check-item.selected { border-color: var(--gold); background: var(--gold-dim); }
+    .check-nome { font-weight: 500; font-size: 14px; }
+    .check-count { font-size: 13px; color: var(--text-dim); }
+    .check-spacer { flex: 1; }
+
+    .dest-counter {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .dest-counter .num {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .dest-counter .label { font-size: 13px; color: var(--text-dim); }
+
+    /* ===== RICH TEXT EDITOR ===== */
+    .editor-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      padding: 8px;
+    }
+    .tb-btn {
+      background: none;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      padding: 5px 9px;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .tb-btn:hover { background: var(--border); color: var(--text); }
+    .tb-btn.active { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+    .tb-sep { width: 1px; background: var(--border); margin: 2px 4px; }
+    .editor-area {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      line-height: 1.7;
+      min-height: 220px;
+      padding: 14px;
+      outline: none;
+      overflow-y: auto;
+    }
+    .editor-area:focus { border-color: var(--gold); }
+    .editor-area a { color: var(--gold); }
+    .editor-area img { max-width: 100%; border-radius: 6px; margin: 8px 0; }
+
+    /* dialog link */
+    .link-dialog {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .link-dialog.open { display: flex; }
+    .link-dialog-box {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      width: 100%;
+      max-width: 420px;
+    }
+    .link-dialog-box h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    /* ===== ANTEPRIMA ===== */
+    .preview-frame {
+      background: #fff;
+      border-radius: var(--radius-sm);
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .preview-email-wrap {
+      max-width: 600px;
+      margin: 0 auto;
+      font-family: Arial, sans-serif;
+      color: #333;
+    }
+
+    /* ===== ALERT ===== */
+    .alert {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .alert.show { display: flex; }
+    .alert-success { background: var(--success-dim); border: 1px solid var(--success); color: var(--success); }
+    .alert-error { background: var(--danger-dim); border: 1px solid var(--danger); color: var(--danger); }
+    .alert-info { background: var(--gold-dim); border: 1px solid var(--gold); color: var(--gold); }
+
+    /* ===== EMPTY STATE ===== */
+    .empty-state {
+      text-align: center;
+      padding: 48px 24px;
+      color: var(--text-muted);
+    }
+    .empty-state .icon { font-size: 36px; margin-bottom: 12px; }
+    .empty-state p { font-size: 14px; }
+
+    /* ===== LOADING ===== */
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(201,169,110,0.3);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 32px;
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+
+    /* ===== SEARCH ===== */
+    .search-wrap { position: relative; margin-bottom: 16px; }
+    .search-wrap .form-input { padding-left: 36px; }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 15px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      .navbar { padding: 0 14px; position: relative; }
+      .navbar-actions { display: none; }
+      .nav-hamburger { display: flex; }
+      .page-header { padding: 20px 14px 0; }
+      .tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        padding: 12px 14px 0;
+        overflow-x: visible;
+      }
+      .tab-btn {
+        padding: 10px 8px;
+        font-size: 12px;
+        justify-content: center;
+        border-bottom: 2px solid transparent;
+        border-right: none;
+      }
+      .tab-btn.active { border-bottom-color: var(--gold); }
+      .tab-content { padding: 20px 14px; }
+      .card { padding: 14px; }
+      .page-title { font-size: 20px; }
+      .auth-card { padding: 24px 18px; }
+    }
+  
+/* 05/11/2026: menu a tendina disegnati dalla pagina, cosi' Safari (iPhone, iPad, Mac) non li mostra bianchi e illeggibili sui fondi scuri */
+select:not([multiple]):not([size]){-webkit-appearance:none!important;-moz-appearance:none!important;appearance:none!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23C9A96E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:12px 8px!important;padding-right:34px!important}
+select:not([multiple]):not([size])::-ms-expand{display:none}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="navbar-logo" id="navbarLogo" href="agenzia-dashboard.html" title="Vai alla dashboard">Events<span>Fun</span></a>
+  <div class="navbar-actions">
+    <a id="nav-dashboard" class="nav-btn" href="agenzia-dashboard.html">
+      &#9632; Dashboard
+    </a>
+    <a id="nav-area" class="nav-btn" href="area-personale-team-prova.html">
+      &#9632; Area personale
+    </a>
+  </div>
+  <button class="nav-hamburger" id="navHamburger" onclick="toggleMobMenu()" aria-label="Menu">☰</button>
+  <div class="nav-mob-menu" id="navMobMenu">
+    <a id="nav-dashboard-mob" class="nav-mob-item" href="agenzia-dashboard.html">&#9632; Dashboard</a>
+    <a class="nav-mob-item" href="area-personale-team-prova.html">&#9632; Area personale</a>
+  </div>
+</nav>
+
+<!-- AUTH SCREEN -->
+<div id="auth-screen">
+  <div class="auth-card">
+    <h2>Newsletter Agenzia</h2>
+    <p>Caricamento in corso...</p>
+    <div style="display:flex;justify-content:center;margin-top:16px;">
+      <div class="spinner"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="main-app">
+  <div class="page-header">
+    <div class="page-title">Newsletter</div>
+    <div class="page-subtitle">Gestisci e invia comunicazioni ai tuoi iscritti</div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('lista')">
+      &#9632; Lista iscritti
+      <span class="tab-badge" id="badge-lista">0</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('invia')">
+      &#9654; Invia newsletter
+    </button>
+    <button class="tab-btn" onclick="switchTab('programma')">
+      &#9200; Programma invio
+    </button>
+    <button class="tab-btn" onclick="switchTab('gestione')">
+      &#9998; Gestione
+    </button>
+    <button class="tab-btn" onclick="switchTab('storico')">
+      &#128196; Storico invii
+    </button>
+  </div>
+
+  <!-- TAB: LISTA ISCRITTI -->
+  <div class="tab-content active" id="tab-lista">
+    <div id="lista-loading" class="loading-row">
+      <div class="spinner"></div> Caricamento eventi e iscritti...
+    </div>
+    <div id="lista-eventi" style="display:none;"></div>
+    <div id="lista-empty" class="empty-state" style="display:none;">
+      <div class="icon">&#128231;</div>
+      <p>Nessun iscritto alla newsletter trovato.</p>
+    </div>
+  </div>
+
+  <!-- TAB: INVIA NEWSLETTER -->
+  <div class="tab-content" id="tab-invia">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Destinatari</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Seleziona uno o piu' eventi</label>
+        <div class="eventi-selector" id="eventi-selector">
+          <div class="loading-row" style="padding:16px;">
+            <div class="spinner"></div> Caricamento eventi...
+          </div>
+        </div>
+        <div class="form-hint">Solo iscritti con consenso newsletter saranno inclusi.</div>
+      </div>
+      <div class="dest-counter">
+        <span class="num" id="dest-count">0</span>
+        <div>
+          <div class="label">destinatari selezionati</div>
+          <div class="form-hint" id="dest-detail" style="margin-top:0;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Messaggio</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Oggetto email *</label>
+        <input class="form-input" type="text" id="nl-oggetto" placeholder="Es: Aggiornamento importante per l'evento..." />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Nome mittente *</label>
+        <input class="form-input" type="text" id="nl-mittente" placeholder="Es: Mario Rossi / Associazione XYZ" />
+        <div class="form-hint">Apparira' come nome mittente nell'email. L'invio avviene tramite EventsFun ma il reply-to sara' il tuo indirizzo.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email reply-to *</label>
+        <input class="form-input" type="email" id="nl-replyto" placeholder="tua@email.it" />
+        <div class="form-hint">Le risposte degli iscritti arriveranno a questo indirizzo.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Testo email *</label>
+        <div class="editor-toolbar">
+          <button class="tb-btn" onclick="execCmd('bold')" title="Grassetto"><b>B</b></button>
+          <button class="tb-btn" onclick="execCmd('italic')" title="Corsivo"><i>I</i></button>
+          <button class="tb-btn" onclick="execCmd('underline')" title="Sottolineato"><u>S</u></button>
+          <div class="tb-sep"></div>
+          <button class="tb-btn" onclick="execCmd('insertUnorderedList')" title="Elenco">&#8226; Lista</button>
+          <button class="tb-btn" onclick="insertLink()" title="Inserisci link">&#128279; Link</button>
+          <button class="tb-btn" onclick="saveSel();document.getElementById('nlImgFile').click()" title="Carica immagine dal dispositivo">&#128247; Carica img</button>
+          <button class="tb-btn" onclick="insertImage()" title="Inserisci immagine tramite URL pubblico">&#128444; Img URL</button>
+          <div class="tb-sep"></div>
+          <button class="tb-btn" onclick="document.getElementById('nlAttFile').click()" title="Allega un file all'email">&#128206; Allega</button>
+          <button class="tb-btn" onclick="execCmd('removeFormat')" title="Rimuovi formattazione">&#10006; Pulisci</button>
+        </div>
+        <input type="file" id="nlImgFile" accept="image/*" style="display:none" onchange="uploadNlImage(this)">
+        <input type="file" id="nlAttFile" style="display:none" onchange="addNlAttachment(this)">
+        <div
+          class="editor-area"
+          id="editor"
+          contenteditable="true"
+          role="textbox"
+          aria-multiline="true"
+          aria-label="Corpo email"
+          data-placeholder="Scrivi qui il tuo messaggio..."
+        ></div>
+        <div class="form-hint">Puoi usare grassetto, corsivo, elenchi, link, immagini (caricate o via URL) e allegati.</div>
+        <div id="nlAttList" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;"></div>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="mostraAnteprima()">&#128065; Anteprima</button>
+        <button class="btn btn-gold" id="btn-invia" onclick="inviaNewsletter()">&#9654; Invia newsletter</button>
+      </div>
+
+      <div id="alert-invia" class="alert" style="margin-top:16px;"></div>
+    </div>
+
+    <!-- ANTEPRIMA MODAL -->
+    <div id="anteprima-modal" style="display:none;">
+      <div class="card" style="margin-top:16px;">
+        <div class="card-header">
+          <div class="card-title">Anteprima email</div>
+          <button class="btn btn-outline btn-sm" onclick="chiudiAnteprima()">&#10006; Chiudi</button>
+        </div>
+        <div class="preview-frame">
+          <iframe id="preview-iframe" style="width:100%;min-height:500px;border:none;" title="Anteprima newsletter"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: PROGRAMMA INVIO -->
+  <div class="tab-content" id="tab-programma">
+
+    <!-- Elenco programmate -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Newsletter programmate</div>
+        <button class="btn btn-outline btn-sm" onclick="caricaProgrammate()">&#8635; Aggiorna</button>
+      </div>
+      <div id="prog-list-loading" class="loading-row">
+        <div class="spinner"></div> Caricamento...
+      </div>
+      <div id="prog-list" style="display:none;"></div>
+      <div id="prog-list-empty" class="empty-state" style="display:none;">
+        <div class="icon">&#9200;</div>
+        <p>Nessuna newsletter programmata al momento.</p>
+      </div>
+    </div>
+
+    <!-- Form nuova / modifica -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title" id="prog-form-title">Nuova newsletter programmata</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Evento *</label>
+        <select class="form-select" id="prog-evento" onchange="progCaricaPartecipanti()"></select>
+        <div class="form-hint">I destinatari saranno i partecipanti confermati di questo evento.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Oggetto email *</label>
+        <input class="form-input" type="text" id="prog-oggetto" placeholder="Es: Materiale del corso" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Nome mittente *</label>
+        <input class="form-input" type="text" id="prog-mittente" placeholder="Es: Mario Rossi / Associazione XYZ" />
+        <div class="form-hint">L'invio avviene tramite EventsFun, ma il reply-to sara' il tuo indirizzo.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email reply-to *</label>
+        <input class="form-input" type="email" id="prog-replyto" placeholder="tua@email.it" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Testo email *</label>
+        <div class="editor-toolbar">
+          <button class="tb-btn" onclick="progCmd('bold')" title="Grassetto"><b>B</b></button>
+          <button class="tb-btn" onclick="progCmd('italic')" title="Corsivo"><i>I</i></button>
+          <button class="tb-btn" onclick="progCmd('underline')" title="Sottolineato"><u>S</u></button>
+          <div class="tb-sep"></div>
+          <button class="tb-btn" onclick="progCmd('insertUnorderedList')" title="Elenco">&#8226; Lista</button>
+        </div>
+        <div
+          class="editor-area"
+          id="prog-editor"
+          contenteditable="true"
+          role="textbox"
+          aria-multiline="true"
+          aria-label="Corpo email programmata"
+          data-placeholder="Scrivi qui il tuo messaggio..."
+        ></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Materiale allegato (facoltativo)</label>
+        <input type="file" id="prog-file" style="display:none" onchange="progScegliFile(this)">
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('prog-file').click()">&#128206; Scegli file</button>
+        <div id="prog-file-info" style="margin-top:10px;display:none;"></div>
+        <div class="form-hint">Massimo 50 MB per file. I file leggeri possono andare anche come allegato, i pesanti solo come link.</div>
+      </div>
+
+      <div id="prog-materiale-opts" style="display:none;">
+        <div class="form-group">
+          <label class="form-label">Come inviare il materiale</label>
+          <select class="form-select" id="prog-modalita">
+            <option value="entrambi">Link di download + allegato</option>
+            <option value="link">Solo link di download</option>
+            <option value="allegato">Solo allegato</option>
+          </select>
+          <div class="form-hint" id="prog-modalita-hint"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Per quanti giorni resta scaricabile il materiale</label>
+          <select class="form-select" id="prog-scadenza">
+            <option value="7">7 giorni</option>
+            <option value="15">15 giorni</option>
+            <option value="30" selected>30 giorni</option>
+          </select>
+          <div class="form-hint">Il conteggio parte dalla data di invio. Scaduto il termine, il materiale si cancella da solo.</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Data e ora di invio *</label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input class="form-input" type="date" id="prog-data" style="max-width:200px;" />
+          <input class="form-input" type="time" id="prog-ora" style="max-width:140px;" />
+        </div>
+        <div class="form-hint">L'invio parte in automatico entro circa 15 minuti dall'orario scelto.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Destinatari (partecipanti dell'evento)</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button class="btn btn-outline btn-sm" onclick="progSelTutti(true)">Seleziona tutti</button>
+          <button class="btn btn-outline btn-sm" onclick="progSelTutti(false)">Deseleziona tutti</button>
+          <button class="btn btn-outline btn-sm" onclick="progDeselNonConsenso()">Deseleziona chi non ha il consenso</button>
+        </div>
+        <div class="dest-counter">
+          <span class="num" id="prog-dest-count">0</span>
+          <div>
+            <div class="label">destinatari selezionati</div>
+            <div class="form-hint" style="margin-top:0;">Di default sono inclusi tutti. Deseleziona chi non deve ricevere il materiale.</div>
+          </div>
+        </div>
+        <div id="prog-partecipanti" style="margin-top:12px;max-height:340px;overflow-y:auto;"></div>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-outline" id="prog-annulla-edit" style="display:none;" onclick="progResetForm()">Annulla modifica</button>
+        <button class="btn btn-gold" id="prog-salva" onclick="progSalva()">&#9200; Programma invio</button>
+      </div>
+
+      <div id="alert-prog" class="alert" style="margin-top:16px;"></div>
+    </div>
+  </div>
+
+  <!-- TAB: GESTIONE CANCELLAZIONI -->
+  <div class="tab-content" id="tab-gestione">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Gestione iscritti newsletter</div>
+      </div>
+      <p style="color:var(--text-dim);font-size:14px;margin-bottom:16px;">
+        Qui puoi rimuovere singoli iscritti dalla newsletter. L'azione e' reversibile solo manualmente su Supabase.
+      </p>
+
+      <div class="search-wrap">
+        <span class="search-icon">&#128269;</span>
+        <input class="form-input" type="text" id="search-gestione" placeholder="Cerca per nome o email..." oninput="filtraGestione()" />
+      </div>
+
+      <div id="gestione-loading" class="loading-row">
+        <div class="spinner"></div> Caricamento...
+      </div>
+      <div id="gestione-list" style="display:none;"></div>
+      <div id="gestione-empty" class="empty-state" style="display:none;">
+        <div class="icon">&#128231;</div>
+        <p>Nessun iscritto trovato.</p>
+      </div>
+    </div>
+    <div id="alert-gestione" class="alert"></div>
+  </div>
+
+  <!-- TAB: STORICO INVII -->
+  <div class="tab-content" id="tab-storico">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Storico newsletter inviate</div>
+      </div>
+      <div id="storico-loading" class="loading-row">
+        <div class="spinner"></div> Caricamento storico...
+      </div>
+      <div id="storico-list" style="display:none;"></div>
+      <div id="storico-empty" class="empty-state" style="display:none;">
+        <div class="icon">&#128196;</div>
+        <p>Nessuna newsletter inviata ancora.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL STORICO ANTEPRIMA -->
+<div id="storico-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:300;align-items:flex-start;justify-content:center;padding:28px 16px;backdrop-filter:blur(6px);overflow-y:auto;">
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;width:100%;max-width:680px;padding:24px;position:relative;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px;">
+      <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--gold);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" id="storico-modal-title"></div>
+      <button onclick="chiudiStoricoModal()" style="background:var(--bg3);border:1px solid var(--border);border-radius:50%;width:28px;height:28px;cursor:pointer;color:var(--text-dim);font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">&#10006;</button>
+    </div>
+    <div style="background:#fff;border-radius:8px;overflow:hidden;border:1px solid var(--border);">
+      <iframe id="storico-iframe" style="width:100%;min-height:300px;border:none;" title="Anteprima email inviata"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- DIALOG LINK -->
+<div class="link-dialog" id="link-dialog">
+  <div class="link-dialog-box">
+    <h3>Inserisci link</h3>
+    <div class="form-group">
+      <label class="form-label">Testo del link</label>
+      <input class="form-input" type="text" id="link-testo" placeholder="Es: Scopri di piu'" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">URL</label>
+      <input class="form-input" type="url" id="link-url" placeholder="https://..." />
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px;">
+      <button class="btn btn-outline" onclick="chiudiLinkDialog()">Annulla</button>
+      <button class="btn btn-gold" onclick="confermaLink()">Inserisci</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // ===== CONFIG =====
+  const SUPA_URL = 'https://vousendridklswygvqpl.supabase.co';
+  const SUPA_ANON = 'sb_publishable_E1TzusZXAVuEY5aFqqsv6g_ilytdBP1';
+
+  // ===== STATO =====
+  let currentToken = null;
+  let tokenPiano = null;     // piano dell'ordine collegato al token
+  let tokenScaduto = false;  // abbonamento scaduto (regola di fine abbonamento)
+  let tokenSospeso = false;  // account in pausa o bloccato dal gestionale
+  const DASH_PER_PIANO = { base: 'base-dashboard.html', pro: 'pro-dashboard.html', agenzia: 'agenzia-dashboard.html', info: 'info-dashboard.html' };
+  let allEvents = [];       // eventi dell'account
+  let nlData = {};          // { event_id: [registrations con newsletter=true] }
+  let gestioneData = [];    // array piatto per tab gestione
+  let savedRange = null;    // selezione per inserimento link
+
+  // ===== INIT =====
+  document.addEventListener('DOMContentLoaded', async () => {
+    const params = new URLSearchParams(window.location.search);
+    currentToken = params.get('token');
+    /* Team (prova): collaboratore */
+    if (!currentToken && window.EF_MEMBRO) { await membroAvvioNewsletter(); return; }
+
+    if (!currentToken) {
+      showAuthError('Token mancante. Accedi dalla tua area personale.');
+      return;
+    }
+
+    // Verifica token
+    const valid = await verificaToken(currentToken);
+    if (!valid) {
+      showAuthError('Token non valido o scaduto.');
+      return;
+    }
+
+    // Controllo piano: la newsletter e' solo per il piano Agenzia
+    if (tokenPiano && tokenPiano !== 'agenzia' && DASH_PER_PIANO[tokenPiano]) {
+      location.replace(DASH_PER_PIANO[tokenPiano] + '?token=' + encodeURIComponent(currentToken));
+      return;
+    }
+
+    // Abbonamento scaduto o account sospeso: la dashboard Agenzia mostra la schermata dedicata
+    if (tokenScaduto || tokenSospeso) {
+      location.replace('agenzia-dashboard.html?token=' + encodeURIComponent(currentToken));
+      return;
+    }
+
+    // Aggiorna link dashboard e area personale con token
+    document.getElementById('nav-dashboard').href = 'agenzia-dashboard.html?token=' + currentToken;
+    const navDashMob = document.getElementById('nav-dashboard-mob');
+    if (navDashMob) navDashMob.href = 'agenzia-dashboard.html?token=' + currentToken;
+    const navbarLogo = document.getElementById('navbarLogo');
+    if (navbarLogo) navbarLogo.href = 'agenzia-dashboard.html?token=' + currentToken;
+
+    // Mostra app
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('main-app').style.display = 'block';
+
+    // Carica dati
+    await caricaDati();
+  });
+
+  function showAuthError(msg) {
+    const sc = document.getElementById('auth-screen');
+    sc.querySelector('p').textContent = msg;
+    sc.querySelector('.spinner').style.display = 'none';
+    sc.querySelector('h2').style.color = '#E05555';
+  }
+
+  async function verificaToken(token) {
+    try {
+      const r = await fetch(
+        SUPA_URL + '/rest/v1/activations?token=eq.' + encodeURIComponent(token) + '&select=id,activated,stato,orders(piano,subscription_status,subscription_expires_at,sospeso_tipo)',
+        { headers: supaHeaders() }
+      );
+      const data = await r.json();
+      if (!data || data.length === 0) return false;
+      tokenPiano = (data[0].orders && data[0].orders.piano) ? data[0].orders.piano : null;
+      /* Abbonamento scaduto: stesso criterio della dashboard Agenzia. Tolleranza e pagamento
+         non riuscito senza data (Stripe sta riprovando) restano permessi. */
+      const ord = data[0].orders || {};
+      tokenSospeso = !!ord.sospeso_tipo;
+      if (ord.subscription_status === 'canceled' || ord.subscription_status === 'past_due') {
+        const scad = ord.subscription_expires_at ? new Date(ord.subscription_expires_at) : null;
+        const riprova = ord.subscription_status === 'past_due' && !scad;
+        const inTolleranza = scad && new Date() < scad;
+        tokenScaduto = !riprova && !inTolleranza;
+      }
+      // Accetta token attivato oppure active -- i token beta manuali possono avere stato variabile
+      return data[0].activated === true || data[0].stato === 'active' || data[0].stato === 'pending';
+    } catch { return false; }
+  }
+
+  function supaHeaders(extra) {
+    return Object.assign({
+      'apikey': SUPA_ANON,
+      'Authorization': 'Bearer ' + SUPA_ANON,
+      'Content-Type': 'application/json',
+      'x-ef-token': (currentToken || '')
+    }, extra || {});
+  }
+
+  // ===== CARICA DATI =====
+  async function caricaDati() {
+    try {
+      // Carica eventi direttamente per il token corrente (RLS-safe su events)
+      // Non usiamo activations->order_id perche' la RLS anon lo blocca
+      const rEvents = await fetch(
+        SUPA_URL + '/rest/v1/events?activation_token=eq.' + encodeURIComponent(currentToken) + '&select=id,nome,data_iso,ora,luogo,email_contatto,attivo,bozza&order=created_at.desc',
+        { headers: supaHeaders() }
+      );
+      if (!rEvents.ok) throw new Error('HTTP ' + rEvents.status);
+      const evData = await rEvents.json();
+      allEvents = Array.isArray(evData) ? evData.filter(e => !e.bozza) : [];
+    } catch (err) {
+      console.error('Errore caricamento eventi:', err);
+      allEvents = [];
+    }
+
+    // Per ogni evento carica iscritti con newsletter=true
+    nlData = {};
+    gestioneData = [];
+
+    for (const ev of allEvents) {
+      try {
+        const rReg = await fetch(
+          SUPA_URL + '/rest/v1/registrations?event_id=eq.' + ev.id + '&newsletter=eq.true&in_lista_attesa=eq.false&select=id,nome,cognome,email,event_id',
+          { headers: supaHeaders() }
+        );
+        const regs = await rReg.json() || [];
+        nlData[ev.id] = regs;
+        regs.forEach(r => gestioneData.push({ ...r, evento_nome: ev.nome }));
+      } catch (evErr) {
+        console.warn('Errore caricamento iscritti evento', ev.id, evErr);
+        nlData[ev.id] = [];
+      }
+    }
+
+    // Render sempre, anche se allEvents e' vuoto
+    renderLista();
+    renderSelectorInvia();
+    renderGestione();
+    renderProgEventi();
+    caricaProgrammate();
+  }
+
+
+  // ===== TAB LISTA ISCRITTI =====
+  function renderLista() {
+    const container = document.getElementById('lista-eventi');
+    const loading = document.getElementById('lista-loading');
+    const empty = document.getElementById('lista-empty');
+
+    loading.style.display = 'none';
+
+    const totale = Object.values(nlData).reduce((s, a) => s + a.length, 0);
+    document.getElementById('badge-lista').textContent = totale;
+
+    if (allEvents.length === 0 || totale === 0) {
+      empty.style.display = 'block';
+      return;
+    }
+
+    container.style.display = 'block';
+    container.innerHTML = '';
+
+    allEvents.forEach(ev => {
+      const iscritti = nlData[ev.id] || [];
+      if (iscritti.length === 0) return; // nascondi eventi senza iscritti nl
+
+      const card = document.createElement('div');
+      card.className = 'evento-card';
+      card.id = 'evcard-' + ev.id;
+
+      const dataStr = ev.data_iso ? new Date(ev.data_iso + 'T00:00:00').toLocaleDateString('it-IT', { day: '2-digit', month: 'long', year: 'numeric' }) : 'Data non definita';
+
+      card.innerHTML = `
+        <div class="evento-card-header" onclick="toggleEventoCard('${ev.id}')">
+          <div class="evento-card-info">
+            <div class="evento-nome">${escHtml(ev.nome || 'Evento senza nome')}</div>
+            <div class="evento-meta">${dataStr}${ev.luogo ? ' &bull; ' + escHtml(ev.luogo) : ''}</div>
+          </div>
+          <div class="evento-card-right">
+            <span class="badge badge-gold">&#9993; ${iscritti.length} iscritti nl</span>
+            <span class="toggle-icon">&#8964;</span>
+          </div>
+        </div>
+        <div class="evento-iscritti-list">
+          ${iscritti.map(r => `
+            <div class="iscritto-row">
+              <div class="iscritto-info">
+                <div class="iscritto-nome">${escHtml(r.nome || '')} ${escHtml(r.cognome || '')}</div>
+                <div class="iscritto-email">${escHtml(r.email || '')}</div>
+              </div>
+              <span class="badge badge-green">&#10003; Iscritto nl</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function toggleEventoCard(id) {
+    const card = document.getElementById('evcard-' + id);
+    if (card) card.classList.toggle('open');
+  }
+
+  // ===== TAB INVIA =====
+  function renderSelectorInvia() {
+    const container = document.getElementById('eventi-selector');
+    if (allEvents.length === 0) {
+      container.innerHTML = '<div style="color:var(--text-muted);font-size:14px;padding:12px;">Nessun evento trovato.</div>';
+      return;
+    }
+
+    container.innerHTML = allEvents.map(ev => {
+      const count = (nlData[ev.id] || []).length;
+      const dataStr = ev.data_iso ? new Date(ev.data_iso + 'T00:00:00').toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
+      return `
+        <label class="evento-check-item" id="check-item-${ev.id}">
+          <input type="checkbox" value="${ev.id}" onchange="aggiornaDest()" ${count === 0 ? 'disabled' : ''} />
+          <div>
+            <div class="check-nome">${escHtml(ev.nome || 'Evento')}</div>
+            <div class="check-count">${dataStr ? dataStr + ' - ' : ''}${count} iscritti newsletter</div>
+          </div>
+          <span class="check-spacer"></span>
+          ${count === 0 ? '<span class="badge badge-gray">Nessun iscritto</span>' : '<span class="badge badge-gold">' + count + '</span>'}
+        </label>
+      `;
+    }).join('');
+
+    aggiornaDest();
+  }
+
+  function aggiornaDest() {
+    const checkboxes = document.querySelectorAll('#eventi-selector input[type="checkbox"]:checked');
+    let totale = 0;
+    const dettagli = [];
+
+    checkboxes.forEach(cb => {
+      const evId = cb.value;
+      const n = (nlData[evId] || []).length;
+      totale += n;
+      const ev = allEvents.find(e => e.id === evId);
+      if (ev) dettagli.push(escHtml(ev.nome || 'Evento') + ' (' + n + ')');
+    });
+
+    document.getElementById('dest-count').textContent = totale;
+    document.getElementById('dest-detail').textContent = dettagli.length > 0 ? dettagli.join(', ') : '';
+
+    // Aggiorna stile checkbox items
+    document.querySelectorAll('#eventi-selector .evento-check-item').forEach(item => {
+      const cb = item.querySelector('input[type="checkbox"]');
+      if (cb && cb.checked) item.classList.add('selected');
+      else item.classList.remove('selected');
+    });
+  }
+
+  // ===== EDITOR =====
+  function execCmd(cmd) {
+    document.getElementById('editor').focus();
+    document.execCommand(cmd, false, null);
+  }
+
+  let savedSelection = null;
+
+  function insertLink() {
+    // Salva selezione corrente
+    const sel = window.getSelection();
+    if (sel && sel.rangeCount > 0) {
+      savedSelection = sel.getRangeAt(0).cloneRange();
+      const selText = sel.toString();
+      document.getElementById('link-testo').value = selText || '';
+    }
+    document.getElementById('link-url').value = '';
+    document.getElementById('link-dialog').classList.add('open');
+    setTimeout(() => document.getElementById('link-url').focus(), 50);
+  }
+
+  function chiudiLinkDialog() {
+    document.getElementById('link-dialog').classList.remove('open');
+  }
+
+  function confermaLink() {
+    const testo = document.getElementById('link-testo').value.trim();
+    const url = document.getElementById('link-url').value.trim();
+    if (!url) { alert('Inserisci un URL valido.'); return; }
+
+    const editor = document.getElementById('editor');
+    editor.focus();
+
+    if (savedSelection) {
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(savedSelection);
+    }
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.textContent = testo || url;
+    link.target = '_blank';
+
+    const sel = window.getSelection();
+    if (sel && sel.rangeCount > 0) {
+      const range = sel.getRangeAt(0);
+      range.deleteContents();
+      range.insertNode(link);
+      range.collapse(false);
+    }
+    chiudiLinkDialog();
+  }
+
+  function insertImage() {
+    const url = prompt('URL immagine (deve essere un link pubblico):');
+    if (!url) return;
+    document.getElementById('editor').focus();
+    document.execCommand('insertImage', false, url);
+  }
+
+  function saveSel() {
+    const sel = window.getSelection();
+    if (sel && sel.rangeCount > 0) savedSelection = sel.getRangeAt(0).cloneRange();
+  }
+
+  async function uploadNlImage(input) {
+    const file = input.files && input.files[0];
+    input.value = '';
+    if (!file) return;
+    if (!file.type.startsWith('image/')) { alert('Seleziona un file immagine.'); return; }
+    if (file.size > 3 * 1024 * 1024) { alert('Immagine troppo grande: massimo 3 MB.'); return; }
+    const ext = ((file.name.split('.').pop() || 'png').toLowerCase().replace(/[^a-z0-9]/g, '')) || 'png';
+    const path = 'img/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+    try {
+      const up = await fetch(SUPA_URL + '/storage/v1/object/newsletter/' + path, {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + SUPA_ANON, 'apikey': SUPA_ANON, 'Content-Type': file.type },
+        body: file
+      });
+      if (!up.ok) { const t = await up.text(); alert('Caricamento immagine fallito. ' + t); return; }
+      const publicUrl = SUPA_URL + '/storage/v1/object/public/newsletter/' + path;
+      const editor = document.getElementById('editor');
+      editor.classList.remove('empty');
+      editor.focus();
+      if (savedSelection) { const s = window.getSelection(); s.removeAllRanges(); s.addRange(savedSelection); }
+      const img = document.createElement('img');
+      img.src = publicUrl;
+      img.style.maxWidth = '100%';
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount > 0) {
+        const range = sel.getRangeAt(0);
+        range.deleteContents();
+        range.insertNode(img);
+        range.collapse(false);
+      } else {
+        editor.appendChild(img);
+      }
+    } catch (e) {
+      alert('Errore di rete durante il caricamento dell\'immagine.');
+    }
+  }
+
+  // ===== ALLEGATI =====
+  let nlAttachments = [];
+  const NL_ATT_MAX = 5 * 1024 * 1024;        // 5 MB per file
+  const NL_ATT_TOTAL_MAX = 15 * 1024 * 1024; // 15 MB totali
+
+  function addNlAttachment(input) {
+    const file = input.files && input.files[0];
+    input.value = '';
+    if (!file) return;
+    if (file.size > NL_ATT_MAX) { alert('File troppo grande: massimo 5 MB per allegato.'); return; }
+    const totale = nlAttachments.reduce(function (a, x) { return a + x.size; }, 0) + file.size;
+    if (totale > NL_ATT_TOTAL_MAX) { alert('Allegati troppo pesanti: massimo 15 MB in totale.'); return; }
+    const reader = new FileReader();
+    reader.onload = function () {
+      const base64 = String(reader.result).split(',')[1] || '';
+      nlAttachments.push({ filename: file.name, content: base64, size: file.size });
+      renderNlAttList();
+    };
+    reader.onerror = function () { alert('Lettura del file non riuscita.'); };
+    reader.readAsDataURL(file);
+  }
+
+  function removeNlAttachment(idx) {
+    nlAttachments.splice(idx, 1);
+    renderNlAttList();
+  }
+
+  function renderNlAttList() {
+    const box = document.getElementById('nlAttList');
+    if (!box) return;
+    box.innerHTML = nlAttachments.map(function (a, i) {
+      const kb = Math.round(a.size / 1024);
+      return '<span style="display:inline-flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-size:12px;color:var(--text)">'
+        + '&#128206; ' + escAtt(a.filename) + ' <span style="color:var(--text-dim)">(' + kb + ' KB)</span>'
+        + '<span onclick="removeNlAttachment(' + i + ')" title="Rimuovi" style="cursor:pointer;color:var(--text-dim);font-weight:700;margin-left:2px">&#10006;</span></span>';
+    }).join('');
+  }
+
+  function escAtt(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  // Placeholder per editor vuoto
+  document.addEventListener('DOMContentLoaded', () => {
+    const editor = document.getElementById('editor');
+    if (!editor) return;
+    editor.addEventListener('focus', () => editor.classList.remove('empty'));
+    editor.addEventListener('blur', () => {
+      if (!editor.textContent.trim()) editor.classList.add('empty');
+    });
+    editor.classList.add('empty');
+  });
+
+  // ===== ANTEPRIMA =====
+  // Ricalcola l'altezza dell'iframe anteprima, anche dopo che le immagini si sono caricate
+  function fitPreviewIframe(iframe, maxH) {
+    function adjust() {
+      try {
+        const h = iframe.contentDocument.body.scrollHeight;
+        const target = maxH ? Math.min(h + 40, maxH) : (h + 40);
+        iframe.style.height = target + 'px';
+      } catch (e) {}
+    }
+    adjust();
+    setTimeout(adjust, 100);
+    setTimeout(adjust, 600);
+    setTimeout(adjust, 1500);
+    try {
+      const idoc = iframe.contentDocument || iframe.contentWindow.document;
+      const imgs = idoc.querySelectorAll('img');
+      imgs.forEach(function (im) {
+        im.addEventListener('load', adjust);
+        im.addEventListener('error', adjust);
+      });
+    } catch (e) {}
+  }
+
+  function mostraAnteprima() {
+    const oggetto = document.getElementById('nl-oggetto').value.trim();
+    const mittente = document.getElementById('nl-mittente').value.trim();
+    const corpo = document.getElementById('editor').innerHTML;
+
+    const html = buildEmailHtml(mittente, corpo, oggetto);
+
+    const modal = document.getElementById('anteprima-modal');
+    const iframe = document.getElementById('preview-iframe');
+    modal.style.display = 'block';
+
+    iframe.onload = null;
+    const doc = iframe.contentDocument || iframe.contentWindow.document;
+    doc.open();
+    doc.write(html);
+    doc.close();
+
+    fitPreviewIframe(iframe);
+
+    modal.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function chiudiAnteprima() {
+    document.getElementById('anteprima-modal').style.display = 'none';
+  }
+
+  function buildEmailHtml(mittente, corpo, oggetto) {
+    return `<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>${escHtml(oggetto)}</title>
+<style>
+body{margin:0;padding:20px;background:#f4f4f4;font-family:Arial,Helvetica,sans-serif;color:#333;}
+.wrap{max-width:600px;margin:0 auto;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.08);}
+.body{padding:32px 36px;}
+.body a{color:#C9A96E;}
+.body img{max-width:100%;height:auto;border-radius:6px;margin:8px 0;}
+.footer{background:#f9f9f9;border-top:1px solid #eee;padding:20px 36px;font-size:12px;color:#999;text-align:center;}
+.footer a{color:#999;}
+.unsubscribe{margin-top:8px;font-size:11px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="body">
+${corpo || '<p>Nessun contenuto.</p>'}
+</div>
+<div class="footer">
+${mittente ? '<div>' + escHtml(mittente) + '</div>' : ''}
+<div class="unsubscribe">Hai ricevuto questa email perche\' hai dato il consenso alla newsletter al momento dell\'iscrizione.<br/>
+Per cancellarti, rispondi a questa email con oggetto "Cancellami".</div>
+</div>
+</div>
+</body>
+</html>`;
+  }
+
+  // ===== INVIO NEWSLETTER =====
+  async function inviaNewsletter() {
+    const oggetto = document.getElementById('nl-oggetto').value.trim();
+    const mittente = document.getElementById('nl-mittente').value.trim();
+    const replyto = document.getElementById('nl-replyto').value.trim();
+    const corpo = document.getElementById('editor').innerHTML.trim();
+    const alertEl = document.getElementById('alert-invia');
+
+    // Validazione
+    if (!oggetto) return showAlert(alertEl, 'error', 'Inserisci l\'oggetto dell\'email.');
+    if (!mittente) return showAlert(alertEl, 'error', 'Inserisci il nome del mittente.');
+    if (!replyto || !replyto.includes('@')) return showAlert(alertEl, 'error', 'Inserisci un\'email di risposta valida.');
+    const corpoTesto = corpo.replace(/<br\s*\/?>/gi, '').replace(/<[^>]+>/g, '').trim();
+    if (!corpoTesto) return showAlert(alertEl, 'error', 'Scrivi il contenuto dell\'email.');
+
+    const checkboxes = document.querySelectorAll('#eventi-selector input[type="checkbox"]:checked');
+    if (checkboxes.length === 0) return showAlert(alertEl, 'error', 'Seleziona almeno un evento.');
+
+    // Raccogli email uniche
+    const emailSet = new Set();
+    checkboxes.forEach(cb => {
+      (nlData[cb.value] || []).forEach(r => { if (r.email) emailSet.add(r.email); });
+    });
+    const emails = [...emailSet];
+
+    if (emails.length === 0) return showAlert(alertEl, 'error', 'Nessun destinatario trovato per gli eventi selezionati.');
+
+    const conferma = confirm(
+      'Stai per inviare la newsletter a ' + emails.length + ' destinatari.\n\nOggetto: ' + oggetto + '\n\nConfermi l\'invio?'
+    );
+    if (!conferma) return;
+
+    const btn = document.getElementById('btn-invia');
+    btn.disabled = true;
+    btn.textContent = 'Invio in corso...';
+    showAlert(alertEl, 'info', 'Invio in corso, non chiudere la pagina...');
+
+    try {
+      const htmlEmail = buildEmailHtml(mittente, corpo, oggetto);
+
+      const eventIds = [...checkboxes].map(cb => cb.value);
+
+      const res = await fetch(SUPA_URL + '/functions/v1/send-newsletter', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPA_ANON,
+          'Authorization': 'Bearer ' + SUPA_ANON
+        },
+        body: JSON.stringify({
+          token: currentToken,
+          event_ids: eventIds,
+          subject: oggetto,
+          html: htmlEmail,
+          emails: emails,
+          replyTo: replyto,
+          fromName: mittente,
+          attachments: nlAttachments.map(function (a) { return { filename: a.filename, content: a.content }; })
+        })
+      });
+
+      let result = {};
+      try { result = await res.json(); } catch (e) { result = {}; }
+
+      if (res.status === 401 || res.status === 403) {
+        showAlert(alertEl, 'error', 'Accesso non valido o abbonamento scaduto. Torna alla dashboard e riprova.');
+        return;
+      }
+      if (res.status === 429) {
+        showAlert(alertEl, 'error', 'Hai raggiunto il limite di 10 newsletter nelle ultime 24 ore. Potrai inviarne un\'altra più tardi.');
+        return;
+      }
+
+      if (result.success) {
+        showAlert(alertEl, 'success', 'Newsletter inviata! ' + result.sent + ' email inviate' + (result.failed > 0 ? ', ' + result.failed + ' fallite.' : '.'));
+        // Salva log
+        const eventiSelezionati = [...checkboxes].map(cb => {
+          const ev = allEvents.find(e => e.id === cb.value);
+          return ev ? ev.nome : '';
+        }).filter(Boolean).join(', ');
+        // Lo storico lo scrive il server (B27); la pagina lo scrive solo se il server non l'ha fatto
+        if (!result.logged) await salvaLog(oggetto, mittente, replyto, emails.length, eventiSelezionati, htmlEmail);
+        // Reset form
+        document.getElementById('nl-oggetto').value = '';
+        document.getElementById('editor').innerHTML = '';
+        nlAttachments = [];
+        renderNlAttList();
+        document.querySelectorAll('#eventi-selector input[type="checkbox"]').forEach(c => { c.checked = false; });
+        aggiornaDest();
+      } else {
+        showAlert(alertEl, 'error', 'Errore invio: ' + (result.error || JSON.stringify(result)));
+      }
+    } catch (err) {
+      showAlert(alertEl, 'error', 'Errore di rete: ' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '&#9654; Invia newsletter';
+    }
+  }
+
+  // ===== TAB GESTIONE =====
+  function renderGestione() {
+    document.getElementById('gestione-loading').style.display = 'none';
+    const list = document.getElementById('gestione-list');
+    const empty = document.getElementById('gestione-empty');
+
+    if (gestioneData.length === 0) {
+      empty.style.display = 'block';
+      return;
+    }
+
+    list.style.display = 'block';
+    renderGestioneFiltered(gestioneData);
+  }
+
+  function renderGestioneFiltered(data) {
+    const list = document.getElementById('gestione-list');
+    const empty = document.getElementById('gestione-empty');
+
+    if (data.length === 0) {
+      list.innerHTML = '';
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+
+    // Raggruppa per evento
+    const byEvent = {};
+    data.forEach(r => {
+      if (!byEvent[r.event_id]) byEvent[r.event_id] = { nome: r.evento_nome, rows: [] };
+      byEvent[r.event_id].rows.push(r);
+    });
+
+    list.innerHTML = Object.entries(byEvent).map(([evId, gruppo]) => `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--gold);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);">
+          ${escHtml(gruppo.nome || 'Evento')}
+        </div>
+        ${gruppo.rows.map(r => `
+          <div class="iscritto-row" id="grow-${r.id}">
+            <div class="iscritto-info">
+              <div class="iscritto-nome">${escHtml(r.nome || '')} ${escHtml(r.cognome || '')}</div>
+              <div class="iscritto-email">${escHtml(r.email || '')}</div>
+            </div>
+            <button class="btn btn-danger" onclick="rimuoviNl('${r.id}', '${r.event_id}')">
+              &#10006; Rimuovi newsletter
+            </button>
+          </div>
+        `).join('')}
+      </div>
+    `).join('');
+  }
+
+  function filtraGestione() {
+    const q = document.getElementById('search-gestione').value.toLowerCase().trim();
+    if (!q) { renderGestioneFiltered(gestioneData); return; }
+    const filtered = gestioneData.filter(r =>
+      (r.nome || '').toLowerCase().includes(q) ||
+      (r.cognome || '').toLowerCase().includes(q) ||
+      (r.email || '').toLowerCase().includes(q)
+    );
+    renderGestioneFiltered(filtered);
+  }
+
+  async function rimuoviNl(regId, eventId) {
+    const alertEl = document.getElementById('alert-gestione');
+    if (!confirm('Rimuovere questo iscritto dalla newsletter? L\'iscrizione all\'evento rimane invariata.')) return;
+
+    try {
+      const res = await fetch(
+        SUPA_URL + '/rest/v1/registrations?id=eq.' + regId,
+        {
+          method: 'PATCH',
+          headers: supaHeaders({ 'Prefer': 'return=minimal' }),
+          body: JSON.stringify({ newsletter: false })
+        }
+      );
+
+      if (!res.ok) throw new Error('Errore aggiornamento');
+
+      // Aggiorna stato locale
+      nlData[eventId] = (nlData[eventId] || []).filter(r => r.id !== regId);
+      gestioneData = gestioneData.filter(r => r.id !== regId);
+
+      // Rimuovi riga dalla UI
+      const row = document.getElementById('grow-' + regId);
+      if (row) row.remove();
+
+      // Aggiorna badge lista
+      const totale = Object.values(nlData).reduce((s, a) => s + a.length, 0);
+      document.getElementById('badge-lista').textContent = totale;
+
+      // Aggiorna selettore invio
+      renderSelectorInvia();
+
+      showAlert(alertEl, 'success', 'Iscritto rimosso dalla newsletter.');
+      alertEl.classList.add('show');
+      setTimeout(() => alertEl.classList.remove('show'), 4000);
+
+    } catch (err) {
+      showAlert(alertEl, 'error', 'Errore: ' + err.message);
+      alertEl.classList.add('show');
+    }
+  }
+
+  // ===== TABS =====
+  // ===== STORICO =====
+  async function salvaLog(oggetto, mittente, replyTo, destinatari, eventiNomi, corpoHtml) {
+    try {
+      await fetch(SUPA_URL + '/rest/v1/newsletter_logs', {
+        method: 'POST',
+        headers: supaHeaders({ 'Prefer': 'return=minimal' }),
+        body: JSON.stringify({
+          activation_token: currentToken,
+          oggetto,
+          mittente,
+          reply_to: replyTo,
+          destinatari,
+          eventi_nomi: eventiNomi,
+          corpo_html: corpoHtml || null
+        })
+      });
+    } catch (err) {
+      console.warn('Errore salvataggio log newsletter:', err);
+    }
+  }
+
+  async function renderStorico() {
+    const loading = document.getElementById('storico-loading');
+    const list = document.getElementById('storico-list');
+    const empty = document.getElementById('storico-empty');
+
+    loading.style.display = 'flex';
+    list.style.display = 'none';
+    empty.style.display = 'none';
+
+    try {
+      const res = await fetch(
+        SUPA_URL + '/rest/v1/newsletter_logs?activation_token=eq.' + encodeURIComponent(currentToken) + '&order=created_at.desc&select=*',
+        { headers: supaHeaders() }
+      );
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const logs = await res.json();
+
+      loading.style.display = 'none';
+
+      if (!Array.isArray(logs) || logs.length === 0) {
+        empty.style.display = 'block';
+        return;
+      }
+
+      list.style.display = 'block';
+      // Salva i log in variabile globale per accesso da apriAnteprimaLog
+      window._storicoLogs = logs;
+      list.innerHTML = logs.map((log, idx) => {
+        const data = new Date(log.created_at).toLocaleDateString('it-IT', {
+          day: '2-digit', month: 'long', year: 'numeric'
+        });
+        const ora = new Date(log.created_at).toLocaleTimeString('it-IT', {
+          hour: '2-digit', minute: '2-digit'
+        });
+        return `
+          <div style="padding:16px 0;border-bottom:1px solid var(--border);">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <div style="flex:1;min-width:0;">
+                <div style="font-weight:600;font-size:14px;color:var(--text);margin-bottom:6px;">${escHtml(log.oggetto)}</div>
+                <div style="font-size:13px;color:var(--text-dim);margin-bottom:2px;">
+                  <strong style="color:var(--text-muted);">Mittente:</strong> ${escHtml(log.mittente)}
+                  &nbsp;&bull;&nbsp;
+                  <strong style="color:var(--text-muted);">Reply-to:</strong> ${escHtml(log.reply_to || '-')}
+                </div>
+                ${log.eventi_nomi ? '<div style="font-size:12px;color:var(--text-muted);margin-top:2px;"><strong>Eventi:</strong> ' + escHtml(log.eventi_nomi) + '</div>' : ''}
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0;">
+                <span class="badge badge-gold">${log.destinatari} destinatari</span>
+                <div style="font-size:11px;color:var(--text-muted);">${data} alle ${ora}</div>
+                ${log.corpo_html ? '<button class="btn btn-outline btn-sm" onclick="apriAnteprimaLog(' + idx + ')">&#128065; Visualizza</button>' : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Rimuovi bordo ultimo elemento
+      const lastEl = list.querySelector('div:last-child');
+      if (lastEl) lastEl.style.borderBottom = 'none';
+
+    } catch (err) {
+      loading.style.display = 'none';
+      empty.style.display = 'block';
+      console.error('Errore caricamento storico:', err);
+    }
+  }
+
+  function apriAnteprimaLog(idx) {
+    const log = window._storicoLogs && window._storicoLogs[idx];
+    if (!log || !log.corpo_html) return;
+    const modal = document.getElementById('storico-modal');
+    const iframe = document.getElementById('storico-iframe');
+    const title = document.getElementById('storico-modal-title');
+    if (title) title.textContent = log.oggetto;
+    modal.style.display = 'flex';
+    const doc = iframe.contentDocument || iframe.contentWindow.document;
+    doc.open();
+    doc.write(log.corpo_html);
+    doc.close();
+    fitPreviewIframe(iframe, 600);
+  }
+
+  function chiudiStoricoModal() {
+    document.getElementById('storico-modal').style.display = 'none';
+  }
+
+  function toggleMobMenu() {
+    var m = document.getElementById('navMobMenu');
+    if (m) m.classList.toggle('open');
+  }
+  document.addEventListener('click', function(e) {
+    var menu = document.getElementById('navMobMenu');
+    var btn = document.getElementById('navHamburger');
+    if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) {
+      menu.classList.remove('open');
+    }
+  });
+
+  function switchTab(name) {
+    document.querySelectorAll('.tab-btn').forEach((b, i) => {
+      const names = ['lista', 'invia', 'programma', 'gestione', 'storico'];
+      b.classList.toggle('active', names[i] === name);
+    });
+    document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    if (name === 'storico') renderStorico();
+    if (name === 'programma') caricaProgrammate();
+  }
+
+  // ===== UTILS =====
+  function escHtml(str) {
+    if (!str) return '';
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function showAlert(el, type, msg) {
+    el.className = 'alert alert-' + type + ' show';
+    el.textContent = msg;
+    if (type !== 'info') setTimeout(() => { el.classList.remove('show'); }, 6000);
+  }
+
+  // ===== PROGRAMMA INVIO =====
+  const PROG_SAFE_ATTACH = 7 * 1024 * 1024; // 7 MB reali: oltre, l'allegato rimbalza su Gmail/Outlook
+  const PROG_UPLOAD_FN = SUPA_URL + '/functions/v1/materiale-signed-upload';
+  const PROG_BUCKET = 'materiali-newsletter';
+  let progFile = null;            // nuovo file selezionato (oggetto File)
+  let progPartecipanti = [];      // { id, nome, cognome, email, newsletter, selected }
+  let progEditId = null;          // id se si sta modificando una programmata
+  let progEditMateriale = null;   // materiale gia' caricato in modifica { path, nome, size, mime }
+
+  function renderProgEventi() {
+    const sel = document.getElementById('prog-evento');
+    if (!sel) return;
+    const opts = ['<option value="">Seleziona un evento...</option>'];
+    allEvents.forEach(function (ev) {
+      const dataStr = ev.data_iso ? new Date(ev.data_iso + 'T00:00:00').toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
+      opts.push('<option value="' + ev.id + '">' + escHtml(ev.nome || 'Evento') + (dataStr ? ' - ' + dataStr : '') + '</option>');
+    });
+    sel.innerHTML = opts.join('');
+  }
+
+  function progCmd(cmd) {
+    document.getElementById('prog-editor').focus();
+    document.execCommand(cmd, false, null);
+  }
+
+  function progScegliFile(input) {
+    const file = input.files && input.files[0];
+    input.value = '';
+    if (!file) return;
+    if (file.size > 50 * 1024 * 1024) { alert('File troppo grande: massimo 50 MB.'); return; }
+    progFile = file;
+    progEditMateriale = null; // un nuovo file sostituisce l'eventuale materiale in modifica
+    mostraInfoFile(file.name, file.size, false);
+  }
+
+  function mostraInfoFile(nome, size, esistente) {
+    const box = document.getElementById('prog-file-info');
+    const opts = document.getElementById('prog-materiale-opts');
+    const mb = size / (1024 * 1024);
+    const mbStr = mb < 0.1 ? (Math.round(size / 1024) + ' KB') : (mb.toFixed(1) + ' MB');
+    const pesante = size > PROG_SAFE_ATTACH;
+    const colore = pesante ? 'var(--warn)' : 'var(--success)';
+    const semaforo = pesante ? '&#9888; pesante' : '&#10003; leggero';
+    box.style.display = 'block';
+    box.innerHTML = '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 12px;">'
+      + '<span style="font-size:13px;color:var(--text)">&#128206; ' + escAtt(nome) + '</span>'
+      + '<span style="font-size:12px;color:var(--text-dim)">' + mbStr + '</span>'
+      + '<span style="font-size:12px;color:' + colore + ';font-weight:600;">' + semaforo + '</span>'
+      + (esistente ? '<span style="font-size:11px;color:var(--text-muted)">(gia\' caricato)</span>' : '')
+      + '<span onclick="progRimuoviFile()" title="Rimuovi" style="cursor:pointer;color:var(--text-dim);font-weight:700;margin-left:auto;">&#10006;</span>'
+      + '</div>';
+    opts.style.display = 'block';
+    aggiornaVincoliModalita(pesante);
+  }
+
+  function aggiornaVincoliModalita(pesante) {
+    const modSel = document.getElementById('prog-modalita');
+    const hint = document.getElementById('prog-modalita-hint');
+    const optAlleg = modSel.querySelector('option[value="allegato"]');
+    const optEntr = modSel.querySelector('option[value="entrambi"]');
+    if (pesante) {
+      optAlleg.disabled = true;
+      optEntr.disabled = true;
+      modSel.value = 'link';
+      hint.innerHTML = '<span style="color:var(--warn)">File oltre 7 MB: puo\' andare solo come link di download (come allegato rimbalzerebbe su Gmail o Outlook).</span>';
+    } else {
+      optAlleg.disabled = false;
+      optEntr.disabled = false;
+      hint.innerHTML = '<span style="color:var(--text-dim)">Sotto i 7 MB il file puo\' andare sia come allegato sia come link.</span>';
+    }
+  }
+
+  function progRimuoviFile() {
+    progFile = null;
+    progEditMateriale = null;
+    const box = document.getElementById('prog-file-info');
+    box.style.display = 'none';
+    box.innerHTML = '';
+    document.getElementById('prog-materiale-opts').style.display = 'none';
+  }
+
+  async function progCaricaPartecipanti() {
+    const evId = document.getElementById('prog-evento').value;
+    const box = document.getElementById('prog-partecipanti');
+    if (!evId) { progPartecipanti = []; box.innerHTML = ''; progAggiornaCount(); return; }
+    box.innerHTML = '<div class="loading-row"><div class="spinner"></div> Caricamento partecipanti...</div>';
+    try {
+      const r = await fetch(
+        SUPA_URL + '/rest/v1/registrations?event_id=eq.' + evId + '&in_lista_attesa=eq.false&select=id,nome,cognome,email,newsletter&order=created_at.asc',
+        { headers: supaHeaders() }
+      );
+      const regs = await r.json() || [];
+      progPartecipanti = (Array.isArray(regs) ? regs : []).filter(function (x) { return x.email && x.email.indexOf('@') >= 0; }).map(function (x) {
+        return { id: x.id, nome: x.nome || '', cognome: x.cognome || '', email: x.email, newsletter: x.newsletter === true, selected: true };
+      });
+      renderProgPartecipanti();
+    } catch (e) {
+      box.innerHTML = '<div style="color:var(--danger);font-size:13px;">Errore nel caricamento dei partecipanti.</div>';
+    }
+  }
+
+  function renderProgPartecipanti() {
+    const box = document.getElementById('prog-partecipanti');
+    if (progPartecipanti.length === 0) {
+      box.innerHTML = '<div style="color:var(--text-muted);font-size:13px;padding:8px;">Nessun partecipante confermato per questo evento.</div>';
+      progAggiornaCount();
+      return;
+    }
+    box.innerHTML = progPartecipanti.map(function (p) {
+      const badge = p.newsletter
+        ? '<span class="badge badge-green">&#10003; consenso</span>'
+        : '<span class="badge badge-gray">no consenso</span>';
+      return '<label class="iscritto-row" style="cursor:pointer;">'
+        + '<input type="checkbox" ' + (p.selected ? 'checked' : '') + ' onchange="progToggle(\'' + p.id + '\')" style="margin-right:10px;" />'
+        + '<div class="iscritto-info" style="flex:1;min-width:0;">'
+        + '<div class="iscritto-nome">' + escHtml(p.nome) + ' ' + escHtml(p.cognome) + '</div>'
+        + '<div class="iscritto-email">' + escHtml(p.email) + '</div>'
+        + '</div>' + badge + '</label>';
+    }).join('');
+    progAggiornaCount();
+  }
+
+  function progToggle(id) {
+    const p = progPartecipanti.find(function (x) { return x.id === id; });
+    if (p) p.selected = !p.selected;
+    progAggiornaCount();
+  }
+
+  function progSelTutti(v) {
+    progPartecipanti.forEach(function (p) { p.selected = v; });
+    renderProgPartecipanti();
+  }
+
+  function progDeselNonConsenso() {
+    progPartecipanti.forEach(function (p) { if (!p.newsletter) p.selected = false; });
+    renderProgPartecipanti();
+  }
+
+  function progAggiornaCount() {
+    const n = progPartecipanti.filter(function (p) { return p.selected; }).length;
+    const el = document.getElementById('prog-dest-count');
+    if (el) el.textContent = n;
+  }
+
+  async function progUpload(file, evId) {
+    const r = await fetch(PROG_UPLOAD_FN, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + SUPA_ANON, 'apikey': SUPA_ANON },
+      body: JSON.stringify({ token: currentToken, event_id: evId, filename: file.name })
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d && d.error ? d.error : 'permesso di caricamento non ottenuto');
+    if (window.supabase && window.supabase.createClient) {
+      const sb = window.supabase.createClient(SUPA_URL, SUPA_ANON);
+      const up = await sb.storage.from(PROG_BUCKET).uploadToSignedUrl(d.path, d.token, file, { contentType: file.type || undefined });
+      if (up.error) throw new Error('Caricamento file fallito: ' + up.error.message);
+    } else {
+      const put = await fetch(d.signedUrl, { method: 'PUT', headers: { 'Content-Type': file.type || 'application/octet-stream' }, body: file });
+      if (!put.ok) throw new Error('Caricamento file fallito (' + put.status + ')');
+    }
+    return { path: d.path, nome: file.name, size: file.size, mime: file.type || null };
+  }
+
+  async function progSalva() {
+    const alertEl = document.getElementById('alert-prog');
+    const evId = document.getElementById('prog-evento').value;
+    const oggetto = document.getElementById('prog-oggetto').value.trim();
+    const mittente = document.getElementById('prog-mittente').value.trim();
+    const replyto = document.getElementById('prog-replyto').value.trim();
+    const corpo = document.getElementById('prog-editor').innerHTML.trim();
+    const dataV = document.getElementById('prog-data').value;
+    const oraV = document.getElementById('prog-ora').value;
+    const modalita = document.getElementById('prog-modalita').value;
+    const scadenza = parseInt(document.getElementById('prog-scadenza').value, 10) || 30;
+
+    if (!evId) return showAlert(alertEl, 'error', 'Seleziona l\'evento.');
+    if (!oggetto) return showAlert(alertEl, 'error', 'Inserisci l\'oggetto dell\'email.');
+    if (!mittente) return showAlert(alertEl, 'error', 'Inserisci il nome del mittente.');
+    if (!replyto || replyto.indexOf('@') < 0) return showAlert(alertEl, 'error', 'Inserisci un\'email di risposta valida.');
+    const corpoTesto = corpo.replace(/<br\s*\/?>/gi, '').replace(/<[^>]+>/g, '').trim();
+    if (!corpoTesto) return showAlert(alertEl, 'error', 'Scrivi il testo dell\'email.');
+    if (!dataV || !oraV) return showAlert(alertEl, 'error', 'Imposta data e ora di invio.');
+
+    const quando = new Date(dataV + 'T' + oraV);
+    if (isNaN(quando.getTime())) return showAlert(alertEl, 'error', 'Data od ora non valide.');
+    if (quando.getTime() <= Date.now()) return showAlert(alertEl, 'error', 'La data di invio deve essere nel futuro.');
+
+    const selezionati = progPartecipanti.filter(function (p) { return p.selected; });
+    if (selezionati.length === 0) return showAlert(alertEl, 'error', 'Seleziona almeno un destinatario.');
+    const esclusi = progPartecipanti.filter(function (p) { return !p.selected; }).map(function (p) { return p.id; });
+
+    const btn = document.getElementById('prog-salva');
+    btn.disabled = true;
+    btn.textContent = progEditId ? 'Salvataggio...' : 'Programmazione...';
+    showAlert(alertEl, 'info', 'Salvataggio in corso, non chiudere la pagina...');
+
+    try {
+      let materiale = progEditMateriale; // in modifica mantiene il precedente se non ne carico uno nuovo
+      if (progFile) {
+        showAlert(alertEl, 'info', 'Caricamento del materiale in corso...');
+        materiale = await progUpload(progFile, evId);
+      }
+
+      const payload = {
+        event_id: evId,
+        oggetto: oggetto,
+        corpo_html: corpo,
+        scheduled_at: quando.toISOString(),
+        mittente_nome: mittente,
+        reply_to: replyto,
+        modalita: materiale ? modalita : 'link',
+        scadenza_giorni: scadenza,
+        esclusi: esclusi,
+        stato: 'programmata',
+        materiale_path: materiale ? materiale.path : null,
+        materiale_nome: materiale ? materiale.nome : null,
+        materiale_peso_bytes: materiale ? materiale.size : null,
+        materiale_mime: materiale ? materiale.mime : null
+      };
+
+      let resp;
+      if (progEditId) {
+        resp = await fetch(SUPA_URL + '/rest/v1/newsletter_programmate?id=eq.' + progEditId, {
+          method: 'PATCH', headers: supaHeaders({ 'Prefer': 'return=representation' }), body: JSON.stringify(payload)
+        });
+      } else {
+        resp = await fetch(SUPA_URL + '/rest/v1/newsletter_programmate', {
+          method: 'POST', headers: supaHeaders({ 'Prefer': 'return=representation' }), body: JSON.stringify(payload)
+        });
+      }
+      if (!resp.ok) { const t = await resp.text(); throw new Error(t || ('HTTP ' + resp.status)); }
+
+      showAlert(alertEl, 'success', progEditId ? 'Newsletter programmata aggiornata.' : 'Newsletter programmata! Partira\' in automatico entro circa 15 minuti dall\'orario scelto.');
+      progResetForm();
+      caricaProgrammate();
+    } catch (e) {
+      showAlert(alertEl, 'error', 'Errore: ' + (e && e.message ? e.message : e));
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = progEditId ? '&#128190; Salva modifiche' : '&#9200; Programma invio';
+    }
+  }
+
+  function progResetForm() {
+    progEditId = null;
+    progFile = null;
+    progEditMateriale = null;
+    progPartecipanti = [];
+    const ids = ['prog-evento', 'prog-oggetto', 'prog-mittente', 'prog-replyto', 'prog-data', 'prog-ora'];
+    ids.forEach(function (i) { const el = document.getElementById(i); if (el) el.value = ''; });
+    document.getElementById('prog-editor').innerHTML = '';
+    document.getElementById('prog-scadenza').value = '30';
+    document.getElementById('prog-modalita').value = 'entrambi';
+    document.getElementById('prog-partecipanti').innerHTML = '';
+    progRimuoviFile();
+    progAggiornaCount();
+    document.getElementById('prog-form-title').textContent = 'Nuova newsletter programmata';
+    document.getElementById('prog-annulla-edit').style.display = 'none';
+    const b = document.getElementById('prog-salva'); if (b) b.innerHTML = '&#9200; Programma invio';
+  }
+
+  async function caricaProgrammate() {
+    const loading = document.getElementById('prog-list-loading');
+    const list = document.getElementById('prog-list');
+    const empty = document.getElementById('prog-list-empty');
+    if (!loading || !list || !empty) return;
+    loading.style.display = 'block';
+    list.style.display = 'none';
+    empty.style.display = 'none';
+    try {
+      const r = await fetch(
+        SUPA_URL + '/rest/v1/newsletter_programmate?stato=eq.programmata&select=id,event_id,oggetto,scheduled_at,materiale_nome,materiale_peso_bytes,modalita,scadenza_giorni,esclusi&order=scheduled_at.asc',
+        { headers: supaHeaders() }
+      );
+      const rows = await r.json();
+      loading.style.display = 'none';
+      if (!Array.isArray(rows) || rows.length === 0) { empty.style.display = 'block'; return; }
+      list.style.display = 'block';
+      list.innerHTML = rows.map(function (n) {
+        const ev = allEvents.find(function (e) { return e.id === n.event_id; });
+        const evNome = ev ? ev.nome : 'Evento';
+        const dt = new Date(n.scheduled_at);
+        const quando = dt.toLocaleDateString('it-IT', { day: '2-digit', month: 'long', year: 'numeric' }) + ' alle ' + dt.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+        const nEsclusi = Array.isArray(n.esclusi) ? n.esclusi.length : 0;
+        const mat = n.materiale_nome ? ('&#128206; ' + escHtml(n.materiale_nome) + ' (scade dopo ' + (n.scadenza_giorni || 30) + ' gg)') : 'Nessun allegato';
+        return '<div class="evento-card" style="margin-bottom:10px;">'
+          + '<div style="padding:14px 16px;">'
+          + '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start;">'
+          + '<div style="min-width:0;flex:1;">'
+          + '<div class="evento-nome">' + escHtml(n.oggetto || '(senza oggetto)') + '</div>'
+          + '<div class="evento-meta">' + escHtml(evNome) + ' &bull; ' + quando + '</div>'
+          + '<div style="font-size:12px;color:var(--text-dim);margin-top:6px;">' + mat + (nEsclusi ? ' &bull; ' + nEsclusi + ' esclusi' : '') + '</div>'
+          + '</div>'
+          + '<div style="display:flex;gap:8px;flex-shrink:0;">'
+          + '<button class="btn btn-outline btn-sm" onclick="progModifica(\'' + n.id + '\')">Modifica</button>'
+          + '<button class="btn btn-outline btn-sm" onclick="progAnnulla(\'' + n.id + '\')">Annulla</button>'
+          + '</div></div></div></div>';
+      }).join('');
+    } catch (e) {
+      loading.style.display = 'none';
+      empty.style.display = 'block';
+    }
+  }
+
+  async function progModifica(id) {
+    const alertEl = document.getElementById('alert-prog');
+    try {
+      const r = await fetch(SUPA_URL + '/rest/v1/newsletter_programmate?id=eq.' + id + '&select=*', { headers: supaHeaders() });
+      const rows = await r.json();
+      const n = rows && rows[0];
+      if (!n) return showAlert(alertEl, 'error', 'Newsletter non trovata.');
+      progResetForm();
+      progEditId = n.id;
+      document.getElementById('prog-evento').value = n.event_id;
+      document.getElementById('prog-oggetto').value = n.oggetto || '';
+      document.getElementById('prog-mittente').value = n.mittente_nome || '';
+      document.getElementById('prog-replyto').value = n.reply_to || '';
+      document.getElementById('prog-editor').innerHTML = n.corpo_html || '';
+      const dt = new Date(n.scheduled_at);
+      const yyyy = dt.getFullYear();
+      const mm = ('0' + (dt.getMonth() + 1)).slice(-2);
+      const dd = ('0' + dt.getDate()).slice(-2);
+      document.getElementById('prog-data').value = yyyy + '-' + mm + '-' + dd;
+      document.getElementById('prog-ora').value = ('0' + dt.getHours()).slice(-2) + ':' + ('0' + dt.getMinutes()).slice(-2);
+      document.getElementById('prog-scadenza').value = String(n.scadenza_giorni || 30);
+      document.getElementById('prog-modalita').value = n.modalita || 'entrambi';
+      if (n.materiale_path) {
+        progEditMateriale = { path: n.materiale_path, nome: n.materiale_nome, size: n.materiale_peso_bytes || 0, mime: n.materiale_mime || null };
+        mostraInfoFile(n.materiale_nome || 'materiale', n.materiale_peso_bytes || 0, true);
+      }
+      document.getElementById('prog-form-title').textContent = 'Modifica newsletter programmata';
+      document.getElementById('prog-annulla-edit').style.display = 'inline-flex';
+      document.getElementById('prog-salva').innerHTML = '&#128190; Salva modifiche';
+      await progCaricaPartecipanti();
+      const esclusi = Array.isArray(n.esclusi) ? n.esclusi.map(String) : [];
+      progPartecipanti.forEach(function (p) { if (esclusi.indexOf(String(p.id)) >= 0) p.selected = false; });
+      renderProgPartecipanti();
+      const tab = document.getElementById('tab-programma');
+      if (tab && tab.scrollIntoView) tab.scrollIntoView({ behavior: 'smooth' });
+    } catch (e) {
+      showAlert(alertEl, 'error', 'Errore nel caricamento: ' + (e && e.message ? e.message : e));
+    }
+  }
+
+  async function progAnnulla(id) {
+    if (!confirm('Annullare questa newsletter programmata? Il materiale eventualmente caricato verra\' rimosso.')) return;
+    const alertEl = document.getElementById('alert-prog');
+    try {
+      const r = await fetch(SUPA_URL + '/rest/v1/newsletter_programmate?id=eq.' + id, { method: 'DELETE', headers: supaHeaders() });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      showAlert(alertEl, 'success', 'Newsletter programmata annullata.');
+      if (progEditId === id) progResetForm();
+      caricaProgrammate();
+    } catch (e) {
+      showAlert(alertEl, 'error', 'Errore: ' + (e && e.message ? e.message : e));
+    }
+  }
+
+  // Placeholder editor programma
+  document.addEventListener('DOMContentLoaded', function () {
+    const ed = document.getElementById('prog-editor');
+    if (!ed) return;
+    ed.addEventListener('focus', function () { ed.classList.remove('empty'); });
+    ed.addEventListener('blur', function () { if (!ed.textContent.trim()) ed.classList.add('empty'); });
+    ed.classList.add('empty');
+  });
+</script>
+
+<script>
+/* ============================================================
+   TEAM (prova) -- MODALITA' COLLABORATORE DELLA NEWSLETTER
+   ============================================================ */
+async function membroAvvioNewsletter() {
+  currentToken = window.EF_MEMBRO;
+  let io = null;
+  try { io = await efMembroRpc('membro_io', {}, currentToken); } catch (e) { io = null; }
+  if (!io || io.ruolo !== 'operativo') {
+    efMembroMessaggio('&#128274;', 'Accesso non disponibile', 'Il tuo accesso al team non &egrave; attivo in questo momento. Se pensi sia un errore, chiedi al titolare dell&#39;agenzia.');
+    return;
+  }
+  if (!io.permessi || !io.permessi.newsletter) {
+    efMembroMessaggio('&#9993;&#65039;', 'Newsletter non attiva', 'Il titolare non ti ha dato il permesso di inviare newsletter. Se ti serve, chiediglielo: lo attiva dalla sua sezione Team.');
+    return;
+  }
+  const membroTok = currentToken;
+  const oFetch = window.fetch;
+  const risposta = (obj, status) => Promise.resolve(new Response(JSON.stringify(obj), { status: status || 200, headers: { 'Content-Type': 'application/json' } }));
+  const versoTeam = (corpo) => oFetch(SUPA_URL + '/functions/v1/team-membro', {
+    method: 'POST',
+    headers: { 'apikey': SUPA_ANON, 'Authorization': 'Bearer ' + SUPA_ANON, 'Content-Type': 'application/json', 'x-ef-token': membroTok },
+    body: JSON.stringify(corpo)
+  });
+  window.fetch = function (u, o) {
+    const url = String(u && u.url ? u.url : u);
+    const metodo = String((o && o.method) || 'GET').toUpperCase();
+    let b = {};
+    try { b = (o && typeof o.body === 'string') ? JSON.parse(o.body) : {}; } catch (e) { b = {}; }
+    /* eventi: solo quelli affidati al collaboratore */
+    if (url.indexOf('/rest/v1/events?') >= 0 && metodo === 'GET') {
+      return efMembroRpc('membro_eventi', {}, membroTok).then(function (evs) {
+        return risposta((evs || []).slice().sort(function (a, c) { return String(c.created_at || '').localeCompare(String(a.created_at || '')); }));
+      });
+    }
+    /* storico: solo le sue newsletter */
+    if (url.indexOf('/rest/v1/newsletter_logs') >= 0) {
+      if (metodo === 'GET') return efMembroRpc('membro_newsletter_storico', {}, membroTok).then(function (l) { return risposta(l || []); });
+      return risposta({}, 201); /* lo storico lo scrive il server */
+    }
+    /* invio e allegati: la funzione del team controlla e chiama quelle vere */
+    if (url.indexOf('/functions/v1/send-newsletter') >= 0) {
+      const c = Object.assign({}, b, { azione: 'newsletter' }); delete c.token;
+      return versoTeam(c);
+    }
+    if (url.indexOf('/functions/v1/materiale-signed-upload') >= 0) {
+      return versoTeam({ azione: 'materiale_upload', event_id: b.event_id, filename: b.filename });
+    }
+    return oFetch.apply(this, arguments);
+  };
+  ['nav-dashboard', 'nav-dashboard-mob', 'navbarLogo'].forEach(function (id) {
+    const el = document.getElementById(id); if (el) el.href = 'agenzia-dashboard-team-prova.html';
+  });
+  document.getElementById('auth-screen').style.display = 'none';
+  document.getElementById('main-app').style.display = 'block';
+  await caricaDati();
+}
+</script>
+</body>
+</html>
