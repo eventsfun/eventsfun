@@ -1,10 +1,32 @@
 <!DOCTYPE html>
-<!-- EventsFun | Agenzia Dashboard TEAM (AMBIENTE DI PROVA) | team v1.2 15/12/2026 (v1.2: ricaricando la pagina si resta nella sezione aperta: Team, Rubrica, Fornitori o Presenze, sull'evento scelto. v1.1: solo Team) | team v1.0 15/12/2026: copia di agenzia-dashboard v10.0 con la sezione Team (collaboratori e clienti in sola lettura, inviti, permessi, chi segue ogni evento). Funziona solo con gli account abilitati al team (private.ef_team_abilitati). Non collegata al sito. Codice salvato nel browser con una chiave sua (ef_token_team_prova) per non toccare quello della dashboard vera; link dell'area personale verso area-personale-team-prova.html. Il resto e' identico alla v10.0. -->
+<!-- EventsFun | Agenzia Dashboard TEAM (AMBIENTE DI PROVA) | team v2.0 16/12/2026 (v2.0: modalita' collaboratore. Aperta con ?membro=<codice personale> dall'area personale, la stessa pagina mostra solo gli eventi affidati al collaboratore, con i permessi decisi dal capogruppo: niente Team, newsletter, statistiche e costi; crea eventi ed esporta solo se permesso; a evento pieno aggiunge iscritti solo con il permesso "evento pieno". Il capogruppo usa la pagina come prima e ha il nuovo interruttore "evento pieno" nel Team.) | team v1.2 15/12/2026 (v1.2: ricaricando la pagina si resta nella sezione aperta: Team, Rubrica, Fornitori o Presenze, sull'evento scelto. v1.1: solo Team) | team v1.0 15/12/2026: copia di agenzia-dashboard v10.0 con la sezione Team (collaboratori e clienti in sola lettura, inviti, permessi, chi segue ogni evento). Funziona solo con gli account abilitati al team (private.ef_team_abilitati). Non collegata al sito. Codice salvato nel browser con una chiave sua (ef_token_team_prova) per non toccare quello della dashboard vera; link dell'area personale verso area-personale-team-prova.html. Il resto e' identico alla v10.0. -->
 <!-- EventsFun | Agenzia Dashboard | v10.0 06/12/2026: accenti scritti con l'apostrofo corretti nella Rubrica e in Fornitori e costi (11 testi: città, disponibilità, può, resterà, più, verrà, già, è); nient'altro cambiato. v9.9 06/12/2026: nota sotto "Quando inviare il link agli iscritti" piu' precisa: dice che con "Solo nel promemoria" chi si iscrive dopo l'ultimo promemoria trova il link nell'email di conferma e che, se il link si aggiunge o si cambia quando ci sono gia' iscritti, loro lo ricevono solo con i promemoria (se scelti) e per mandarlo subito si usa "Invia link" (prima diceva che veniva inviato automaticamente agli iscritti); nel punto di domanda del link "aggiungerlo dopo dalle Impostazioni". v9.8 01/12/2026: riga dello sponsor sul telefono con il nome leggibile (prima restavano poche lettere) e l'indirizzo sotto; QR con la scritta: riquadro bianco al centro largo quanto la scritta al posto della fascia a tutta larghezza (la fascia copriva i segni di allineamento del codice e molti QR con la scritta non si leggevano); sponsor: l'indirizzo del sito scritto senza https:// (es. www.esempio.it) viene completato da solo, prima il link apriva una pagina inesistente; tolti i doppi trattini visibili rimasti nel file (sezione Aspetto della pagina, Evento online, Presenze e altri). v9.7 22/11/2026: campi aggiuntivi: una domanda gia' salvata tiene il suo codice anche se dalle Impostazioni ne cambi il testo, cosi' le risposte gia' arrivate restano collegate e si vedono ancora nella tabella, nel CSV e nelle card (prima, cambiando il testo, la domanda diventava nuova e le risposte vecchie sparivano). Due domande con lo stesso testo non si sovrappongono piu' (la seconda riceve un codice suo). v9.6 22/11/2026: prenotazioni di prodotti ("Ritirato"): la data dell'evento si chiama "Ultimo giorno per prenotare", l'ora non serve (si nasconde e non si salva), nella sezione "Presenza o ritiro" le due date stanno insieme ("Ultimo giorno per prenotare", lo stesso valore della data in cima al modulo, e "Ultimo giorno di ritiro"); in cima alla dashboard "Prenotazioni fino al [data]" al posto di data e ora. v9.5 22/11/2026: eventi con ritiro: nei giorni fra la chiusura delle prenotazioni e l'ultimo giorno di ritiro la dashboard Agenzia si comporta come Base e Pro: l'evento resta aperto in dashboard (si possono aggiungere, correggere ed eliminare prenotazioni, aggiornamento automatico attivo), il riquadro dice "Puoi segnare i ritiri fino al [giorno] con il pulsante Ritiri" senza "sola lettura"; dopo l'ultimo giorno di ritiro "Evento concluso". In quei giorni non compare piu' la nota "Con Cambia stato chiudi o riapri la pagina" (la pagina e' gia' chiusa dalla data). v9.4 22/11/2026: eventi con ritiro ("Ritirato") con l'ultimo giorno di ritiro dopo la data dell'evento: dal giorno dopo la data (la pagina pubblica non accetta piu' prenotazioni) fino all'ultimo giorno di ritiro la dashboard non dice piu' "Evento concluso! I dati sono in sola lettura" ma "Prenotazioni chiuse" (o Iscrizioni, Partecipazioni, Registrazioni, secondo la parola scelta) con "Puoi segnare i ritiri fino al [giorno] con il pulsante Ritiri. Il resto dei dati e' in sola lettura.", e lo stato e' "Prenotazioni chiuse" invece di "Concluso". Dopo l'ultimo giorno di ritiro torna "Evento concluso". Nient'altro cambiato. v9.3 22/11/2026: link ai video tutorial della guida: finche' non c'e' nessun evento, sotto l'intestazione il pulsante "Guarda il video: crea il tuo primo evento" (sul telefono sotto "Crea evento"); nell'avviso "Hai bisogno di aiuto per iniziare?" il pulsante "Guarda i video". La guida si apre come con il pulsante Guida (scheda nuova sul computer). v9.2 22/11/2026: scanner QR: quando segna una persona presente, l'elenco Presenze si aggiorna subito (prima accanto al nome restava "Segna presente" anche dopo aver chiuso lo scanner, e toccarlo toglieva la presenza appena segnata); nel riquadro verde "1 adulto" e "1 bambino" al singolare. v9.1 21/11/2026: lista d'attesa sistemata. Un solo avviso quando elimini un iscritto e qualcuno entra al suo posto (prima "Eliminato" e "promosso automaticamente" si sovrapponevano). Testi neutri, uguali per uomini e donne ("ora e' tra gli iscritti", "Al suo posto entra ..."). La gestione automatica conta i posti davvero liberi: fa entrare chi e' in coda nell'ordine di arrivo finche' ci sta, e se il primo in coda non ci sta non fa entrare nessuno e lo dice all'organizzatore, che decide. Eliminando un accompagnatore quando i posti si contano per persona non entra piu' nessuno (non si libera un posto). Un gruppo entra sempre tutto insieme (capogruppo e accompagnatori), sia in automatico sia con Promuovi; Promuovi avvisa se si supera la capienza. Nel riquadro Lista d'attesa si vede quanti posti occupa ogni gruppo e chi accompagna chi. Gli avvisi non si coprono piu' a vicenda. v9.0 14/11/2026: campi aggiuntivi utilizzabili su ogni dispositivo: la domanda occupa una riga intera (sui telefoni era schiacciata e non si poteva scrivere), pulsante "* Obbligatorio", con Scelta singola e Scelta multipla compare subito la casella della prima opzione, al salvataggio un messaggio chiaro se manca la domanda o le opzioni (prima il campo veniva scartato o salvato vuoto senza avvisare). v8.9 10/11/2026: tolto il pulsante "Anteprima landing" dal modulo di creazione e dalle Impostazioni (nelle Impostazioni pubblicava le modifiche prima di premere Salva modifiche); sotto i pulsanti una frase rimanda al pulsante Anteprima nella dashboard e ricorda che la pagina non compare da nessuna parte finché non si condividono link o QR. v8.8 08/11/2026: con un nome evento lungo il menu "Evento" in cima non allarga piu' la pagina sul telefono (prima finestre e pannelli uscivano dallo schermo a destra); il nome si accorcia con i puntini. v8.7 05/11/2026: menu a tendina disegnati dalla pagina (Safari, su iPhone, iPad e Mac, li mostrava bianchi e illeggibili sui fondi scuri); "Seleziona" senza doppio trattino; caselle vuote con "-" al posto di "--" o della lineetta lunga. v8.6 03/11/2026: la dashboard ricorda su ogni dispositivo l'ultimo evento scelto e, ricaricando o riaprendo, riparte da quello (con la scheda Attivi o Conclusi giusta). v8.5 03/11/2026: aggiornamento automatico ogni 20 secondi anche nella sezione "Richieste di contatto" (nuove richieste e modifiche da un altro dispositivo, riga "Aggiornamento automatico attivo"); in caso di errore "Caricamento non riuscito" invece di "--". v8.4 03/11/2026: avvisi in basso che vanno a capo sui telefoni invece di uscire dallo schermo; negli eventi "Informazioni" interruttore "Mostra data e ora nella pagina" (spento alla creazione; senza data la pagina resta aperta finche' non la si chiude; con la data, ora facoltativa); con Iscrizioni ed Entrambe data e ora restano obbligatorie; "Senza data" negli elenchi. v8.3 31/10/2026: messaggio di benvenuto con il testo "Benvenuto su EventsFun!" e solo la prima volta su ogni dispositivo (poi resta l'avviso per rivederlo); titolo della pagina senza doppio trattino. v8.2 31/10/2026: schermata "Account sospeso" per gli account messi in pausa o bloccati dal gestionale. v8.1 28/10/2026: scelta per evento "Presente" o "Ritirato" (prenotazioni di prodotti da ritirare di persona), ultimo giorno di ritiro facoltativo, card "Ritirati", riga Totali anche in CSV e PDF. v8.0 28/10/2026: card statistiche salvate sull'evento (uguali su ogni dispositivo), fino a 12, anche le prime tre sostituibili; riga Totali in tabella; evento iniziale coerente con il selettore. v7.9 28/10/2026: nuovo tipo di campo aggiuntivo "Numero" (tendina 0-50) con totale tra le statistiche. v7.7 14/10/2026: pulsante "Copia link" nella finestra del QR Code. v7.6 05/10/2026: avviso "Disdetta programmata" in dashboard (B29). v7.5 05/10/2026: "Lista attesa" fa scorrere la pagina fino al riquadro (B36). v7.4 04/10/2026: voce Assistenza accanto a Guida, nella barra e nel menu del telefono (apre il modulo della guida). v7.3 regola di fine abbonamento: banner di tolleranza con la regola, pagamento non riuscito senza blocco, schermata dedicata ad abbonamento scaduto (base: v7.0 clean rewrite, v7.2 controllo del piano) -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex,nofollow">
+<script>
+/* Team v2.0 -- chi apre la pagina? ?membro=<codice> = collaboratore; ?token=<codice> = capogruppo.
+   Senza nulla nell'indirizzo vale l'ultima modalita' usata su questo dispositivo. */
+(function () {
+  try {
+    var p = new URLSearchParams(window.location.search);
+    var m = p.get('membro');
+    if (m) {
+      localStorage.setItem('ef_membro_team_prova', m);
+      localStorage.setItem('ef_team_prova_modo', 'membro');
+      window.EF_MEMBRO = m;
+      p.delete('membro');
+      var q = p.toString();
+      if (window.history && history.replaceState) history.replaceState(null, '', window.location.pathname + (q ? '?' + q : '') + window.location.hash);
+      return;
+    }
+    if (p.get('token')) { localStorage.setItem('ef_team_prova_modo', 'capo'); return; }
+    if (localStorage.getItem('ef_team_prova_modo') === 'membro') window.EF_MEMBRO = localStorage.getItem('ef_membro_team_prova') || null;
+  } catch (e) {}
+})();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard Agenzia | EventsFun</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -440,6 +462,24 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
 body.light .team-prova{color:#3d6e98;border-color:rgba(61,110,152,0.35);background:rgba(61,110,152,0.08)}
 body.light .team-stato.off{color:#b54848}
 @media(max-width:600px){.team-role-seg{grid-template-columns:1fr}.team-evbox-row{flex-direction:column;gap:0}.team-evbox-lbl{flex:none}.team-actions .btn-sm{flex:1 1 auto}}
+
+/* ===== Team v2.0: modalita' collaboratore ===== */
+body.ef-membro #navNlLink, body.ef-membro #navNlLinkMob, body.ef-membro #navStatsLink, body.ef-membro #navStatsLinkMob,
+body.ef-membro #navTeamLink, body.ef-membro #navTeamLinkMob, body.ef-membro #teamEvBox,
+body.ef-membro .rub-manage, body.ef-membro #fornTotali { display: none !important; }
+body.ef-membro.ef-no-crea #btnCreate, body.ef-membro.ef-no-crea #btnCreateMain { display: none !important; }
+body.ef-membro.ef-no-esporta #btnCSV, body.ef-membro.ef-no-esporta #btnPDF { display: none !important; }
+.membro-barra { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; background: rgba(201,169,110,0.07); border: 1px solid rgba(201,169,110,0.28); border-radius: 12px; padding: 12px 16px; margin: 0 0 18px; }
+.membro-barra-ico { font-size: 20px; line-height: 1.2; }
+.membro-barra-testo { flex: 1; min-width: 200px; font-size: 13px; line-height: 1.55; color: var(--text-muted); }
+.membro-barra-testo strong { color: var(--text); }
+.membro-barra-nota { display: block; font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+body.light .membro-barra { background: rgba(201,169,110,0.10); border-color: rgba(160,120,50,0.35); }
+.membro-msg { position: fixed; inset: 0; z-index: 900; display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--bg, #0A0A0A); }
+.membro-msg-card { max-width: 440px; width: 100%; background: var(--bg2, #111); border: 1px solid var(--border, rgba(255,255,255,0.1)); border-radius: 16px; padding: 32px 26px; text-align: center; }
+.membro-msg-card h2 { font-size: 20px; color: var(--text); margin: 10px 0 10px; }
+.membro-msg-card p { font-size: 14px; line-height: 1.6; color: var(--text-muted); margin: 0 0 18px; }
+.membro-msg-card a { display: inline-block; padding: 12px 22px; border-radius: 10px; background: var(--gold, #C9A96E); color: #0A0A0A; font-weight: 700; font-size: 14px; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -1738,6 +1778,7 @@ body.light .team-stato.off{color:#b54848}
       <div class="opt-row"><div><div class="opt-lbl">Pu&ograve; creare nuovi eventi</div><div class="opt-sub">Gli eventi che crea restano tuoi e risultano affidati a lui</div></div><div class="tog on" id="tn_crea" onclick="this.classList.toggle('on')"><div class="tog-dot"></div></div></div>
       <div class="opt-row"><div><div class="opt-lbl">Pu&ograve; inviare newsletter</div><div class="opt-sub">Agli iscritti dei suoi eventi</div></div><div class="tog" id="tn_nl" onclick="this.classList.toggle('on')"><div class="tog-dot"></div></div></div>
       <div class="opt-row"><div><div class="opt-lbl">Pu&ograve; esportare gli iscritti</div><div class="opt-sub">Scaricare l'elenco dei suoi eventi</div></div><div class="tog" id="tn_exp" onclick="this.classList.toggle('on')"><div class="tog-dot"></div></div></div>
+      <div class="opt-row"><div><div class="opt-lbl">Pu&ograve; aggiungere iscritti a evento pieno</div><div class="opt-sub">Spento: a evento pieno non aggiunge e non sposta dalla lista d'attesa</div></div><div class="tog" id="tn_oltre" onclick="this.classList.toggle('on')"><div class="tog-dot"></div></div></div>
     </div>
     <div id="tnPermCli" style="display:none">
       <div class="opt-row"><div><div class="opt-lbl">Vede nomi e contatti degli iscritti</div><div class="opt-sub">Spento: vede solo i numeri. Decidi tu cosa mostrare</div></div><div class="tog" id="tn_nomi" onclick="this.classList.toggle('on')"><div class="tog-dot"></div></div></div>
@@ -1974,6 +2015,8 @@ function mostraScaduto(expires) {
 
 async function init() {
   initTheme();
+  /* Team v2.0: collaboratore (?membro=) -> avvio ridotto con i soli eventi affidati */
+  if (window.EF_MEMBRO) { if (typeof membroInit === 'function') membroInit(); else window.__membroAvvio = true; return; }
   TOKEN = new URLSearchParams(window.location.search).get('token') || localStorage.getItem('ef_token_team_prova');
   if (!TOKEN) { hideLoading(); showErr(); return; }
   localStorage.setItem('ef_token_team_prova', TOKEN);
@@ -5705,7 +5748,8 @@ function teamCard(m) {
   var perm = (m.ruolo === 'operativo')
     ? teamTog(m.id, 'puo_creare_eventi', m.puo_creare_eventi, 'Pu&ograve; creare nuovi eventi', 'Restano tuoi e risultano affidati a lui') +
       teamTog(m.id, 'puo_newsletter', m.puo_newsletter, 'Pu&ograve; inviare newsletter', 'Agli iscritti dei suoi eventi') +
-      teamTog(m.id, 'puo_esportare', m.puo_esportare, 'Pu&ograve; esportare gli iscritti', 'Scaricare l&#39;elenco dei suoi eventi')
+      teamTog(m.id, 'puo_esportare', m.puo_esportare, 'Pu&ograve; esportare gli iscritti', 'Scaricare l&#39;elenco dei suoi eventi') +
+      teamTog(m.id, 'puo_oltre_capienza', m.puo_oltre_capienza, 'Pu&ograve; aggiungere iscritti a evento pieno', 'Spento: a evento pieno non aggiunge e non sposta dalla lista d&#39;attesa')
     : teamTog(m.id, 'vede_nomi', m.vede_nomi, 'Vede nomi e contatti degli iscritti', 'Spento: vede solo i numeri');
   var invitoLbl = (m.invito_inviato_il || m.primo_accesso_fatto) ? 'Rimanda invito' : 'Manda invito';
   return '<div class="team-card' + (m.attivo ? '' : ' off') + '">' +
@@ -5792,6 +5836,7 @@ function openTeamNuovo(ruolo, evId) {
   document.getElementById('tn_crea').classList.add('on');
   document.getElementById('tn_nl').classList.remove('on');
   document.getElementById('tn_exp').classList.remove('on');
+  document.getElementById('tn_oltre').classList.remove('on');
   document.getElementById('tn_nomi').classList.remove('on');
   document.getElementById('tn_invito').checked = true;
   teamScegliRuolo(ruolo === 'cliente' ? 'cliente' : 'operativo');
@@ -5819,7 +5864,7 @@ async function teamSalvaNuovo() {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { showToast('L\'email non sembra corretta', 'r'); return; }
   var dati = { ruolo: teamRuoloNuovo, nome: nome, email: email };
   if (teamRuoloNuovo === 'operativo') {
-    dati.puo_creare_eventi = teamOn('tn_crea'); dati.puo_newsletter = teamOn('tn_nl'); dati.puo_esportare = teamOn('tn_exp');
+    dati.puo_creare_eventi = teamOn('tn_crea'); dati.puo_newsletter = teamOn('tn_nl'); dati.puo_esportare = teamOn('tn_exp'); dati.puo_oltre_capienza = teamOn('tn_oltre');
   } else {
     dati.vede_nomi = teamOn('tn_nomi');
   }
@@ -6031,6 +6076,193 @@ function teamRipristinaVista() {
 
 /* avvio rimandato: la dashboard aveva gia' finito di caricarsi prima che questo script fosse letto */
 if (window.__teamAvvio) { window.__teamAvvio = false; teamInit(); }
+
+/* ============================================================
+   TEAM v2.0 -- MODALITA' COLLABORATORE (fase 3a, prova)
+   ============================================================ */
+var MEMBRO = null;
+
+function membroPermesso(k) { return !!(MEMBRO && MEMBRO.permessi && MEMBRO.permessi[k]); }
+
+function membroMessaggio(icona, titolo, testo) {
+  var d = document.createElement('div');
+  d.className = 'membro-msg';
+  d.innerHTML = '<div class="membro-msg-card"><div style="font-size:34px">' + icona + '</div><h2>' + escHtml(titolo) + '</h2><p>' + testo + '</p>' +
+    '<a href="https://eventsfun.com/area-personale-team-prova.html">Vai all&#39;area personale</a></div>';
+  document.body.appendChild(d);
+}
+
+/* Letture e scritture che il collaboratore non puo' fare sulle tabelle passano dalle funzioni del team */
+function membroInstallaPonti() {
+  var oGet = sbGet, oPost = sbPost, oPatch = sbPatch, oDel = sbDel;
+  var solo = function (msg) { return Promise.reject(new Error(msg)); };
+  sbGet = async function (t, f, sel) {
+    if (t === 'events') return (await teamRpc('membro_eventi', {})) || [];
+    if (t === 'evento_contatti') {
+      if (f && f.event_id) return (await teamRpc('membro_fornitori_evento', { p_event_id: f.event_id })) || [];
+      return [];
+    }
+    if (t === 'activations') return [];
+    return oGet(t, f, sel);
+  };
+  sbPost = async function (t, d) {
+    if (t === 'events') return await teamRpc('membro_evento_crea', { p_dati: d });
+    if (t === 'evento_contatti') return await teamRpc('membro_fornitore_aggiungi', { p_event_id: d.event_id, p_dati: d });
+    return oPost(t, d);
+  };
+  sbPatch = async function (t, id, d) {
+    if (t === 'events') return await teamRpc('membro_evento_modifica', { p_id: id, p_dati: d });
+    if (t === 'evento_contatti') {
+      if (d && (('costo_preventivo' in d) || ('costo_effettivo' in d))) return solo('Preventivi e costi li gestisce solo il titolare.');
+      return await teamRpc('membro_fornitore_modifica', { p_id: id, p_dati: d });
+    }
+    if (t === 'contatti') return solo('I fornitori della rubrica li modifica solo il titolare.');
+    return oPatch(t, id, d);
+  };
+  sbDel = async function (t, id) {
+    if (t === 'evento_contatti') { await teamRpc('membro_fornitore_togli', { p_id: id }); return; }
+    if (t === 'events' || t === 'contatti') return solo('Questa operazione la fa solo il titolare.');
+    return oDel(t, id);
+  };
+  /* Link di partecipazione e immagini: la funzione del team controlla e chiama quella vera dal server */
+  var oFetch = window.fetch;
+  window.fetch = function (u, o) {
+    var s = String(u && u.url ? u.url : u);
+    var ponte = null, b = {};
+    try { b = (o && o.body) ? JSON.parse(o.body) : {}; } catch (e) { b = {}; }
+    if (s.indexOf('/functions/v1/send-participation-link') >= 0) ponte = { azione: 'link_partecipazione', event_id: b.event_id };
+    else if (s.indexOf('/functions/v1/info-immagine-upload') >= 0) ponte = { azione: 'immagine_upload', mime: b.mime };
+    if (!ponte) return oFetch.apply(this, arguments);
+    return oFetch(SB_URL + '/functions/v1/team-membro', {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'x-ef-token': TOKEN },
+      body: JSON.stringify(ponte)
+    });
+  };
+}
+
+/* Permessi: quello che non puo' fare non compare, e se ci prova viene fermato */
+function membroInstallaPermessi() {
+  document.body.classList.add('ef-membro');
+  if (!membroPermesso('crea_eventi')) document.body.classList.add('ef-no-crea');
+  if (!membroPermesso('esporta')) document.body.classList.add('ef-no-esporta');
+  /* I costi non li vede: la sezione si chiama solo "Fornitori" */
+  try {
+    var bf = document.getElementById('btnFornitori'); if (bf) bf.textContent = '\uD83D\uDCBC Fornitori';
+    var hf = document.querySelector('#view-fornitori h2'); if (hf) hf.textContent = 'Fornitori';
+    var cf = document.querySelector('#view-fornitori .forn-hint'); if (cf) cf.textContent = 'Il cliente che ha commissionato l\'evento all\'agenzia.';
+  } catch (e) {}
+
+  var oCrea = openCreateEvent;
+  openCreateEvent = function () {
+    if (!membroPermesso('crea_eventi')) { showToast('Per creare eventi serve il permesso del titolare.', 'r', 5000); return; }
+    return oCrea.apply(this, arguments);
+  };
+  var oCsv = exportCSV, oPdf = exportPDF;
+  exportCSV = function () { if (!membroPermesso('esporta')) { showToast('Per esportare serve il permesso del titolare.', 'r', 5000); return; } return oCsv.apply(this, arguments); };
+  exportPDF = function () { if (!membroPermesso('esporta')) { showToast('Per esportare serve il permesso del titolare.', 'r', 5000); return; } return oPdf.apply(this, arguments); };
+
+  var oEditC = openContattoEdit, oDelC = askDelContatto;
+  openContattoEdit = function (id) {
+    if (id) { showToast('I fornitori della rubrica li modifica solo il titolare.', 'r', 5000); return; }
+    return oEditC.apply(this, arguments);
+  };
+  askDelContatto = function () { showToast('I fornitori della rubrica li elimina solo il titolare.', 'r', 5000); };
+
+  /* Fornitori: niente preventivi e costi */
+  var oForn = renderFornList;
+  renderFornList = function () {
+    var r = oForn.apply(this, arguments);
+    try {
+      document.querySelectorAll('#view-fornitori input[onchange*="costo_"]').forEach(function (inp) {
+        var mf = inp.closest('.mf'); if (mf) mf.style.display = 'none'; else inp.style.display = 'none';
+      });
+    } catch (e) {}
+    return r;
+  };
+
+  /* Evento pieno: senza permesso non aggiunge e non sposta dalla lista d'attesa oltre i posti */
+  var msgPieno = 'Non ci sono abbastanza posti liberi. Per andare oltre la capienza serve il permesso del titolare.';
+  var oSaveReg = saveReg;
+  saveReg = async function () {
+    var ev = currentEv;
+    if (ev && ev.capienza && !membroPermesso('oltre_capienza') && !getVal('reg_edit_id')) {
+      var serve = 1;
+      if (ev.opt_multipla && ev.opt_cap_persona) {
+        var a = parseInt((document.getElementById('cnt_adulti') || {}).textContent, 10) || 1;
+        var bb = parseInt((document.getElementById('cnt_bambini') || {}).textContent, 10) || 0;
+        serve = a + bb;
+      }
+      if (serve > postiLiberiOra(ev)) { showToast(msgPieno, 'r', 6000); return; }
+    }
+    return oSaveReg.apply(this, arguments);
+  };
+  var oPromuovi = promuoviAttesa;
+  promuoviAttesa = async function (id) {
+    var ev = currentEv;
+    if (ev && ev.capienza && !membroPermesso('oltre_capienza')) {
+      var r = currentRegs.find(function (x) { return x.id === id; });
+      var u = r ? unitaAttesa(r) : [];
+      if (u.length && postiUnita(ev, u) > postiLiberiOra(ev)) { showToast(msgPieno, 'r', 6000); return; }
+    }
+    return oPromuovi.apply(this, arguments);
+  };
+}
+
+/* Barra in cima alla dashboard: di chi e' il team, chi sei, cosa puoi fare */
+function membroBarra() {
+  var vista = document.getElementById('view-dash');
+  if (!vista || document.getElementById('membroBarra')) return;
+  var d = document.createElement('div');
+  d.className = 'membro-barra'; d.id = 'membroBarra';
+  var puoi = [];
+  if (membroPermesso('crea_eventi')) puoi.push('creare eventi');
+  if (membroPermesso('esporta')) puoi.push('esportare gli iscritti');
+  if (membroPermesso('oltre_capienza')) puoi.push('aggiungere iscritti a evento pieno');
+  var nota = allEvents.length
+    ? 'Vedi solo gli eventi che ti sono affidati.' + (puoi.length ? ' Puoi anche ' + puoi.join(', ') + '.' : '')
+    : 'Per ora non ti &egrave; stato affidato nessun evento: il titolare pu&ograve; affidartene uno dalla sua sezione Team.' + (membroPermesso('crea_eventi') ? ' Puoi anche crearne uno tu.' : '');
+  d.innerHTML = '<div class="membro-barra-ico">&#128101;</div><div class="membro-barra-testo">Sei nel team di <strong>' + escHtml(MEMBRO.agenzia || 'un\'agenzia') + '</strong> come collaboratore: <strong>' + escHtml(MEMBRO.nome || '') + '</strong>' +
+    '<span class="membro-barra-nota">' + nota + '</span></div>';
+  vista.insertBefore(d, vista.firstChild);
+}
+
+async function membroInit() {
+  TOKEN = window.EF_MEMBRO; PIANO = 'agenzia';
+  var io = null;
+  try { io = await teamRpc('membro_io', {}); } catch (e) { io = null; }
+  if (!io) {
+    hideLoading();
+    membroMessaggio('&#128274;', 'Accesso non disponibile', 'Il tuo accesso al team non &egrave; attivo in questo momento. Se pensi sia un errore, chiedi al titolare dell&#39;agenzia.');
+    return;
+  }
+  if (io.ruolo !== 'operativo') {
+    hideLoading();
+    membroMessaggio('&#128065;', 'Pagina in arrivo', 'La pagina per seguire i tuoi eventi in sola lettura &egrave; in preparazione. Per ora trovi i tuoi eventi nell&#39;area personale.');
+    return;
+  }
+  MEMBRO = io;
+  ORDER_ID = io.order_id || null;
+  accountName = io.agenzia || '';
+  membroInstallaPonti();
+  membroInstallaPermessi();
+  try {
+    var raw = await sbGet('events', {}, '*');
+    allEvents = (raw || []).map(function (e) { return sanitizeEvent(e); }).filter(function (e) { return !e.bozza; });
+  } catch (e) { allEvents = []; }
+  currentEv = eventoIniziale();
+  try { currentRegs = currentEv ? (await sbGet('registrations', { event_id: currentEv.id }, '*') || []) : []; }
+  catch (e) { currentRegs = []; }
+  hideLoading();
+  setDisp('mainNav', 'flex');
+  showView('dash');
+  membroBarra();
+  try { renderDash(); } catch (e) { console.error('render error:', e); }
+  teamRipristinaVista();
+}
+
+/* avvio rimandato della modalita' collaboratore (come per il team) */
+if (window.__membroAvvio) { window.__membroAvvio = false; membroInit(); }
 </script>
 </body>
 </html>

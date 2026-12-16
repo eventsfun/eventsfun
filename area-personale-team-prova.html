@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- EventsFun | Area Personale TEAM (AMBIENTE DI PROVA) | team v1.1 15/12/2026: copia di area-personale v4.9 (con occhiolino). In piu': dopo l'accesso chiede al server gli accessi del team collegati all'email (membro_miei_accessi) e li mostra come schede "Team di ..." con gli eventi affidati (membro_eventi); chi e' solo membro di un team non vede piu' "Nessun acquisto trovato". La dashboard Agenzia apre la copia di prova (agenzia-dashboard-team-prova.html). Il resto e' identico. -->
+<!-- EventsFun | Area Personale TEAM (AMBIENTE DI PROVA) | team v1.2 16/12/2026 (v1.2: sulla scheda del collaboratore il pulsante "Apri la dashboard", che apre la dashboard di prova in modalita' collaboratore con il suo codice personale). team v1.1 15/12/2026: copia di area-personale v4.9 (con occhiolino). In piu': dopo l'accesso chiede al server gli accessi del team collegati all'email (membro_miei_accessi) e li mostra come schede "Team di ..." con gli eventi affidati (membro_eventi); chi e' solo membro di un team non vede piu' "Nessun acquisto trovato". La dashboard Agenzia apre la copia di prova (agenzia-dashboard-team-prova.html). Il resto e' identico. -->
 <!-- EventsFun | Area Personale | v4.9 15/12/2026: occhiolino nei campi password (accesso e cambio password) per vedere o nascondere quello che si scrive. v4.8 31/10/2026: titolo della pagina senza doppio trattino. v4.7 31/10/2026: i pacchetti messi in pausa o bloccati dal gestionale compaiono come "Sospeso", senza accesso alla dashboard; v4.6 meta noindex (pagina privata); v4.5 disdetta programmata dal portale Stripe (stato "Disdetta programmata" con data di fine), letta da orders.subscription_cancel_at scritta da stripe-webhook v13 (base: v4.4 regola di fine abbonamento Agenzia + stato pagamento non riuscito + collegamento ai dettagli (base: v4.3 Supabase Auth, Punto Info, avviso dopo il pagamento, recupero password, data di rinnovo solo se futura) -->
 <html lang="it">
 <head>
@@ -703,7 +703,9 @@ async function teamSchede(){
       +'<div class="status-line"><span class="dot dot-green"></span><span style="color:var(--green)">Accesso attivo</span></div>'
       +'<div class="plan-info">'+(cliente?'Puoi seguire l\'andamento dei tuoi eventi: iscrizioni, posti disponibili e presenze.':'Gestisci gli eventi che l\'agenzia ti affida, con i permessi che ha scelto per te.')+'</div>'
       +lista
-      +'<div class="plan-info" style="font-size:12px;color:var(--text-dim);margin-bottom:0">Ambiente di prova: '+(cliente?'la pagina per seguire gli eventi arriva nella fase 4.':'la tua dashboard di collaboratore arriva nella fase 3.')+'</div>'
+      +(cliente
+        ?'<div class="plan-info" style="font-size:12px;color:var(--text-dim);margin-bottom:0">Ambiente di prova: la pagina per seguire gli eventi arriva nella fase 4.</div>'
+        :'<a href="agenzia-dashboard-team-prova.html?membro='+encodeURIComponent(a.token)+'" class="btn-dashboard">Apri la dashboard &rarr;</a>')
       +'</div>';
   }
   return out;
