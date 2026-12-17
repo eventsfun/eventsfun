@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- EventsFun | Newsletter Agenzia | v2.7 17/12/2026: nella scheda Gestione la nota dice come rimettere chi e' stato tolto per errore (dalla dashboard, Modifica sull'iscritto, spuntando di nuovo il consenso) e di farlo solo se la persona non ha chiesto di essere cancellata. Non nomina strumenti tecnici. Nient'altro cambiato. v2.5 05/11/2026: menu a tendina con la freccina, uguali su tutti i dispositivi (Safari compreso); nella scelta degli eventi "data - N iscritti newsletter" senza doppio trattino. v2.4 31/10/2026: titolo della pagina senza doppio trattino. v2.3 31/10/2026: schermata "Account sospeso" per gli account messi in pausa o bloccati dal gestionale. v2.2 B27: invio immediato protetto (codice di accesso + eventi, destinatari calcolati dal server, limite 24 ore, storico scritto dal server) -->
+<!-- EventsFun | Newsletter Agenzia | v2.8 17/12/2026: in fondo alla newsletter, al posto di "rispondi con oggetto Cancellami", il link "Non voglio piu' ricevere queste email" ({{EF_DISISCRIZIONE}}, che send-newsletter v11 sostituisce con il link personale di ogni destinatario; nelle anteprime diventa #). Nella scheda Gestione una riga su chi si cancella con il link. v2.7 17/12/2026: nella scheda Gestione la nota dice come rimettere chi e' stato tolto per errore (dalla dashboard, Modifica sull'iscritto, spuntando di nuovo il consenso) e di farlo solo se la persona non ha chiesto di essere cancellata. Non nomina strumenti tecnici. Nient'altro cambiato. v2.5 05/11/2026: menu a tendina con la freccina, uguali su tutti i dispositivi (Safari compreso); nella scelta degli eventi "data - N iscritti newsletter" senza doppio trattino. v2.4 31/10/2026: titolo della pagina senza doppio trattino. v2.3 31/10/2026: schermata "Account sospeso" per gli account messi in pausa o bloccati dal gestionale. v2.2 B27: invio immediato protetto (codice di accesso + eventi, destinatari calcolati dal server, limite 24 ore, storico scritto dal server) -->
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
@@ -900,7 +900,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
         <div class="card-title">Gestione iscritti newsletter</div>
       </div>
       <p style="color:var(--text-dim);font-size:14px;margin-bottom:16px;">
-        Qui puoi togliere singoli iscritti dalla newsletter: da quel momento non riceveranno pi&ugrave; le tue email.<br>Se hai tolto qualcuno per errore, puoi rimetterlo dalla dashboard: apri l'evento, premi <strong>Modifica</strong> sull'iscritto e spunta di nuovo il consenso alla newsletter. Fallo solo se la persona non ti ha chiesto di essere cancellata.
+        Qui puoi togliere singoli iscritti dalla newsletter: da quel momento non riceveranno pi&ugrave; le tue email.<br>Se hai tolto qualcuno per errore, puoi rimetterlo dalla dashboard: apri l'evento, premi <strong>Modifica</strong> sull'iscritto e spunta di nuovo il consenso alla newsletter. Fallo solo se la persona non ti ha chiesto di essere cancellata.<br>Chi usa il link in fondo alla newsletter per cancellarsi sparisce da questa lista e non si pu&ograve; rimettere.
       </p>
 
       <div class="search-wrap">
@@ -1413,7 +1413,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     const mittente = document.getElementById('nl-mittente').value.trim();
     const corpo = document.getElementById('editor').innerHTML;
 
-    const html = buildEmailHtml(mittente, corpo, oggetto);
+    const html = buildEmailHtml(mittente, corpo, oggetto).split('{{EF_DISISCRIZIONE}}').join('#');
 
     const modal = document.getElementById('anteprima-modal');
     const iframe = document.getElementById('preview-iframe');
@@ -1459,8 +1459,8 @@ ${corpo || '<p>Nessun contenuto.</p>'}
 </div>
 <div class="footer">
 ${mittente ? '<div>' + escHtml(mittente) + '</div>' : ''}
-<div class="unsubscribe">Hai ricevuto questa email perche\' hai dato il consenso alla newsletter al momento dell\'iscrizione.<br/>
-Per cancellarti, rispondi a questa email con oggetto "Cancellami".</div>
+<div class="unsubscribe">Hai ricevuto questa email perch&eacute; hai dato il consenso alla newsletter al momento dell\'iscrizione.<br/>
+<a href="{{EF_DISISCRIZIONE}}">Non voglio pi&ugrave; ricevere queste email</a></div>
 </div>
 </div>
 </body>
@@ -1771,7 +1771,7 @@ Per cancellarti, rispondi a questa email con oggetto "Cancellami".</div>
     modal.style.display = 'flex';
     const doc = iframe.contentDocument || iframe.contentWindow.document;
     doc.open();
-    doc.write(log.corpo_html);
+    doc.write(String(log.corpo_html).split('{{EF_DISISCRIZIONE}}').join('#'));
     doc.close();
     fitPreviewIframe(iframe, 600);
   }
