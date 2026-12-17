@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<!-- EventsFun | Pagina del cliente TEAM (AMBIENTE DI PROVA) | v1.0 17/12/2026: pagina in sola lettura per il cliente dell'agenzia (ruolo "cliente" del Team). Si apre dall'area personale di prova con ?membro=<codice personale> (il codice si toglie subito dall'indirizzo e resta nel browser). Mostra i suoi eventi (membro_eventi) e, per l'evento scelto, i dati preparati dal server (membro_cliente_evento): numeri, presenze, richieste di informazioni (solo quante), andamento delle iscrizioni e, solo se il capogruppo ha acceso "vede nomi e contatti", l'elenco degli iscritti (consultabile, non scaricabile). Si aggiorna da sola ogni 2 minuti mentre e' aperta. -->
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<title>Il tuo evento</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--bg2:#111;--bg3:#161616;--border:rgba(255,255,255,0.1);--text:#F5F0E8;--text-muted:rgba(240,237,232,0.75);--text-dim:rgba(240,237,232,0.6);--gold:#C9A96E;--gold-dark:#8a6e3e;--green:#7ED99A;--red:#e08080;--blue:#8FB8E8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--gold)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:var(--bg2);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.top-tit{font-family:"Syne",sans-serif;font-size:16px;font-weight:800;line-height:1.3}
+.top-tit span{color:var(--gold)}
+.top-sub{font-size:12px;color:var(--text-dim);margin-top:2px}
+.btn-sec{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--border);border-radius:8px;background:none;color:var(--text-muted);font-family:inherit;font-size:13px;cursor:pointer;text-decoration:none}
+.btn-sec:hover{border-color:rgba(201,169,110,0.5);color:var(--text)}
+.wrap{width:100%;max-width:900px;margin:0 auto;padding:22px 18px 30px;flex:1}
+.sola{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,0.35);border-radius:20px;padding:3px 10px;margin-bottom:14px}
+.sel{width:100%;margin-bottom:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-family:inherit;font-size:15px;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A96E' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+.ev-nome{font-family:"Syne",sans-serif;font-size:21px;font-weight:800;line-height:1.3;margin-bottom:8px}
+.ev-righe{font-size:14px;color:var(--text-muted);line-height:1.8}
+.stato{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:3px 10px;margin:10px 8px 0 0}
+.stato.on{background:rgba(126,217,154,0.12);color:var(--green);border:1px solid rgba(126,217,154,0.3)}
+.stato.off{background:rgba(224,128,128,0.10);color:var(--red);border:1px solid rgba(224,128,128,0.3)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:16px}
+.kpi-lbl{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);margin-bottom:6px}
+.kpi-val{font-family:"Syne",sans-serif;font-size:30px;font-weight:800;line-height:1.1}
+.kpi-sub{font-size:12px;color:var(--text-dim);margin-top:4px;line-height:1.4}
+.bar{height:6px;background:rgba(255,255,255,0.08);border-radius:4px;margin-top:10px;overflow:hidden}
+.bar div{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-dark));border-radius:4px}
+.h3{font-size:14px;font-weight:700;margin-bottom:12px}
+.grafico svg{width:100%;height:170px;display:block}
+.vuoto{font-size:13px;color:var(--text-dim);line-height:1.6}
+.cerca{width:100%;padding:11px 14px;border-radius:9px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-family:inherit;font-size:14px;margin-bottom:12px;outline:none}
+.cerca:focus{border-color:rgba(201,169,110,0.5)}
+.persona{padding:12px 0;border-top:1px solid rgba(255,255,255,0.06)}
+.persona:first-child{border-top:none}
+.p-nome{font-size:15px;font-weight:700}
+.p-dati{font-size:13px;color:var(--text-muted);line-height:1.6;margin-top:2px;word-break:break-word}
+.p-dati a{color:var(--text-muted)}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:12px;padding:2px 8px;margin:6px 6px 0 0}
+.tag.pres{background:rgba(126,217,154,0.12);color:var(--green)}
+.tag.att{background:rgba(143,184,232,0.12);color:var(--blue)}
+.tag.acc{background:rgba(255,255,255,0.07);color:var(--text-dim)}
+.nota{font-size:13px;color:var(--text-dim);line-height:1.6}
+.agg{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--text-dim);margin-bottom:16px}
+.msg{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.msg .card{max-width:440px;text-align:center;padding:32px 26px}
+.msg h2{font-family:"Syne",sans-serif;font-size:20px;margin:10px 0}
+.msg p{font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:18px}
+.btn-gold{display:inline-block;padding:12px 22px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#0A0A0A;font-weight:700;font-size:14px;text-decoration:none}
+.spinner{width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;margin:60px auto 14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.credito{text-align:center;font-size:11px;color:var(--text-dim);padding:16px}
+.credito a{color:var(--text-dim);text-decoration:none}
+.nascosto{display:none !important}
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <div class="top-tit" id="tTit">I tuoi eventi</div>
+    <div class="top-sub" id="tSub"></div>
+  </div>
+  <a class="btn-sec" href="https://eventsfun.com/area-personale-team-prova.html">&larr; Area personale</a>
+</div>
+
+<div id="vCarica"><div class="spinner"></div></div>
+
+<div id="vMsg" class="msg nascosto"><div class="card"><div style="font-size:34px" id="mIco">&#128274;</div><h2 id="mTit">Accesso non disponibile</h2><p id="mTesto"></p><a class="btn-gold" href="https://eventsfun.com/area-personale-team-prova.html">Vai all'area personale</a></div></div>
+
+<div id="vApp" class="wrap nascosto">
+  <span class="sola">&#128065; Sola lettura</span>
+  <select id="selEv" class="sel nascosto" onchange="scegliEvento(this.value)"></select>
+
+  <div class="card" id="cEvento"></div>
+
+  <div class="agg"><span id="aggTesto"></span><button class="btn-sec" onclick="caricaEvento(true)">&#8635; Aggiorna</button></div>
+
+  <div class="grid" id="gNumeri"></div>
+
+  <div class="card grafico">
+    <div class="h3" id="gTit">Andamento delle iscrizioni</div>
+    <div id="gArea"></div>
+  </div>
+
+  <div class="card" id="cElenco"></div>
+</div>
+<div class="credito"><a href="https://eventsfun.com" target="_blank" rel="noopener">eventsfun.com</a></div>
+
+<script>
+var SB_URL = 'https://vousendridklswygvqpl.supabase.co';
+var SB_KEY = 'sb_publishable_E1TzusZXAVuEY5aFqqsv6g_ilytdBP1';
+var TOKEN = null, IO = null, EVENTI = [], EV_ID = null, DATI = null, TIMER = null;
+
+/* Codice personale: dall'indirizzo (poi tolto) o da questo dispositivo */
+(function () {
+  try {
+    var p = new URLSearchParams(window.location.search);
+    var m = p.get('membro');
+    if (m) {
+      localStorage.setItem('ef_cliente_team_prova', m);
+      p.delete('membro');
+      var q = p.toString();
+      if (history.replaceState) history.replaceState(null, '', window.location.pathname + (q ? '?' + q : ''));
+    }
+    TOKEN = m || localStorage.getItem('ef_cliente_team_prova') || null;
+  } catch (e) { TOKEN = null; }
+})();
+
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+function mostra(id) { ['vCarica', 'vMsg', 'vApp'].forEach(function (x) { document.getElementById(x).classList.toggle('nascosto', x !== id); }); }
+function messaggio(ico, tit, testo) { document.getElementById('mIco').innerHTML = ico; document.getElementById('mTit').textContent = tit; document.getElementById('mTesto').innerHTML = testo; mostra('vMsg'); }
+
+async function rpc(nome, args) {
+  var r = await fetch(SB_URL + '/rest/v1/rpc/' + nome, {
+    method: 'POST',
+    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'x-ef-token': TOKEN },
+    body: JSON.stringify(args || {})
+  });
+  var t = await r.text(); var j = null;
+  try { j = t ? JSON.parse(t) : null; } catch (e) { j = null; }
+  if (!r.ok) throw new Error((j && j.message) ? j.message : 'Operazione non riuscita');
+  return j;
+}
+
+function dataIt(iso) {
+  if (!iso) return '';
+  try { var d = new Date(String(iso).slice(0, 10) + 'T12:00:00'); var s = d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); return s.charAt(0).toUpperCase() + s.slice(1); }
+  catch (e) { return iso; }
+}
+function oraIt(d) { try { return d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
+function parole(t) {
+  var W = { iscrizione: ['Iscrizioni', 'iscrizioni', 'Andamento delle iscrizioni'], prenotazione: ['Prenotazioni', 'prenotazioni', 'Andamento delle prenotazioni'],
+            partecipazione: ['Partecipazioni', 'partecipazioni', 'Andamento delle partecipazioni'], registrazione: ['Registrazioni', 'registrazioni', 'Andamento delle registrazioni'] };
+  return W[t] || W.iscrizione;
+}
+
+async function avvio() {
+  if (!TOKEN) { messaggio('&#128274;', 'Accesso non disponibile', 'Apri questa pagina dalla tua area personale.'); return; }
+  try { IO = await rpc('membro_io', {}); } catch (e) { IO = null; }
+  if (!IO || IO.ruolo !== 'cliente') {
+    messaggio('&#128274;', 'Accesso non disponibile', 'Il tuo accesso non &egrave; attivo in questo momento. Se pensi sia un errore, chiedi all&#39;agenzia che segue il tuo evento.');
+    return;
+  }
+  document.getElementById('tTit').innerHTML = 'I tuoi eventi' + (IO.agenzia ? ' con <span>' + esc(IO.agenzia) + '</span>' : '');
+  document.getElementById('tSub').textContent = IO.nome ? 'Ciao ' + IO.nome : '';
+  try { EVENTI = (await rpc('membro_eventi', {})) || []; } catch (e) { EVENTI = []; }
+  EVENTI.sort(function (a, b) { return String(a.data_iso || '').localeCompare(String(b.data_iso || '')); });
+  if (!EVENTI.length) {
+    messaggio('&#128197;', 'Nessun evento da seguire', 'Per ora non ti &egrave; stato assegnato nessun evento. Quando l&#39;agenzia te ne assegna uno, lo trovi qui.');
+    return;
+  }
+  var sel = document.getElementById('selEv');
+  sel.innerHTML = EVENTI.map(function (e) { return '<option value="' + esc(e.id) + '">' + esc(e.nome) + (e.data_iso ? ' - ' + esc(String(e.data_iso).split('-').reverse().join('/')) : '') + '</option>'; }).join('');
+  sel.classList.toggle('nascosto', EVENTI.length < 2);
+  var ricordato = null;
+  try { ricordato = localStorage.getItem('ef_cliente_team_prova_ev'); } catch (e) {}
+  var primo = EVENTI.find(function (e) { return e.id === ricordato; }) || EVENTI.find(function (e) { return e.data_iso && e.data_iso >= new Date().toISOString().slice(0, 10); }) || EVENTI[EVENTI.length - 1];
+  sel.value = primo.id;
+  await scegliEvento(primo.id);
+  mostra('vApp');
+  TIMER = setInterval(function () { if (!document.hidden) caricaEvento(false); }, 120000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) caricaEvento(false); });
+}
+
+async function scegliEvento(id) {
+  EV_ID = id;
+  try { localStorage.setItem('ef_cliente_team_prova_ev', id); } catch (e) {}
+  await caricaEvento(true);
+}
+
+async function caricaEvento(conAttesa) {
+  if (!EV_ID) return;
+  if (conAttesa) document.getElementById('aggTesto').textContent = 'Aggiornamento...';
+  try {
+    DATI = await rpc('membro_cliente_evento', { p_event_id: EV_ID });
+    disegna();
+  } catch (e) {
+    document.getElementById('aggTesto').textContent = 'Non riesco ad aggiornare in questo momento. Riprova tra poco.';
+  }
+}
+
+function kpi(lbl, val, sub, barra) {
+  return '<div class="kpi"><div class="kpi-lbl">' + lbl + '</div><div class="kpi-val">' + val + '</div>' + (sub ? '<div class="kpi-sub">' + sub + '</div>' : '') +
+    (barra != null ? '<div class="bar"><div style="width:' + Math.max(0, Math.min(100, barra)) + '%"></div></div>' : '') + '</div>';
+}
+
+function disegna() {
+  var e = DATI.evento, n = DATI.numeri, W = parole(e.terminologia);
+  var ritiro = e.etichetta_presenza === 'ritirato';
+  var url = e.slug ? 'https://eventsfun.com/landing.html?slug=' + encodeURIComponent(e.slug) : 'https://eventsfun.com/landing.html?id=' + encodeURIComponent(e.id);
+  var righe = [];
+  if (e.data_iso) righe.push('&#128197; ' + (ritiro ? 'Prenotazioni fino a ' + esc(dataIt(e.data_iso)).toLowerCase() : esc(dataIt(e.data_iso)) + (e.ora ? ', ' + esc(e.ora) : '')));
+  if (e.luogo) righe.push((e.evento_online ? '&#128187; ' : '&#128205; ') + esc(e.luogo));
+  document.getElementById('cEvento').innerHTML = '<div class="ev-nome">' + esc(e.nome) + '</div><div class="ev-righe">' + righe.join('<br>') + '</div>' +
+    '<span class="stato ' + (e.attivo ? 'on' : 'off') + '">' + (e.attivo ? W[0] + ' aperte' : W[0] + ' chiuse') + '</span>' +
+    '<a class="btn-sec" style="margin-top:10px" href="' + url + '" target="_blank" rel="noopener">Apri la pagina dell&#39;evento &#8599;</a>';
+
+  var h = '';
+  h += kpi(W[0], n.iscrizioni, e.opt_multipla ? n.persone + ' persone in tutto' : '');
+  if (n.capienza) {
+    var rest = Math.max(0, n.capienza - n.posti_occupati);
+    h += kpi('Posti rimasti', rest, 'su ' + n.capienza + (n.piena ? ' &middot; al completo' : ''), n.posti_occupati / n.capienza * 100);
+  }
+  if (n.lista_attesa > 0 || n.piena) h += kpi('Lista d&#39;attesa', n.lista_attesa, n.lista_attesa === 1 ? 'persona in attesa' : 'persone in attesa');
+  h += kpi(ritiro ? 'Ritirati' : 'Presenti', n.presenti, ritiro ? 'prenotazioni ritirate' : 'registrati all&#39;ingresso');
+  if (e.modalita === 'entrambe' || e.modalita === 'info' || n.richieste > 0) h += kpi('Richieste di informazioni', n.richieste, '');
+  document.getElementById('gNumeri').innerHTML = h;
+
+  document.getElementById('gTit').textContent = W[2];
+  document.getElementById('gArea').innerHTML = grafico(DATI.andamento || [], W[1]);
+
+  var c = '';
+  if (DATI.vede_nomi) {
+    var lista = DATI.iscritti || [];
+    c = '<div class="h3">Elenco (' + lista.length + ')</div>' + (lista.length ? '<input class="cerca" id="cerca" placeholder="Cerca per nome, email o telefono" oninput="filtra()"><div id="elenco"></div>' : '<div class="vuoto">Ancora nessuno.</div>');
+    document.getElementById('cElenco').innerHTML = c;
+    if (lista.length) filtra();
+  } else {
+    document.getElementById('cElenco').innerHTML = '<div class="h3">Elenco</div><div class="nota">Vedi i numeri del tuo evento. I nomi e i contatti restano riservati: se ti servono, chiedili all&#39;agenzia.</div>';
+  }
+  document.getElementById('aggTesto').textContent = 'Aggiornato alle ' + oraIt(new Date(DATI.aggiornato_il || Date.now())) + '. Si aggiorna da solo ogni 2 minuti.';
+}
+
+function filtra() {
+  var q = (document.getElementById('cerca').value || '').toLowerCase().trim();
+  var lista = (DATI.iscritti || []).filter(function (p) {
+    if (!q) return true;
+    return ((p.nome || '') + ' ' + (p.cognome || '') + ' ' + (p.email || '') + ' ' + (p.telefono || '')).toLowerCase().indexOf(q) >= 0;
+  });
+  document.getElementById('elenco').innerHTML = lista.length ? lista.map(function (p) {
+    var tel = String(p.telefono || '').replace(/[^0-9+]/g, '');
+    var dati = [];
+    if (p.email) dati.push('<a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a>');
+    if (tel) dati.push('<a href="tel:' + esc(tel) + '">' + esc(p.telefono) + '</a>');
+    if ((p.adulti || 0) + (p.bambini || 0) > 1) { var na = p.adulti || 1, nb = p.bambini || 0; dati.push(na + (na === 1 ? ' adulto' : ' adulti') + (nb ? ', ' + nb + (nb === 1 ? ' bambino' : ' bambini') : '')); }
+    var tag = '';
+    if (p.presente) tag += '<span class="tag pres">Presente</span>';
+    if (p.in_lista_attesa) tag += '<span class="tag att">Lista d&#39;attesa</span>';
+    if (p.accompagnatore) tag += '<span class="tag acc">Accompagnatore</span>';
+    return '<div class="persona"><div class="p-nome">' + esc((p.nome || '') + ' ' + (p.cognome || '')) + '</div><div class="p-dati">' + dati.join(' &middot; ') + '</div>' + tag + '</div>';
+  }).join('') : '<div class="vuoto">Nessun risultato.</div>';
+}
+
+/* Grafico semplice: totale progressivo giorno per giorno */
+function grafico(punti, nome) {
+  if (!punti.length) return '<div class="vuoto">Ancora nessun dato da mostrare.</div>';
+  var tot = 0, serie = punti.map(function (p) { tot += p.n; return { g: p.g, t: tot }; });
+  if (serie.length === 1) serie.unshift({ g: '', t: 0 });
+  var W = 600, H = 170, px = 4, py = 12, max = Math.max(1, tot);
+  var x = function (i) { return px + (W - px - 10) * (serie.length === 1 ? 1 : i / (serie.length - 1)); };
+  var y = function (v) { return H - py - (H - 2 * py) * v / max; };
+  var d = serie.map(function (s, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(s.t).toFixed(1); }).join(' ');
+  var area = d + ' L' + x(serie.length - 1).toFixed(1) + ' ' + (H - py) + ' L' + x(0).toFixed(1) + ' ' + (H - py) + ' Z';
+  var g = function (s) { if (!s) return ''; var p = s.split('-'); return p[2] + '/' + p[1]; };
+  var primo = serie.find(function (s) { return s.g; });
+  var ult = serie[serie.length - 1];
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Andamento: ' + tot + ' ' + nome + ' in totale">' +
+    '<line x1="' + px + '" y1="' + (H - py) + '" x2="' + (W - 10) + '" y2="' + (H - py) + '" stroke="rgba(255,255,255,0.12)"/>' +
+    '<path d="' + area + '" fill="rgba(201,169,110,0.12)"/>' +
+    '<path d="' + d + '" fill="none" stroke="#C9A96E" stroke-width="2.5" vector-effect="non-scaling-stroke"/>' +
+    '</svg><div class="kpi-sub" style="display:flex;justify-content:space-between"><span>' + g(primo ? primo.g : '') + '</span><span>' + g(ult.g) + ' &middot; ' + tot + ' in totale</span></div>';
+}
+
+avvio();
+</script>
+</body>
+</html>
