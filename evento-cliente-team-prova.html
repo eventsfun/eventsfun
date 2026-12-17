@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- EventsFun | Pagina del cliente TEAM (AMBIENTE DI PROVA) | v1.0 17/12/2026: pagina in sola lettura per il cliente dell'agenzia (ruolo "cliente" del Team). Si apre dall'area personale di prova con ?membro=<codice personale> (il codice si toglie subito dall'indirizzo e resta nel browser). Mostra i suoi eventi (membro_eventi) e, per l'evento scelto, i dati preparati dal server (membro_cliente_evento): numeri, presenze, richieste di informazioni (solo quante), andamento delle iscrizioni e, solo se il capogruppo ha acceso "vede nomi e contatti", l'elenco degli iscritti (consultabile, non scaricabile). Si aggiorna da sola ogni 2 minuti mentre e' aperta. -->
+<!-- EventsFun | Pagina del cliente TEAM (AMBIENTE DI PROVA) | v1.1 17/12/2026 (v1.1: sotto il saluto "Il tuo accesso resta aperto fino al ..." (o finche' l'evento e' aperto); se l'accesso si e' chiuso, 30 giorni dopo l'evento, la pagina dice "Accesso concluso" con la data e chi puo' riaprirlo, invece di "Accesso non disponibile" (membro_stato). Vale anche per i clienti delle agenzie senza il pacchetto Team.) | v1.0 17/12/2026: pagina in sola lettura per il cliente dell'agenzia (ruolo "cliente" del Team). Si apre dall'area personale di prova con ?membro=<codice personale> (il codice si toglie subito dall'indirizzo e resta nel browser). Mostra i suoi eventi (membro_eventi) e, per l'evento scelto, i dati preparati dal server (membro_cliente_evento): numeri, presenze, richieste di informazioni (solo quante), andamento delle iscrizioni e, solo se il capogruppo ha acceso "vede nomi e contatti", l'elenco degli iscritti (consultabile, non scaricabile). Si aggiorna da sola ogni 2 minuti mentre e' aperta. -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
@@ -149,12 +149,22 @@ function parole(t) {
 async function avvio() {
   if (!TOKEN) { messaggio('&#128274;', 'Accesso non disponibile', 'Apri questa pagina dalla tua area personale.'); return; }
   try { IO = await rpc('membro_io', {}); } catch (e) { IO = null; }
+  if (!IO) {
+    var st = null;
+    try { st = await rpc('membro_stato', {}); } catch (e) { st = null; }
+    if (st && st.stato === 'chiuso') {
+      messaggio('&#128197;', 'Accesso concluso', 'Il tuo accesso si &egrave; chiuso' + (st.chiuso_il ? ' il ' + esc(String(st.chiuso_il).split('-').reverse().join('/')) : '') + ', 30 giorni dopo l&#39;evento. Se ti serve ancora, chiedi a ' + (st.agenzia ? esc(st.agenzia) : 'l&#39;agenzia') + ' di riaprirlo.');
+      return;
+    }
+  }
   if (!IO || IO.ruolo !== 'cliente') {
     messaggio('&#128274;', 'Accesso non disponibile', 'Il tuo accesso non &egrave; attivo in questo momento. Se pensi sia un errore, chiedi all&#39;agenzia che segue il tuo evento.');
     return;
   }
   document.getElementById('tTit').innerHTML = 'I tuoi eventi' + (IO.agenzia ? ' con <span>' + esc(IO.agenzia) + '</span>' : '');
-  document.getElementById('tSub').textContent = IO.nome ? 'Ciao ' + IO.nome : '';
+  document.getElementById('tSub').textContent = (IO.nome ? 'Ciao ' + IO.nome + '. ' : '')
+    + (IO.accesso_senza_data ? 'Il tuo accesso resta aperto finch\u00e9 l\u2019evento \u00e8 aperto.'
+       : IO.accesso_fino ? 'Il tuo accesso resta aperto fino al ' + String(IO.accesso_fino).split('-').reverse().join('/') + '.' : '');
   try { EVENTI = (await rpc('membro_eventi', {})) || []; } catch (e) { EVENTI = []; }
   EVENTI.sort(function (a, b) { return String(a.data_iso || '').localeCompare(String(b.data_iso || '')); });
   if (!EVENTI.length) {

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- EventsFun | Agenzia Dashboard TEAM (AMBIENTE DI PROVA) | team v2.3 17/12/2026 (v2.3: anche per il capogruppo le voci Newsletter e Statistiche aprono le copie di prova, che riportano a questa dashboard: prima aprivano le pagine vere e da li' si tornava alla dashboard vera, senza Team) | team v2.2 17/12/2026 (v2.2: se ad aprire la dashboard e' un cliente, va alla sua pagina evento-cliente-team-prova.html) | team v2.1 16/12/2026 (v2.1: il collaboratore ha le voci Statistiche e, se ha il permesso, Newsletter, che aprono le copie di prova statistiche-agenzia-team-prova.html e newsletter-agenzia-team-prova.html) | team v2.0 16/12/2026 (v2.0: modalita' collaboratore. Aperta con ?membro=<codice personale> dall'area personale, la stessa pagina mostra solo gli eventi affidati al collaboratore, con i permessi decisi dal capogruppo: niente Team, newsletter, statistiche e costi; crea eventi ed esporta solo se permesso; a evento pieno aggiunge iscritti solo con il permesso "evento pieno". Il capogruppo usa la pagina come prima e ha il nuovo interruttore "evento pieno" nel Team.) | team v1.2 15/12/2026 (v1.2: ricaricando la pagina si resta nella sezione aperta: Team, Rubrica, Fornitori o Presenze, sull'evento scelto. v1.1: solo Team) | team v1.0 15/12/2026: copia di agenzia-dashboard v10.0 con la sezione Team (collaboratori e clienti in sola lettura, inviti, permessi, chi segue ogni evento). Funziona solo con gli account abilitati al team (private.ef_team_abilitati). Non collegata al sito. Codice salvato nel browser con una chiave sua (ef_token_team_prova) per non toccare quello della dashboard vera; link dell'area personale verso area-personale-team-prova.html. Il resto e' identico alla v10.0. -->
+<!-- EventsFun | Agenzia Dashboard TEAM (AMBIENTE DI PROVA) | team v3.0 17/12/2026 (v3.0: accesso del cliente anche per gli account Agenzia senza Team. Con il livello 'clienti' niente voce Team; nella dashboard dell'evento il riquadro "Accesso del cliente" (nome dal campo Cliente, email, nomi e contatti si o no, invito, rimanda invito, togli accesso, riapri), che compare solo se il campo Cliente dell'evento e' compilato o se un cliente ha gia' l'accesso. Sotto il campo Cliente, nella creazione dell'evento e in Fornitori e costi, una nota con il rimando alla guida. Accesso del cliente chiuso 30 giorni dopo l'evento: lo si vede nel riquadro, nella sezione Team e in "Team su questo evento", con "Riapri per 30 giorni". Clienti contati come aperti su 100.) | team v2.3 17/12/2026 (v2.3: anche per il capogruppo le voci Newsletter e Statistiche aprono le copie di prova, che riportano a questa dashboard: prima aprivano le pagine vere e da li' si tornava alla dashboard vera, senza Team) | team v2.2 17/12/2026 (v2.2: se ad aprire la dashboard e' un cliente, va alla sua pagina evento-cliente-team-prova.html) | team v2.1 16/12/2026 (v2.1: il collaboratore ha le voci Statistiche e, se ha il permesso, Newsletter, che aprono le copie di prova statistiche-agenzia-team-prova.html e newsletter-agenzia-team-prova.html) | team v2.0 16/12/2026 (v2.0: modalita' collaboratore. Aperta con ?membro=<codice personale> dall'area personale, la stessa pagina mostra solo gli eventi affidati al collaboratore, con i permessi decisi dal capogruppo: niente Team, newsletter, statistiche e costi; crea eventi ed esporta solo se permesso; a evento pieno aggiunge iscritti solo con il permesso "evento pieno". Il capogruppo usa la pagina come prima e ha il nuovo interruttore "evento pieno" nel Team.) | team v1.2 15/12/2026 (v1.2: ricaricando la pagina si resta nella sezione aperta: Team, Rubrica, Fornitori o Presenze, sull'evento scelto. v1.1: solo Team) | team v1.0 15/12/2026: copia di agenzia-dashboard v10.0 con la sezione Team (collaboratori e clienti in sola lettura, inviti, permessi, chi segue ogni evento). Funziona solo con gli account abilitati al team (private.ef_team_abilitati). Non collegata al sito. Codice salvato nel browser con una chiave sua (ef_token_team_prova) per non toccare quello della dashboard vera; link dell'area personale verso area-personale-team-prova.html. Il resto e' identico alla v10.0. -->
 <!-- EventsFun | Agenzia Dashboard | v10.1 17/12/2026: nella finestra dell'iscritto, per chi si e' cancellato da solo dalla newsletter (link in fondo alla newsletter) la casella del consenso resta spenta e bloccata, con la nota "Ha usato il link in fondo alle email per cancellarsi dalla newsletter il ..." (il blocco c'e' anche nel database). Nient'altro cambiato. v10.0 06/12/2026: accenti scritti con l'apostrofo corretti nella Rubrica e in Fornitori e costi (11 testi: città, disponibilità, può, resterà, più, verrà, già, è); nient'altro cambiato. v9.9 06/12/2026: nota sotto "Quando inviare il link agli iscritti" piu' precisa: dice che con "Solo nel promemoria" chi si iscrive dopo l'ultimo promemoria trova il link nell'email di conferma e che, se il link si aggiunge o si cambia quando ci sono gia' iscritti, loro lo ricevono solo con i promemoria (se scelti) e per mandarlo subito si usa "Invia link" (prima diceva che veniva inviato automaticamente agli iscritti); nel punto di domanda del link "aggiungerlo dopo dalle Impostazioni". v9.8 01/12/2026: riga dello sponsor sul telefono con il nome leggibile (prima restavano poche lettere) e l'indirizzo sotto; QR con la scritta: riquadro bianco al centro largo quanto la scritta al posto della fascia a tutta larghezza (la fascia copriva i segni di allineamento del codice e molti QR con la scritta non si leggevano); sponsor: l'indirizzo del sito scritto senza https:// (es. www.esempio.it) viene completato da solo, prima il link apriva una pagina inesistente; tolti i doppi trattini visibili rimasti nel file (sezione Aspetto della pagina, Evento online, Presenze e altri). v9.7 22/11/2026: campi aggiuntivi: una domanda gia' salvata tiene il suo codice anche se dalle Impostazioni ne cambi il testo, cosi' le risposte gia' arrivate restano collegate e si vedono ancora nella tabella, nel CSV e nelle card (prima, cambiando il testo, la domanda diventava nuova e le risposte vecchie sparivano). Due domande con lo stesso testo non si sovrappongono piu' (la seconda riceve un codice suo). v9.6 22/11/2026: prenotazioni di prodotti ("Ritirato"): la data dell'evento si chiama "Ultimo giorno per prenotare", l'ora non serve (si nasconde e non si salva), nella sezione "Presenza o ritiro" le due date stanno insieme ("Ultimo giorno per prenotare", lo stesso valore della data in cima al modulo, e "Ultimo giorno di ritiro"); in cima alla dashboard "Prenotazioni fino al [data]" al posto di data e ora. v9.5 22/11/2026: eventi con ritiro: nei giorni fra la chiusura delle prenotazioni e l'ultimo giorno di ritiro la dashboard Agenzia si comporta come Base e Pro: l'evento resta aperto in dashboard (si possono aggiungere, correggere ed eliminare prenotazioni, aggiornamento automatico attivo), il riquadro dice "Puoi segnare i ritiri fino al [giorno] con il pulsante Ritiri" senza "sola lettura"; dopo l'ultimo giorno di ritiro "Evento concluso". In quei giorni non compare piu' la nota "Con Cambia stato chiudi o riapri la pagina" (la pagina e' gia' chiusa dalla data). v9.4 22/11/2026: eventi con ritiro ("Ritirato") con l'ultimo giorno di ritiro dopo la data dell'evento: dal giorno dopo la data (la pagina pubblica non accetta piu' prenotazioni) fino all'ultimo giorno di ritiro la dashboard non dice piu' "Evento concluso! I dati sono in sola lettura" ma "Prenotazioni chiuse" (o Iscrizioni, Partecipazioni, Registrazioni, secondo la parola scelta) con "Puoi segnare i ritiri fino al [giorno] con il pulsante Ritiri. Il resto dei dati e' in sola lettura.", e lo stato e' "Prenotazioni chiuse" invece di "Concluso". Dopo l'ultimo giorno di ritiro torna "Evento concluso". Nient'altro cambiato. v9.3 22/11/2026: link ai video tutorial della guida: finche' non c'e' nessun evento, sotto l'intestazione il pulsante "Guarda il video: crea il tuo primo evento" (sul telefono sotto "Crea evento"); nell'avviso "Hai bisogno di aiuto per iniziare?" il pulsante "Guarda i video". La guida si apre come con il pulsante Guida (scheda nuova sul computer). v9.2 22/11/2026: scanner QR: quando segna una persona presente, l'elenco Presenze si aggiorna subito (prima accanto al nome restava "Segna presente" anche dopo aver chiuso lo scanner, e toccarlo toglieva la presenza appena segnata); nel riquadro verde "1 adulto" e "1 bambino" al singolare. v9.1 21/11/2026: lista d'attesa sistemata. Un solo avviso quando elimini un iscritto e qualcuno entra al suo posto (prima "Eliminato" e "promosso automaticamente" si sovrapponevano). Testi neutri, uguali per uomini e donne ("ora e' tra gli iscritti", "Al suo posto entra ..."). La gestione automatica conta i posti davvero liberi: fa entrare chi e' in coda nell'ordine di arrivo finche' ci sta, e se il primo in coda non ci sta non fa entrare nessuno e lo dice all'organizzatore, che decide. Eliminando un accompagnatore quando i posti si contano per persona non entra piu' nessuno (non si libera un posto). Un gruppo entra sempre tutto insieme (capogruppo e accompagnatori), sia in automatico sia con Promuovi; Promuovi avvisa se si supera la capienza. Nel riquadro Lista d'attesa si vede quanti posti occupa ogni gruppo e chi accompagna chi. Gli avvisi non si coprono piu' a vicenda. v9.0 14/11/2026: campi aggiuntivi utilizzabili su ogni dispositivo: la domanda occupa una riga intera (sui telefoni era schiacciata e non si poteva scrivere), pulsante "* Obbligatorio", con Scelta singola e Scelta multipla compare subito la casella della prima opzione, al salvataggio un messaggio chiaro se manca la domanda o le opzioni (prima il campo veniva scartato o salvato vuoto senza avvisare). v8.9 10/11/2026: tolto il pulsante "Anteprima landing" dal modulo di creazione e dalle Impostazioni (nelle Impostazioni pubblicava le modifiche prima di premere Salva modifiche); sotto i pulsanti una frase rimanda al pulsante Anteprima nella dashboard e ricorda che la pagina non compare da nessuna parte finché non si condividono link o QR. v8.8 08/11/2026: con un nome evento lungo il menu "Evento" in cima non allarga piu' la pagina sul telefono (prima finestre e pannelli uscivano dallo schermo a destra); il nome si accorcia con i puntini. v8.7 05/11/2026: menu a tendina disegnati dalla pagina (Safari, su iPhone, iPad e Mac, li mostrava bianchi e illeggibili sui fondi scuri); "Seleziona" senza doppio trattino; caselle vuote con "-" al posto di "--" o della lineetta lunga. v8.6 03/11/2026: la dashboard ricorda su ogni dispositivo l'ultimo evento scelto e, ricaricando o riaprendo, riparte da quello (con la scheda Attivi o Conclusi giusta). v8.5 03/11/2026: aggiornamento automatico ogni 20 secondi anche nella sezione "Richieste di contatto" (nuove richieste e modifiche da un altro dispositivo, riga "Aggiornamento automatico attivo"); in caso di errore "Caricamento non riuscito" invece di "--". v8.4 03/11/2026: avvisi in basso che vanno a capo sui telefoni invece di uscire dallo schermo; negli eventi "Informazioni" interruttore "Mostra data e ora nella pagina" (spento alla creazione; senza data la pagina resta aperta finche' non la si chiude; con la data, ora facoltativa); con Iscrizioni ed Entrambe data e ora restano obbligatorie; "Senza data" negli elenchi. v8.3 31/10/2026: messaggio di benvenuto con il testo "Benvenuto su EventsFun!" e solo la prima volta su ogni dispositivo (poi resta l'avviso per rivederlo); titolo della pagina senza doppio trattino. v8.2 31/10/2026: schermata "Account sospeso" per gli account messi in pausa o bloccati dal gestionale. v8.1 28/10/2026: scelta per evento "Presente" o "Ritirato" (prenotazioni di prodotti da ritirare di persona), ultimo giorno di ritiro facoltativo, card "Ritirati", riga Totali anche in CSV e PDF. v8.0 28/10/2026: card statistiche salvate sull'evento (uguali su ogni dispositivo), fino a 12, anche le prime tre sostituibili; riga Totali in tabella; evento iniziale coerente con il selettore. v7.9 28/10/2026: nuovo tipo di campo aggiuntivo "Numero" (tendina 0-50) con totale tra le statistiche. v7.7 14/10/2026: pulsante "Copia link" nella finestra del QR Code. v7.6 05/10/2026: avviso "Disdetta programmata" in dashboard (B29). v7.5 05/10/2026: "Lista attesa" fa scorrere la pagina fino al riquadro (B36). v7.4 04/10/2026: voce Assistenza accanto a Guida, nella barra e nel menu del telefono (apre il modulo della guida). v7.3 regola di fine abbonamento: banner di tolleranza con la regola, pagamento non riuscito senza blocco, schermata dedicata ad abbonamento scaduto (base: v7.0 clean rewrite, v7.2 controllo del piano) -->
 <html lang="it">
 <head>
@@ -480,6 +480,19 @@ body.light .membro-barra { background: rgba(201,169,110,0.10); border-color: rgb
 .membro-msg-card h2 { font-size: 20px; color: var(--text); margin: 10px 0 10px; }
 .membro-msg-card p { font-size: 14px; line-height: 1.6; color: var(--text-muted); margin: 0 0 18px; }
 .membro-msg-card a { display: inline-block; padding: 12px 22px; border-radius: 10px; background: var(--gold, #C9A96E); color: #0A0A0A; font-weight: 700; font-size: 14px; text-decoration: none; }
+
+/* ===== Team v3.0: accesso del cliente ===== */
+.cli-nota{display:none;font-size:12px;line-height:1.55;color:var(--text-dim);margin-top:6px}
+.cli-nota a{color:var(--gold);text-decoration:underline}
+.cli-intro{font-size:13px;line-height:1.6;color:var(--text-muted);margin:0 0 12px}
+.cli-intro strong{color:var(--text)}
+.cli-form .mf{margin-bottom:10px}
+.cli-form .opt-row{padding:8px 0 4px}
+.cli-stato-ok{color:var(--green)}
+.cli-stato-off{color:#e08a8a}
+.cli-link{font-size:12px;color:var(--gold);text-decoration:underline;margin-left:auto;align-self:center}
+body.light .cli-stato-off{color:#b54848}
+body.ef-membro #cliEvBox, body.ef-membro .cli-nota{display:none !important}
 </style>
 </head>
 <body>
@@ -609,6 +622,14 @@ body.light .membro-barra { background: rgba(201,169,110,0.10); border-color: rgb
         <button class="btn-sm" onclick="openTeamNuovo('operativo', currentEv ? currentEv.id : null)">+ Aggiungi persona</button>
         <button class="btn-sm" onclick="openTeam()">Vai al Team</button>
       </div>
+    </div>
+
+    <!-- ACCESSO DEL CLIENTE (team v3.0, prova) -->
+    <div class="team-evbox" id="cliEvBox" style="display:none">
+      <div class="team-evbox-tit">Accesso del cliente
+        <span class="tip tip-down"><span class="tip-icon" tabindex="0">?</span><span class="tip-box">Il cliente entra con la sua email e una password che sceglie lui, e vede in sola lettura i numeri di questo evento: iscrizioni, posti, presenze e andamento. Non pu&ograve; modificare nulla. I nomi degli iscritti li vede solo se lo decidi tu. L&#39;accesso si chiude da solo 30 giorni dopo l&#39;evento.</span></span>
+      </div>
+      <div id="cliEvBody"></div>
     </div>
 
     <div class="closed-banner" id="closedBanner">
@@ -815,11 +836,12 @@ body.light .membro-barra { background: rgba(201,169,110,0.10); border-color: rgb
 
     <div class="forn-block">
       <div class="forn-block-title">Cliente</div>
-      <p class="forn-hint">Visibile solo a te. Associa l'evento al cliente che te l'ha commissionato.</p>
+      <p class="forn-hint">Il nome lo vedi solo tu. Associa l'evento al cliente che te l'ha commissionato.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <input class="rub-search" id="fornCliente" placeholder="Nome del cliente (facoltativo)" style="flex:1;min-width:180px">
         <button class="btn-sm btn-sm-gold" id="fornClienteSaveBtn" onclick="saveCliente()">Salva</button>
       </div>
+      <div class="cli-nota">Se scrivi il cliente, puoi dargli un accesso per seguire i numeri del suo evento, dalla dashboard dell&#39;evento. <a href="guida.html#accesso-cliente" target="_blank" rel="noopener">Come funziona</a></div>
     </div>
 
     <div class="forn-block">
@@ -917,10 +939,11 @@ body.light .membro-barra { background: rgba(201,169,110,0.10); border-color: rgb
       <div class="mf"><label id="ev_ora_lbl">Ora *</label><input id="ev_ora" placeholder="Es. 19:30"></div>
     </div>
     <div class="mf">
-      <label>Cliente <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-dim)">(facoltativo, visibile solo a te)</span>
+      <label>Cliente <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-dim)">(facoltativo, il nome lo vedi solo tu)</span>
         <span class="tip"><span class="tip-icon" tabindex="0">?</span><span class="tip-box">Se gestisci eventi per conto di clienti diversi, indica qui chi ha commissionato l'evento. Non compare mai nella pagina pubblica: lo vedi solo tu nella dashboard.</span></span>
       </label>
       <input id="ev_cliente" placeholder="Es. Studio Rossi, Comune di...">
+      <div class="cli-nota">Se scrivi il cliente, puoi dargli un accesso per seguire i numeri del suo evento, dalla dashboard dell&#39;evento. <a href="guida.html#accesso-cliente" target="_blank" rel="noopener">Come funziona</a></div>
     </div>
     <div class="mf">
       <label>Cosa raccoglie la pagina dell'evento
@@ -5706,9 +5729,12 @@ async function teamInit() {
   try {
     teamDati = await teamRpc('team_membri', {});
     teamCaricato = true;
-    setDisp('navTeamLink', 'inline-block');
-    setDisp('navTeamLinkMob', 'block');
-    if (teamVistaSalvata === 'team') { teamVistaSalvata = ''; openTeam(); }
+    cliMostraNote();
+    if (teamLivello() === 'team') {
+      setDisp('navTeamLink', 'inline-block');
+      setDisp('navTeamLinkMob', 'block');
+      if (teamVistaSalvata === 'team') { teamVistaSalvata = ''; openTeam(); }
+    } else if (teamVistaSalvata === 'team') { teamVistaSalvata = ''; }
   } catch (e) {
     teamDati = null; teamCaricato = false;
   }
@@ -5766,11 +5792,12 @@ function teamCard(m) {
   var invitoLbl = (m.invito_inviato_il || m.primo_accesso_fatto) ? 'Rimanda invito' : 'Manda invito';
   return '<div class="team-card' + (m.attivo ? '' : ' off') + '">' +
     '<div class="team-top"><div style="min-width:0"><div class="team-name">' + escHtml(m.nome || '') + '</div><div class="team-mail">' + escHtml(m.email || '') + '</div></div></div>' +
-    '<div class="team-stato ' + cls + '">' + stato + '</div>' +
+    '<div class="team-stato ' + cls + '">' + stato + '</div>' + cliRigaAccesso(m) +
     '<div class="team-chips">' + chips + '</div>' +
     '<div class="team-perm">' + perm + '</div>' +
     '<div class="team-actions">' +
-      (m.attivo ? '<button class="btn-sm btn-sm-gold" onclick="teamInvita(\'' + m.id + '\',this)">' + invitoLbl + '</button>' : '') +
+      (m.attivo && m.accesso_aperto === false ? '<button class="btn-sm btn-sm-gold" onclick="cliRiapri(\'' + m.id + '\',this)">Riapri per 30 giorni</button>' : '') +
+      (m.attivo && m.accesso_aperto !== false ? '<button class="btn-sm btn-sm-gold" onclick="teamInvita(\'' + m.id + '\',this)">' + invitoLbl + '</button>' : '') +
       '<button class="btn-sm" onclick="teamAttiva(\'' + m.id + '\',' + (m.attivo ? 'false' : 'true') + ',this)">' + (m.attivo ? 'Disattiva' : 'Riattiva') + '</button>' +
       '<button class="btn-sm" onclick="teamChiediElimina(\'' + m.id + '\')">Elimina</button>' +
     '</div>' +
@@ -5798,7 +5825,7 @@ function teamRender() {
   var ops = membri.filter(function (m) { return m.ruolo === 'operativo'; });
   var clis = membri.filter(function (m) { return m.ruolo === 'cliente'; });
   setText('teamOpCount', '(' + ops.length + ' di ' + (teamDati.max_operativi || 5) + ')');
-  setText('teamCliCount', clis.length ? '(' + clis.length + ')' : '');
+  setText('teamCliCount', clis.length ? '(' + (teamDati.clienti_aperti != null ? teamDati.clienti_aperti : clis.length) + ' con l\'accesso aperto, massimo ' + (teamDati.max_clienti || 100) + ')' : '');
   setHTML('teamOpList', ops.length ? ops.map(teamCard).join('') : '<div class="rub-empty">Nessun collaboratore. Aggiungine uno con &quot;+ Aggiungi persona&quot;.</div>');
   setHTML('teamCliList', clis.length ? clis.map(teamCard).join('') : '<div class="rub-empty">Nessun cliente. Aggiungine uno con &quot;+ Aggiungi persona&quot; e scegli &quot;Cliente&quot;.</div>');
   if (!allEvents.length) {
@@ -5989,6 +6016,7 @@ async function teamAssegna(evId, ruolo, sel) {
 /* ---- Team su questo evento (dashboard principale) ---- */
 function teamStatoBreve(m) {
   if (!m.attivo) return 'disattivato: non pu\u00f2 entrare';
+  if (m.ruolo === 'cliente' && m.accesso_aperto === false) return 'accesso chiuso il ' + cliData(m.accesso_fino) + ' (si riapre dalla sezione Team)';
   if (m.primo_accesso_fatto) return '\u00e8 gi\u00e0 entrato';
   if (m.invito_inviato_il) return 'invito inviato, non ancora accettato';
   return 'invito non ancora inviato';
@@ -5997,7 +6025,8 @@ function teamStatoBreve(m) {
 function teamRenderEvento() {
   var box = document.getElementById('teamEvBox');
   if (!box) return;
-  if (!teamCaricato || !teamDati || !currentEv) { box.style.display = 'none'; return; }
+  cliRenderEvento();
+  if (!teamCaricato || !teamDati || !currentEv || teamLivello() !== 'team') { box.style.display = 'none'; return; }
   box.style.display = 'block';
   var op = teamMembro(currentEv.membro_operativo_id);
   var cli = teamMembro(currentEv.membro_cliente_id);
@@ -6084,6 +6113,225 @@ function teamRipristinaVista() {
     else if (v === 'fornitori' && currentEv) openFornitori();
     else if (v === 'presenze' && currentEv) showView('presenze');
   } catch (e) {}
+}
+
+
+/* ============================================================
+   v3.0 -- ACCESSO DEL CLIENTE (anche Agenzia senza Team)
+   ============================================================ */
+var cliConfermaTogli = null;
+var cliRiquadroDi = null;
+
+function teamLivello() { return (teamDati && teamDati.livello) ? teamDati.livello : ''; }
+
+function cliMostraNote() {
+  document.querySelectorAll('.cli-nota').forEach(function (n) { n.style.display = 'block'; });
+}
+
+function cliData(iso) {
+  if (!iso) return '';
+  var p = String(iso).slice(0, 10).split('-');
+  return p.length === 3 ? (p[2] + '/' + p[1] + '/' + p[0]) : String(iso);
+}
+
+function cliTestoAccesso(m) {
+  if (!m || m.ruolo !== 'cliente') return '';
+  if (!m.attivo) return '';
+  if (m.accesso_aperto === false) return '<span class="cli-stato-off">Accesso chiuso il ' + escHtml(cliData(m.accesso_fino)) + ', 30 giorni dopo l&#39;evento.</span>';
+  if (m.accesso_senza_data) return '<span class="cli-stato-ok">Accesso aperto finch&eacute; l&#39;evento &egrave; aperto.</span>';
+  if (m.accesso_fino) return '<span class="cli-stato-ok">Accesso aperto fino al ' + escHtml(cliData(m.accesso_fino)) + '.</span>';
+  return '';
+}
+
+function cliRigaAccesso(m) {
+  var t = cliTestoAccesso(m);
+  return t ? '<div class="team-stato">' + t + '</div>' : '';
+}
+
+function cliErrore(e, base) {
+  var msg = String((e && e.message) || '');
+  var mm = msg.match(/"message"\s*:\s*"([^"]+)"/);
+  return mm ? mm[1] : (msg || base);
+}
+
+/* il riquadro "Accesso del cliente" (solo per gli account Agenzia senza Team) */
+function cliRenderEvento() {
+  var box = document.getElementById('cliEvBox');
+  if (!box) return;
+  var nomeCampo = currentEv ? String(currentEv.cliente || '').trim() : '';
+  var cli = currentEv ? teamMembro(currentEv.membro_cliente_id) : null;
+  if (!teamCaricato || !teamDati || !currentEv || teamLivello() !== 'clienti' || (!nomeCampo && !cli)) {
+    box.style.display = 'none'; cliRiquadroDi = null; return;
+  }
+  box.style.display = 'block';
+  if (cli) {
+    cliRiquadroDi = null;
+    var stato = !cli.attivo ? 'Accesso tolto: non pu\u00f2 entrare' : cli.primo_accesso_fatto ? '\u00c8 gi\u00e0 entrato' : cli.invito_inviato_il ? 'Invito inviato, non ancora accettato' : 'Invito non ancora inviato';
+    var h = '<div class="team-evbox-row"><div class="team-evbox-lbl">Cliente</div><div class="team-evbox-val">' + escHtml(cli.nome || '') + '<small>' + escHtml(cli.email || '') + '</small></div></div>' +
+      '<div class="team-evbox-row"><div class="team-evbox-lbl">Stato</div><div class="team-evbox-val">' + escHtml(stato) + (cliTestoAccesso(cli) ? '<small>' + cliTestoAccesso(cli) + '</small>' : '') + '</div></div>' +
+      '<div class="team-perm" style="margin-top:4px">' +
+        '<div class="opt-row"><div><div class="opt-lbl">Vede nomi e contatti degli iscritti</div><div class="opt-sub">Spento: vede solo i numeri. Acceso: li consulta, ma non li pu&ograve; scaricare</div></div>' +
+        '<div class="tog' + (cli.vede_nomi ? ' on' : '') + '" role="switch" aria-checked="' + (cli.vede_nomi ? 'true' : 'false') + '" tabindex="0" id="cliTogNomi" onclick="cliVedeNomi(this)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click();}"><div class="tog-dot"></div></div></div>' +
+      '</div>' +
+      '<div class="team-actions">' +
+        (cli.attivo && cli.accesso_aperto === false ? '<button class="btn-sm btn-sm-gold" onclick="cliRiapri(\'' + cli.id + '\',this)">Riapri per 30 giorni</button>' : '') +
+        (cli.attivo && cli.accesso_aperto !== false ? '<button class="btn-sm btn-sm-gold" onclick="cliInvita(this)">' + ((cli.invito_inviato_il || cli.primo_accesso_fatto) ? 'Rimanda invito' : 'Manda invito') + '</button>' : '') +
+        (!cli.attivo ? '<button class="btn-sm btn-sm-gold" onclick="cliRidai(this)">Ridai l&#39;accesso</button>' : '') +
+        '<button class="btn-sm" id="cliTogliBtn" onclick="cliTogli(this)">Togli accesso</button>' +
+        '<a class="cli-link" href="guida.html#accesso-cliente" target="_blank" rel="noopener">Come funziona</a>' +
+      '</div>';
+    setHTML('cliEvBody', h);
+    return;
+  }
+  /* nessun cliente con l'accesso: modulo per invitarlo (non si ridisegna se si sta scrivendo) */
+  if (cliRiquadroDi === currentEv.id && document.getElementById('cli_email')) return;
+  cliRiquadroDi = currentEv.id;
+  setHTML('cliEvBody',
+    '<p class="cli-intro">Dai a <strong>' + escHtml(nomeCampo) + '</strong> un accesso per seguire i numeri di questo evento: iscrizioni, posti, presenze e andamento, sempre aggiornati. Vede tutto in sola lettura.</p>' +
+    '<div class="cli-form">' +
+      '<div class="fg2">' +
+        '<div class="mf"><label for="cli_nome">Nome</label><input id="cli_nome" value="' + escHtml(nomeCampo) + '" maxlength="80"></div>' +
+        '<div class="mf"><label for="cli_email">Email del cliente</label><input id="cli_email" type="email" inputmode="email" autocomplete="off" placeholder="nome@esempio.it"></div>' +
+      '</div>' +
+      '<div class="opt-row"><div><div class="opt-lbl">Mostra anche nomi e contatti degli iscritti</div><div class="opt-sub">Spento: vede solo i numeri. Lo puoi cambiare quando vuoi</div></div>' +
+      '<div class="tog" role="switch" aria-checked="false" tabindex="0" id="cli_nomi" onclick="this.classList.toggle(\'on\');this.setAttribute(\'aria-checked\',this.classList.contains(\'on\')?\'true\':\'false\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click();}"><div class="tog-dot"></div></div></div>' +
+    '</div>' +
+    '<div class="team-actions">' +
+      '<button class="btn-sm btn-sm-gold" id="cliInvitaBtn" onclick="cliCrea(this)">Invia l&#39;invito</button>' +
+      '<a class="cli-link" href="guida.html#accesso-cliente" target="_blank" rel="noopener">Come funziona</a>' +
+    '</div>');
+}
+
+async function cliAggiorna() {
+  try { teamDati = await teamRpc('team_membri', {}); } catch (e) {}
+  cliRiquadroDi = null;
+  teamRenderEvento();
+}
+
+async function cliAffida(evId, membroId) {
+  await sbPatch('events', evId, { membro_cliente_id: membroId });
+  allEvents.forEach(function (e) { if (e.id === evId) e.membro_cliente_id = membroId; });
+  if (currentEv && currentEv.id === evId) currentEv.membro_cliente_id = membroId;
+}
+
+/* invito: se il cliente ha gia' un accesso (altri eventi) si usa lo stesso, altrimenti si crea */
+async function cliCrea(btn) {
+  if (!currentEv) return;
+  var nome = getVal('cli_nome').trim();
+  var email = getVal('cli_email').trim().toLowerCase();
+  var nomi = teamOn('cli_nomi');
+  if (!nome) { showToast('Scrivi il nome del cliente', 'r'); return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { showToast('L\'email non sembra corretta', 'r'); return; }
+  var evId = currentEv.id;
+  var old = btn.textContent; btn.disabled = true; btn.textContent = 'Invio...';
+  try {
+    var esiste = (teamDati && teamDati.membri || []).find(function (m) { return m.ruolo === 'cliente' && String(m.email || '').toLowerCase() === email; });
+    var m = esiste;
+    if (esiste) {
+      var dati = { vede_nomi: nomi };
+      if (!esiste.attivo) dati.attivo = true;
+      m = await teamRpc('team_membro_modifica', { p_id: esiste.id, p_dati: dati });
+    } else {
+      m = await teamRpc('team_membro_crea', { p_dati: { ruolo: 'cliente', nome: nome, email: email, vede_nomi: nomi } });
+    }
+    try { await cliAffida(evId, m.id); }
+    catch (eA) { showToast(cliErrore(eA, 'Accesso creato, ma non collegato all\'evento: riprova'), 'r', 6000); await cliAggiorna(); btn.disabled = false; btn.textContent = old; return; }
+    if (esiste && esiste.primo_accesso_fatto) {
+      showToast((m.nome || nome) + ' ha gi\u00e0 un accesso: ora vede anche questo evento', 'g', 5000);
+    } else {
+      try { await teamManda(m.id); showToast('Invito inviato a ' + email, 'g', 4500); }
+      catch (e2) { showToast('Accesso creato, ma l\'invito non \u00e8 partito: ' + e2.message, 'r', 6000); }
+    }
+    await cliAggiorna();
+  } catch (e) {
+    showToast(cliErrore(e, 'Non \u00e8 stato possibile dare l\'accesso'), 'r', 6000);
+    btn.disabled = false; btn.textContent = old;
+  }
+}
+
+async function cliInvita(btn) {
+  var cli = currentEv ? teamMembro(currentEv.membro_cliente_id) : null;
+  if (!cli) return;
+  var old = btn.textContent; btn.disabled = true; btn.textContent = 'Invio...';
+  try { var j = await teamManda(cli.id); showToast('Invito inviato a ' + (j && j.inviato_a ? j.inviato_a : cli.email), 'g', 4500); await cliAggiorna(); }
+  catch (e) { showToast(e.message || 'Invito non partito', 'r', 6000); btn.disabled = false; btn.textContent = old; }
+}
+
+async function cliVedeNomi(el) {
+  var cli = currentEv ? teamMembro(currentEv.membro_cliente_id) : null;
+  if (!cli) return;
+  var nuovo = !el.classList.contains('on');
+  el.classList.toggle('on', nuovo); el.setAttribute('aria-checked', nuovo ? 'true' : 'false');
+  try {
+    await teamRpc('team_membro_modifica', { p_id: cli.id, p_dati: { vede_nomi: nuovo } });
+    cli.vede_nomi = nuovo;
+    showToast(nuovo ? 'Ora vede anche nomi e contatti' : 'Ora vede solo i numeri', 'g');
+  } catch (e) {
+    el.classList.toggle('on', !nuovo); el.setAttribute('aria-checked', !nuovo ? 'true' : 'false');
+    showToast(e.message || 'Modifica non salvata', 'r');
+  }
+}
+
+async function cliRiapri(id, btn) {
+  btn.disabled = true;
+  try {
+    await teamRpc('team_membro_modifica', { p_id: id, p_dati: { riapri: true } });
+    showToast('Accesso riaperto per 30 giorni', 'g', 4000);
+    teamDati = await teamRpc('team_membri', {});
+    cliRiquadroDi = null;
+    teamRenderEvento();
+    var vt = document.getElementById('view-team');
+    if (vt && vt.classList.contains('on')) teamRender();
+  } catch (e) { showToast(e.message || 'Non riaperto', 'r', 6000); btn.disabled = false; }
+}
+
+async function cliRidai(btn) {
+  var cli = currentEv ? teamMembro(currentEv.membro_cliente_id) : null;
+  if (!cli) return;
+  btn.disabled = true;
+  try {
+    await teamRpc('team_membro_modifica', { p_id: cli.id, p_dati: { attivo: true } });
+    showToast('Accesso ridato', 'g');
+    await cliAggiorna();
+  } catch (e) { showToast(e.message || 'Non riuscito', 'r', 6000); btn.disabled = false; }
+}
+
+/* togli accesso: primo tocco chiede conferma, il secondo toglie. Se il cliente non segue altri eventi, il suo accesso si spegne */
+async function cliTogli(btn) {
+  var cli = currentEv ? teamMembro(currentEv.membro_cliente_id) : null;
+  if (!cli || !currentEv) return;
+  if (cliConfermaTogli !== currentEv.id) {
+    cliConfermaTogli = currentEv.id;
+    btn.textContent = 'Tocca di nuovo per togliere';
+    btn.style.borderColor = '#e08a8a'; btn.style.color = '#e08a8a';
+    setTimeout(function () { if (cliConfermaTogli && btn.isConnected) { cliConfermaTogli = null; btn.textContent = 'Togli accesso'; btn.style.borderColor = ''; btn.style.color = ''; } }, 4000);
+    return;
+  }
+  cliConfermaTogli = null;
+  btn.disabled = true; btn.textContent = '...';
+  var evId = currentEv.id;
+  try {
+    await cliAffida(evId, null);
+    var altri = (cli.eventi || []).filter(function (e) { return e.id !== evId; });
+    if (!altri.length && cli.attivo) {
+      try { await teamRpc('team_membro_modifica', { p_id: cli.id, p_dati: { attivo: false } }); } catch (e2) {}
+    }
+    showToast('Accesso tolto: ' + (cli.nome || 'il cliente') + ' non vede pi\u00f9 questo evento', 'g', 4500);
+    await cliAggiorna();
+  } catch (e) {
+    showToast(cliErrore(e, 'Non riuscito'), 'r', 6000);
+    btn.disabled = false; btn.textContent = 'Togli accesso';
+  }
+}
+
+/* il riquadro segue il campo Cliente salvato da "Fornitori e costi" */
+if (typeof saveCliente === 'function') {
+  var cliSaveClienteOrig = saveCliente;
+  saveCliente = async function () {
+    var r = await cliSaveClienteOrig.apply(this, arguments);
+    try { cliRiquadroDi = null; teamRenderEvento(); } catch (e) {}
+    return r;
+  };
 }
 
 /* avvio rimandato: la dashboard aveva gia' finito di caricarsi prima che questo script fosse letto */

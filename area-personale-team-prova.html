@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- EventsFun | Area Personale TEAM (AMBIENTE DI PROVA) | team v1.3 17/12/2026 (v1.3: sulla scheda del cliente il pulsante "Segui il tuo evento", verso la pagina del cliente di prova). team v1.2 16/12/2026 (v1.2: sulla scheda del collaboratore il pulsante "Apri la dashboard", che apre la dashboard di prova in modalita' collaboratore con il suo codice personale). team v1.1 15/12/2026: copia di area-personale v4.9 (con occhiolino). In piu': dopo l'accesso chiede al server gli accessi del team collegati all'email (membro_miei_accessi) e li mostra come schede "Team di ..." con gli eventi affidati (membro_eventi); chi e' solo membro di un team non vede piu' "Nessun acquisto trovato". La dashboard Agenzia apre la copia di prova (agenzia-dashboard-team-prova.html). Il resto e' identico. -->
+<!-- EventsFun | Area Personale TEAM (AMBIENTE DI PROVA) | team v1.4 17/12/2026 (v1.4: la scheda del cliente si chiama "I tuoi eventi con ..." e non nomina il team, perche' il cliente puo' avere l'accesso anche da un'agenzia senza il pacchetto Team; se l'accesso del cliente si e' chiuso (30 giorni dopo l'evento) la scheda dice "Accesso concluso" con la data e come farlo riaprire, senza pulsante). team v1.3 17/12/2026 (v1.3: sulla scheda del cliente il pulsante "Segui il tuo evento", verso la pagina del cliente di prova). team v1.2 16/12/2026 (v1.2: sulla scheda del collaboratore il pulsante "Apri la dashboard", che apre la dashboard di prova in modalita' collaboratore con il suo codice personale). team v1.1 15/12/2026: copia di area-personale v4.9 (con occhiolino). In piu': dopo l'accesso chiede al server gli accessi del team collegati all'email (membro_miei_accessi) e li mostra come schede "Team di ..." con gli eventi affidati (membro_eventi); chi e' solo membro di un team non vede piu' "Nessun acquisto trovato". La dashboard Agenzia apre la copia di prova (agenzia-dashboard-team-prova.html). Il resto e' identico. -->
 <!-- EventsFun | Area Personale | v4.9 15/12/2026: occhiolino nei campi password (accesso e cambio password) per vedere o nascondere quello che si scrive. v4.8 31/10/2026: titolo della pagina senza doppio trattino. v4.7 31/10/2026: i pacchetti messi in pausa o bloccati dal gestionale compaiono come "Sospeso", senza accesso alla dashboard; v4.6 meta noindex (pagina privata); v4.5 disdetta programmata dal portale Stripe (stato "Disdetta programmata" con data di fine), letta da orders.subscription_cancel_at scritta da stripe-webhook v13 (base: v4.4 regola di fine abbonamento Agenzia + stato pagamento non riuscito + collegamento ai dettagli (base: v4.3 Supabase Auth, Punto Info, avviso dopo il pagamento, recupero password, data di rinnovo solo se futura) -->
 <html lang="it">
 <head>
@@ -687,6 +687,14 @@ async function teamSchede(){
   for(var i=0;i<accessi.length;i++){
     var a=accessi[i];
     if(!teamNomeUtente&&a.nome)teamNomeUtente=a.nome;
+    var ag=teamEsc(a.agenzia||'la tua agenzia');
+    if(a.chiuso){
+      out+='<div class="plan-card"><div class="plan-card-head"><span class="plan-name">I tuoi eventi con '+ag+'</span><span class="plan-badge badge-agenzia">CLIENTE</span></div>'
+        +'<div class="status-line"><span class="dot dot-gray"></span><span style="color:var(--text-dim)">Accesso concluso</span></div>'
+        +'<div class="plan-info">Il tuo accesso si &egrave; chiuso'+(a.chiuso_il?' il '+isoToIt(a.chiuso_il):'')+', 30 giorni dopo l&#39;evento. Se ti serve ancora, chiedi a '+ag+' di riaprirlo.</div>'
+        +'</div>';
+      continue;
+    }
     var h=sbH(accessToken);h['x-ef-token']=a.token;
     var evs=null;
     try{evs=await teamPost('membro_eventi',h);}catch(e){evs=null;}
@@ -699,7 +707,7 @@ async function teamSchede(){
       evs.forEach(function(e){lista+='<li style="font-size:13px;line-height:1.6;padding:6px 0;border-bottom:1px solid var(--border)"><strong style="color:var(--text)">'+teamEsc(e.nome||'')+'</strong>'+(e.data_iso?' <span style="color:var(--text-dim)">'+isoToIt(e.data_iso)+'</span>':'')+'</li>';});
       lista+='</ul>';
     }
-    out+='<div class="plan-card"><div class="plan-card-head"><span class="plan-name">Team di '+teamEsc(a.agenzia||'un\'agenzia')+'</span><span class="plan-badge badge-agenzia">'+(cliente?'CLIENTE':'COLLABORATORE')+'</span></div>'
+    out+='<div class="plan-card"><div class="plan-card-head"><span class="plan-name">'+(cliente?'I tuoi eventi con '+ag:'Team di '+teamEsc(a.agenzia||'un\'agenzia'))+'</span><span class="plan-badge badge-agenzia">'+(cliente?'CLIENTE':'COLLABORATORE')+'</span></div>'
       +'<div class="status-line"><span class="dot dot-green"></span><span style="color:var(--green)">Accesso attivo</span></div>'
       +'<div class="plan-info">'+(cliente?'Puoi seguire l\'andamento dei tuoi eventi: iscrizioni, posti disponibili e presenze.':'Gestisci gli eventi che l\'agenzia ti affida, con i permessi che ha scelto per te.')+'</div>'
       +lista
