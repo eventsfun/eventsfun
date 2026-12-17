@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- EventsFun | Newsletter Agenzia TEAM (AMBIENTE DI PROVA) | team v1.3 17/12/2026 (v1.3: come la v2.8 vera, link di cancellazione in fondo alla newsletter). team v1.0 16/12/2026: copia di newsletter-agenzia v2.8 con la modalita' collaboratore: aperta dalla dashboard di prova da un collaboratore con il permesso newsletter, mostra solo i suoi eventi; invio e allegati passano dalla funzione team-membro (che controlla permesso ed eventi e chiama send-newsletter e materiale-signed-upload con il codice del capogruppo, che non arriva mai alla pagina); newsletter programmate con le regole del collaboratore; nello storico solo le sue newsletter (membro_newsletter_storico). Con ?token= funziona come la pagina vera. Area personale verso la copia di prova. -->
+<!-- EventsFun | Newsletter Agenzia TEAM (AMBIENTE DI PROVA) | team v1.4 17/12/2026 (v1.4: anche per il capogruppo, con ?token=, Dashboard e logo riportano alla dashboard di prova) | team v1.3 17/12/2026 (v1.3: come la v2.8 vera, link di cancellazione in fondo alla newsletter). team v1.0 16/12/2026: copia di newsletter-agenzia v2.8 con la modalita' collaboratore: aperta dalla dashboard di prova da un collaboratore con il permesso newsletter, mostra solo i suoi eventi; invio e allegati passano dalla funzione team-membro (che controlla permesso ed eventi e chiama send-newsletter e materiale-signed-upload con il codice del capogruppo, che non arriva mai alla pagina); newsletter programmate con le regole del collaboratore; nello storico solo le sue newsletter (membro_newsletter_storico). Con ?token= funziona come la pagina vera. Area personale verso la copia di prova. -->
 <!-- EventsFun | Newsletter Agenzia | v2.8 17/12/2026: in fondo alla newsletter, al posto di "rispondi con oggetto Cancellami", il link "Non voglio piu' ricevere queste email" ({{EF_DISISCRIZIONE}}, che send-newsletter v11 sostituisce con il link personale di ogni destinatario; nelle anteprime diventa #). Nella scheda Gestione una riga su chi si cancella con il link. v2.7 17/12/2026: nella scheda Gestione la nota dice come rimettere chi e' stato tolto per errore (dalla dashboard, Modifica sull'iscritto, spuntando di nuovo il consenso) e di farlo solo se la persona non ha chiesto di essere cancellata. Non nomina strumenti tecnici. Nient'altro cambiato. v2.5 05/11/2026: menu a tendina con la freccina, uguali su tutti i dispositivi (Safari compreso); nella scelta degli eventi "data - N iscritti newsletter" senza doppio trattino. v2.4 31/10/2026: titolo della pagina senza doppio trattino. v2.3 31/10/2026: schermata "Account sospeso" per gli account messi in pausa o bloccati dal gestionale. v2.2 B27: invio immediato protetto (codice di accesso + eventi, destinatari calcolati dal server, limite 24 ore, storico scritto dal server) -->
 <html lang="it">
 <head>
@@ -630,9 +630,9 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
 
 <!-- NAVBAR -->
 <nav class="navbar">
-  <a class="navbar-logo" id="navbarLogo" href="agenzia-dashboard.html" title="Vai alla dashboard">Events<span>Fun</span></a>
+  <a class="navbar-logo" id="navbarLogo" href="agenzia-dashboard-team-prova.html" title="Vai alla dashboard">Events<span>Fun</span></a>
   <div class="navbar-actions">
-    <a id="nav-dashboard" class="nav-btn" href="agenzia-dashboard.html">
+    <a id="nav-dashboard" class="nav-btn" href="agenzia-dashboard-team-prova.html">
       &#9632; Dashboard
     </a>
     <a id="nav-area" class="nav-btn" href="area-personale-team-prova.html">
@@ -641,7 +641,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
   </div>
   <button class="nav-hamburger" id="navHamburger" onclick="toggleMobMenu()" aria-label="Menu">☰</button>
   <div class="nav-mob-menu" id="navMobMenu">
-    <a id="nav-dashboard-mob" class="nav-mob-item" href="agenzia-dashboard.html">&#9632; Dashboard</a>
+    <a id="nav-dashboard-mob" class="nav-mob-item" href="agenzia-dashboard-team-prova.html">&#9632; Dashboard</a>
     <a class="nav-mob-item" href="area-personale-team-prova.html">&#9632; Area personale</a>
   </div>
 </nav>
@@ -1013,7 +1013,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
   let tokenPiano = null;     // piano dell'ordine collegato al token
   let tokenScaduto = false;  // abbonamento scaduto (regola di fine abbonamento)
   let tokenSospeso = false;  // account in pausa o bloccato dal gestionale
-  const DASH_PER_PIANO = { base: 'base-dashboard.html', pro: 'pro-dashboard.html', agenzia: 'agenzia-dashboard.html', info: 'info-dashboard.html' };
+  const DASH_PER_PIANO = { base: 'base-dashboard.html', pro: 'pro-dashboard.html', agenzia: 'agenzia-dashboard-team-prova.html', info: 'info-dashboard.html' };
   let allEvents = [];       // eventi dell'account
   let nlData = {};          // { event_id: [registrations con newsletter=true] }
   let gestioneData = [];    // array piatto per tab gestione
@@ -1046,16 +1046,16 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
 
     // Abbonamento scaduto o account sospeso: la dashboard Agenzia mostra la schermata dedicata
     if (tokenScaduto || tokenSospeso) {
-      location.replace('agenzia-dashboard.html?token=' + encodeURIComponent(currentToken));
+      location.replace('agenzia-dashboard-team-prova.html?token=' + encodeURIComponent(currentToken));
       return;
     }
 
     // Aggiorna link dashboard e area personale con token
-    document.getElementById('nav-dashboard').href = 'agenzia-dashboard.html?token=' + currentToken;
+    document.getElementById('nav-dashboard').href = 'agenzia-dashboard-team-prova.html?token=' + currentToken;
     const navDashMob = document.getElementById('nav-dashboard-mob');
-    if (navDashMob) navDashMob.href = 'agenzia-dashboard.html?token=' + currentToken;
+    if (navDashMob) navDashMob.href = 'agenzia-dashboard-team-prova.html?token=' + currentToken;
     const navbarLogo = document.getElementById('navbarLogo');
-    if (navbarLogo) navbarLogo.href = 'agenzia-dashboard.html?token=' + currentToken;
+    if (navbarLogo) navbarLogo.href = 'agenzia-dashboard-team-prova.html?token=' + currentToken;
 
     // Mostra app
     document.getElementById('auth-screen').style.display = 'none';

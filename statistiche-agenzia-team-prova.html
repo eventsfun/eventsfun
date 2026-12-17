@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- EventsFun | Statistiche Agenzia TEAM (AMBIENTE DI PROVA) | team v1.0 16/12/2026: copia di statistiche-agenzia v1.7 con la modalita' collaboratore: aperta dalla dashboard di prova da un collaboratore (nessun ?token, ultima modalita' usata sul dispositivo = collaboratore) mostra solo i suoi eventi (membro_eventi) e salva le schede con membro_evento_modifica. Con ?token= funziona come la pagina vera. Area personale verso la copia di prova. -->
+<!-- EventsFun | Statistiche Agenzia TEAM (AMBIENTE DI PROVA) | team v1.1 17/12/2026 (v1.1: anche per il capogruppo, con ?token=, Dashboard e logo riportano alla dashboard di prova e Newsletter apre la copia di prova) | team v1.0 16/12/2026: copia di statistiche-agenzia v1.7 con la modalita' collaboratore: aperta dalla dashboard di prova da un collaboratore (nessun ?token, ultima modalita' usata sul dispositivo = collaboratore) mostra solo i suoi eventi (membro_eventi) e salva le schede con membro_evento_modifica. Con ?token= funziona come la pagina vera. Area personale verso la copia di prova. -->
 <!-- EventsFun | Statistiche Agenzia | v1.7 05/11/2026: menu degli eventi disegnato dalla pagina (Safari lo mostrava bianco e illeggibile sul fondo scuro). v1.6 03/11/2026: nel menu degli eventi "Seleziona un evento" e "Nome - data" (prima con doppio trattino) e "(senza data)" per gli eventi senza data. v1.5 31/10/2026: titolo della pagina senza doppio trattino. v1.4 31/10/2026: schermata "Account sospeso" per gli account messi in pausa o bloccati dal gestionale. v1.3 28/10/2026: negli eventi impostati su "Ritirato" compare la card "Ritirati" e le parole cambiano da presenti/assenti a ritirati/da ritirare. v1.2 28/10/2026: card come nella dashboard (stessa lista salvata sull'evento, fino a 12), anche i totali dei campi Numero e le opzioni dei campi aggiuntivi. v1.1 abbonamento scaduto: rimando alla dashboard Agenzia (schermata dedicata) -->
 <html lang="it">
 <head>
@@ -162,7 +162,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
 <body>
 
 <nav class="nav">
-  <a class="nav-logo" id="navbarLogo" href="agenzia-dashboard.html" title="Vai alla dashboard">Events<span>Fun</span></a>
+  <a class="nav-logo" id="navbarLogo" href="agenzia-dashboard-team-prova.html" title="Vai alla dashboard">Events<span>Fun</span></a>
   <div class="nav-r">
     <span class="nav-plan">Agenzia</span>
     <a id="navDashLink" href="#" class="nav-link">&#128202; Dashboard</a>
@@ -360,7 +360,7 @@ function escAttr(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'
    INIT
    ============================================================ */
 /* Dashboard di ogni piano: usata per rimandare un token alla sua pagina */
-var DASH_PER_PIANO = { base: 'base-dashboard.html', pro: 'pro-dashboard.html', agenzia: 'agenzia-dashboard.html', info: 'info-dashboard.html' };
+var DASH_PER_PIANO = { base: 'base-dashboard.html', pro: 'pro-dashboard.html', agenzia: 'agenzia-dashboard-team-prova.html', info: 'info-dashboard.html' };
 
 async function init() {
   /* Team (prova): collaboratore */
@@ -384,22 +384,22 @@ async function init() {
      non riuscito senza data (Stripe sta riprovando) restano permessi. */
   var tokOrd = (tokRows && tokRows[0].orders) ? tokRows[0].orders : {};
   /* Account in pausa o bloccato: la dashboard Agenzia mostra la schermata dedicata */
-  if (tokOrd.sospeso_tipo) { location.replace('agenzia-dashboard.html?token=' + encodeURIComponent(TOKEN)); return; }
+  if (tokOrd.sospeso_tipo) { location.replace('agenzia-dashboard-team-prova.html?token=' + encodeURIComponent(TOKEN)); return; }
   if (tokOrd.subscription_status === 'canceled' || tokOrd.subscription_status === 'past_due') {
     var tokScad = tokOrd.subscription_expires_at ? new Date(tokOrd.subscription_expires_at) : null;
     var tokRiprova = tokOrd.subscription_status === 'past_due' && !tokScad;
     var tokTolleranza = tokScad && new Date() < tokScad;
     if (!tokRiprova && !tokTolleranza) {
-      location.replace('agenzia-dashboard.html?token=' + encodeURIComponent(TOKEN));
+      location.replace('agenzia-dashboard-team-prova.html?token=' + encodeURIComponent(TOKEN));
       return;
     }
   }
 
   /* Nav links */
-  document.getElementById('navDashLink').href = 'agenzia-dashboard.html?token=' + TOKEN;
-  document.getElementById('navNlLink').href = 'newsletter-agenzia.html?token=' + TOKEN;
+  document.getElementById('navDashLink').href = 'agenzia-dashboard-team-prova.html?token=' + TOKEN;
+  document.getElementById('navNlLink').href = 'newsletter-agenzia-team-prova.html?token=' + TOKEN;
   var navbarLogo = document.getElementById('navbarLogo');
-  if (navbarLogo) navbarLogo.href = 'agenzia-dashboard.html?token=' + TOKEN;
+  if (navbarLogo) navbarLogo.href = 'agenzia-dashboard-team-prova.html?token=' + TOKEN;
 
   try {
     var evs = await sbGet('events', { activation_token: TOKEN }, 'id,nome,data_iso,ora,attivo,bozza,capienza,opt_multipla,opt_cap_persona,opt_tipo,opt_pasto,opt_newsletter,stats_config,custom_fields,etichetta_presenza');
