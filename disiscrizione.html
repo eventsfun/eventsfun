@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<!-- EventsFun | Disiscrizione newsletter | v1.0 17/12/2026: pagina del link "Non voglio piu' ricevere queste email" in fondo alle newsletter. Mostra di chi e' la newsletter e chiede la conferma con un pulsante (alcuni programmi di posta aprono da soli i link per controllarli: senza pulsante cancellerebbero persone che non l'hanno chiesto). La cancellazione la fa la funzione newsletter-disiscrizione, che controlla la firma del link. Pagina per gli iscritti degli organizzatori: niente intestazione EventsFun, solo il credito in fondo. -->
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<title>Newsletter</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--bg2:#111;--border:rgba(255,255,255,0.1);--text:#F5F0E8;--text-muted:rgba(240,237,232,0.75);--text-dim:rgba(240,237,232,0.6);--gold:#C9A96E;--gold-dark:#8a6e3e;--green:#7ED99A;--red:#e08080}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+.wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.card{width:100%;max-width:440px;background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:36px 28px;text-align:center}
+.icon{font-size:44px;margin-bottom:16px}
+h1{font-family:"Syne",sans-serif;font-size:22px;font-weight:800;line-height:1.3;margin-bottom:12px}
+p{font-size:14px;color:var(--text-muted);line-height:1.7;margin-bottom:22px}
+p strong{color:var(--text)}
+.btn{width:100%;padding:14px;border:none;border-radius:9px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#0A0A0A;font-family:"DM Sans",sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:opacity .2s}
+.btn:hover{opacity:.88}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.nota{font-size:12px;color:var(--text-dim);line-height:1.6;margin:18px 0 0}
+.err{color:var(--red)}
+.spinner{width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;margin:10px auto 14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.credito{text-align:center;font-size:11px;color:var(--text-dim);padding:18px}
+.credito a{color:var(--text-dim);text-decoration:none}
+.nascosto{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div id="vCarica"><div class="spinner"></div><p style="margin:0">Un momento...</p></div>
+
+    <div id="vChiedi" class="nascosto">
+      <div class="icon">&#9993;&#65039;</div>
+      <h1>Non vuoi pi&ugrave; ricevere queste email?</h1>
+      <p>Smetterai di ricevere le newsletter di <strong id="cOrg">questo organizzatore</strong> all'indirizzo <strong id="cEmail"></strong>.</p>
+      <button class="btn" id="btnConferma" onclick="conferma()">S&igrave;, cancellami dalla newsletter</button>
+      <p class="nota">Continuerai a ricevere solo le comunicazioni sugli eventi a cui partecipi, come conferme e promemoria.</p>
+    </div>
+
+    <div id="vFatto" class="nascosto">
+      <div class="icon">&#9989;</div>
+      <h1>Fatto, cancellazione completata</h1>
+      <p>Non riceverai pi&ugrave; le newsletter di <strong id="fOrg">questo organizzatore</strong>.</p>
+      <p class="nota" style="margin-top:0">Se cambi idea, potrai dare di nuovo il consenso la prossima volta che ti iscrivi a un suo evento.</p>
+    </div>
+
+    <div id="vErrore" class="nascosto">
+      <div class="icon">&#9888;&#65039;</div>
+      <h1>Link non valido</h1>
+      <p id="eTesto">Questo link non &egrave; completo o non &egrave; pi&ugrave; valido. Prova ad aprirlo di nuovo dall'email ricevuta, oppure rispondi all'email per chiedere all'organizzatore di cancellarti.</p>
+    </div>
+  </div>
+</div>
+<div class="credito"><a href="https://eventsfun.com" target="_blank" rel="noopener">eventsfun.com</a></div>
+
+<script>
+var FN = 'https://vousendridklswygvqpl.supabase.co/functions/v1/newsletter-disiscrizione';
+var KEY = 'sb_publishable_E1TzusZXAVuEY5aFqqsv6g_ilytdBP1';
+var P = new URLSearchParams(window.location.search);
+var PARAMETRI = { e: P.get('e') || '', ev: P.get('ev') || '', s: P.get('s') || '' };
+
+function mostra(id) {
+  ['vCarica', 'vChiedi', 'vFatto', 'vErrore'].forEach(function (x) {
+    document.getElementById(x).classList.toggle('nascosto', x !== id);
+  });
+}
+function scrivi(id, testo) { document.getElementById(id).textContent = testo; }
+function errore(testo) { if (testo) scrivi('eTesto', testo); mostra('vErrore'); }
+
+async function chiama(metodo) {
+  var url = FN + '?e=' + encodeURIComponent(PARAMETRI.e) + '&ev=' + encodeURIComponent(PARAMETRI.ev) + '&s=' + encodeURIComponent(PARAMETRI.s);
+  var r = await fetch(url, {
+    method: metodo,
+    headers: metodo === 'POST'
+      ? { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json' }
+      : { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY },
+    body: metodo === 'POST' ? '{}' : undefined
+  });
+  var d = null;
+  try { d = await r.json(); } catch (e) { d = null; }
+  return { ok: r.ok, d: d || {} };
+}
+
+async function avvio() {
+  if (!PARAMETRI.e || !PARAMETRI.ev || !PARAMETRI.s) { errore(); return; }
+  try {
+    var x = await chiama('GET');
+    if (!x.ok) { errore(); return; }
+    if (x.d.organizzatore) { scrivi('cOrg', x.d.organizzatore); scrivi('fOrg', x.d.organizzatore); }
+    scrivi('cEmail', x.d.email || '');
+    if (x.d.gia_cancellato) { mostra('vFatto'); return; }
+    mostra('vChiedi');
+  } catch (e) {
+    errore('Non riesco a collegarmi in questo momento. Controlla la connessione e riprova tra poco.');
+  }
+}
+
+async function conferma() {
+  var b = document.getElementById('btnConferma');
+  b.disabled = true; b.textContent = 'Un momento...';
+  try {
+    var x = await chiama('POST');
+    if (!x.ok) { errore(); return; }
+    if (x.d.organizzatore) scrivi('fOrg', x.d.organizzatore);
+    mostra('vFatto');
+  } catch (e) {
+    b.disabled = false; b.textContent = 'S\u00ec, cancellami dalla newsletter';
+    errore('Non riesco a collegarmi in questo momento. Controlla la connessione e riprova tra poco.');
+  }
+}
+
+avvio();
+</script>
+</body>
+</html>
