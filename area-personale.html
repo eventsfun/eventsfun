@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- EventsFun | Area Personale | v4.9 15/12/2026: occhiolino nei campi password (accesso e cambio password) per vedere o nascondere quello che si scrive. v4.8 31/10/2026: titolo della pagina senza doppio trattino. v4.7 31/10/2026: i pacchetti messi in pausa o bloccati dal gestionale compaiono come "Sospeso", senza accesso alla dashboard; v4.6 meta noindex (pagina privata); v4.5 disdetta programmata dal portale Stripe (stato "Disdetta programmata" con data di fine), letta da orders.subscription_cancel_at scritta da stripe-webhook v13 (base: v4.4 regola di fine abbonamento Agenzia + stato pagamento non riuscito + collegamento ai dettagli (base: v4.3 Supabase Auth, Punto Info, avviso dopo il pagamento, recupero password, data di rinnovo solo se futura) -->
+<!-- EventsFun | Area Personale | v5.0 17/12/2026: nel campo Nuova password il suggerimento dice "Minimo 8 caratteri" (come il controllo della pagina e Supabase). v4.9 15/12/2026: occhiolino nei campi password (accesso e cambio password) per vedere o nascondere quello che si scrive. v4.8 31/10/2026: titolo della pagina senza doppio trattino. v4.7 31/10/2026: i pacchetti messi in pausa o bloccati dal gestionale compaiono come "Sospeso", senza accesso alla dashboard; v4.6 meta noindex (pagina privata); v4.5 disdetta programmata dal portale Stripe (stato "Disdetta programmata" con data di fine), letta da orders.subscription_cancel_at scritta da stripe-webhook v13 (base: v4.4 regola di fine abbonamento Agenzia + stato pagamento non riuscito + collegamento ai dettagli (base: v4.3 Supabase Auth, Punto Info, avviso dopo il pagamento, recupero password, data di rinnovo solo se futura) -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
@@ -176,7 +176,7 @@ body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);min
     <div class="acc-section-title">Password</div>
     <div class="acc-row">
       <label>Nuova password</label>
-      <input type="password" id="accNewPwd" placeholder="Minimo 6 caratteri">
+      <input type="password" id="accNewPwd" placeholder="Minimo 8 caratteri">
     </div>
     <div class="acc-row">
       <label>Conferma password</label>
