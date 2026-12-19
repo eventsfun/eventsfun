@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- EventsFun | Gestionale | v2.8.7 16/12/2026: occhiolino nel campo password dell'accesso per vedere o nascondere quello che si scrive. v2.8.6 11/12/2026: Statistiche sito con la nuova pagina per le agenzie (agenzie-eventi.html): visite alla pagina Agenzie nel Percorso (con quante arrivano dai link della home), per etichetta, per provenienza e giorno per giorno; clic su Demo e sui piani contati anche da li'. Richiede gest_statistiche_sito v2. Nient'altro cambiato. v2.8.5 07/12/2026: in Messaggi dal sito la scheda "Sospetti" (messaggi con link o email usa e getta, segnati da contatti-sito v8 nella colonna sospetto): non entrano in Da gestire, non contano nel numero rosso e nel Riepilogo, etichetta rossa Sospetto con il motivo. v2.8.4 16/11/2026: in Messaggi dal sito il nome non viene piu' schiacciato in colonna quando ci sono tutte e tre le etichette (Da gestire, Gia' cliente, Consenso aggiornamenti): se lo spazio non basta le etichette vanno sotto il nome. v2.8.3 05/11/2026: menu a tendina disegnati dalla pagina (Safari li mostrava bianchi e illeggibili sul fondo scuro); percentuale mancante mostrata come "-". v2.8.2 03/11/2026: gli eventi senza data (Punto Info e Agenzia "Solo informazioni") mostrano "Senza data" invece di "n.d." e negli eventi in corso vanno in fondo all'elenco. v2.8.1 02/11/2026: testi dei Rinnovi aggiornati: per i servizi mensili solo l'avviso dei 7 giorni (annuali e altri 30 e 7). v2.8 01/11/2026: sezione "Rinnovi servizi esterni" (Altro e barra laterale): elenco dei servizi con costo di oggi e a regime, prossima scadenza, link al pannello; totali al mese e all'anno in euro (dollari convertiti con il cambio modificabile); Aggiungi, Modifica, Disattiva/Riattiva, Segna come rinnovato. Scadenze entro 7 giorni (o passate) in Da fare adesso, con numero su Altro e barra laterale. Dati da gest_snapshot (voce rinnovi), azioni dal portiere gestionale-azioni v4. v2.7 01/11/2026: pausa dimenticata. In Da controllare la sezione "In pausa da oltre 90 giorni" (solo pausa, il blocco resta fuori), contata nel numero rosso di Da controllare, Altro e barra laterale, con riga nel Riepilogo. Dati da gest_snapshot (voce pause_lunghe); la notifica una tantum parte da avvisa-omaggi v2. v2.6 01/11/2026: avvisi di scadenza degli omaggi. Nel modulo "Nuovo accesso omaggio" la casella "Avvisa il cliente della scadenza"; nella scheda di un cliente senza pagamenti reali il riquadro Omaggio con interruttore dell'avviso, stato degli avvisi dei 30 e 7 giorni e "Modifica scadenza"; in Da controllare la sezione "Omaggi in scadenza" (entro 30 giorni o gia' scaduti), con il numero rosso per quelli entro 7 giorni; riga nel Riepilogo. Portiere gestionale-azioni v3 (azione omaggio_imposta). v2.5.3 31/10/2026: nella scheda di un cliente senza pagamenti il piano compare come "omaggio" o "accesso manuale" invece del prezzo di listino (anche se in pausa). v2.5.2 31/10/2026: in Clienti il pulsante "Nuovo accesso omaggio" a tutta larghezza con il suo spazio sopra. v2.5.1 31/10/2026: pulsanti della Gestione accesso su una riga (Pausa, Blocca, Termina) e "Rimanda email di benvenuto" a tutta larghezza, per occupare meno spazio sul telefono. v2.5 31/10/2026: azioni sul cliente (Metti in pausa, Blocca, Riattiva, Termina, Rimanda email di benvenuto) e nuovo accesso omaggio per tutti i pacchetti (portiere gestionale-azioni v2). v2.4 19/10/2026: sezione Statistiche sito (solo amministratore, portiere gestionale-statistiche v1, aggiornamento automatico ogni 30 secondi). v2.3 06/10/2026: sezione Fatture (fatture elettroniche da caricare sul portale Fatture e Corrispettivi, portiere gestionale-fatture v1), scheda cliente a schede con dati di fatturazione e fatture, fatture e documento Stripe negli Incassi, fatture tra le cose da fare. v2.2 04/10/2026: notifiche push su questo dispositivo (Altro e Notifiche), installabile come app (gestionale.webmanifest + gestionale-sw.js), azioni in Da controllare (Segna come controllato, Elimina, Riprova, Controllate). Azioni nuove dal portiere gestionale-azioni v1. v2.1 04/10/2026: allegati scaricati direttamente, Prove e omaggi sempre visibili, niente pulsante CSV spento. v2.0 (C7): Riepilogo, Clienti con stati veri, Scheda cliente, Incassi, Assistenza con risposte, Messaggi dal sito, Eventi, Venditori, Newsletter, Da controllare. Dati dal portiere gestionale-api v9. -->
+<!-- EventsFun | Gestionale | v2.9 19/12/2026: Agenzia Team. Nel modulo "Nuovo accesso omaggio" la casella "Con Team (fino a 5 collaboratori)" per il pacchetto Agenzia; nella scheda di un cliente Agenzia senza abbonamento Stripe l'interruttore Agenzia Team; etichetta AGENZIA TEAM in elenco e scheda; nella scheda Collaboratori (n di 5) e Clienti con l'accesso aperto (n di 100), in arancione vicino al limite; nel Riepilogo quanti abbonamenti Agenzia sono Team e il riquadro "Team e accesso clienti"; in fattura la descrizione proposta riconosce Agenzia Team (99 euro al mese, 990 l'anno) e la differenza del cambio di piano. Richiede gestionale-azioni v5 e la migration gestionale_v29_team. Nient'altro cambiato. v2.8.7 16/12/2026: occhiolino nel campo password dell'accesso per vedere o nascondere quello che si scrive. v2.8.6 11/12/2026: Statistiche sito con la nuova pagina per le agenzie (agenzie-eventi.html): visite alla pagina Agenzie nel Percorso (con quante arrivano dai link della home), per etichetta, per provenienza e giorno per giorno; clic su Demo e sui piani contati anche da li'. Richiede gest_statistiche_sito v2. Nient'altro cambiato. v2.8.5 07/12/2026: in Messaggi dal sito la scheda "Sospetti" (messaggi con link o email usa e getta, segnati da contatti-sito v8 nella colonna sospetto): non entrano in Da gestire, non contano nel numero rosso e nel Riepilogo, etichetta rossa Sospetto con il motivo. v2.8.4 16/11/2026: in Messaggi dal sito il nome non viene piu' schiacciato in colonna quando ci sono tutte e tre le etichette (Da gestire, Gia' cliente, Consenso aggiornamenti): se lo spazio non basta le etichette vanno sotto il nome. v2.8.3 05/11/2026: menu a tendina disegnati dalla pagina (Safari li mostrava bianchi e illeggibili sul fondo scuro); percentuale mancante mostrata come "-". v2.8.2 03/11/2026: gli eventi senza data (Punto Info e Agenzia "Solo informazioni") mostrano "Senza data" invece di "n.d." e negli eventi in corso vanno in fondo all'elenco. v2.8.1 02/11/2026: testi dei Rinnovi aggiornati: per i servizi mensili solo l'avviso dei 7 giorni (annuali e altri 30 e 7). v2.8 01/11/2026: sezione "Rinnovi servizi esterni" (Altro e barra laterale): elenco dei servizi con costo di oggi e a regime, prossima scadenza, link al pannello; totali al mese e all'anno in euro (dollari convertiti con il cambio modificabile); Aggiungi, Modifica, Disattiva/Riattiva, Segna come rinnovato. Scadenze entro 7 giorni (o passate) in Da fare adesso, con numero su Altro e barra laterale. Dati da gest_snapshot (voce rinnovi), azioni dal portiere gestionale-azioni v4. v2.7 01/11/2026: pausa dimenticata. In Da controllare la sezione "In pausa da oltre 90 giorni" (solo pausa, il blocco resta fuori), contata nel numero rosso di Da controllare, Altro e barra laterale, con riga nel Riepilogo. Dati da gest_snapshot (voce pause_lunghe); la notifica una tantum parte da avvisa-omaggi v2. v2.6 01/11/2026: avvisi di scadenza degli omaggi. Nel modulo "Nuovo accesso omaggio" la casella "Avvisa il cliente della scadenza"; nella scheda di un cliente senza pagamenti reali il riquadro Omaggio con interruttore dell'avviso, stato degli avvisi dei 30 e 7 giorni e "Modifica scadenza"; in Da controllare la sezione "Omaggi in scadenza" (entro 30 giorni o gia' scaduti), con il numero rosso per quelli entro 7 giorni; riga nel Riepilogo. Portiere gestionale-azioni v3 (azione omaggio_imposta). v2.5.3 31/10/2026: nella scheda di un cliente senza pagamenti il piano compare come "omaggio" o "accesso manuale" invece del prezzo di listino (anche se in pausa). v2.5.2 31/10/2026: in Clienti il pulsante "Nuovo accesso omaggio" a tutta larghezza con il suo spazio sopra. v2.5.1 31/10/2026: pulsanti della Gestione accesso su una riga (Pausa, Blocca, Termina) e "Rimanda email di benvenuto" a tutta larghezza, per occupare meno spazio sul telefono. v2.5 31/10/2026: azioni sul cliente (Metti in pausa, Blocca, Riattiva, Termina, Rimanda email di benvenuto) e nuovo accesso omaggio per tutti i pacchetti (portiere gestionale-azioni v2). v2.4 19/10/2026: sezione Statistiche sito (solo amministratore, portiere gestionale-statistiche v1, aggiornamento automatico ogni 30 secondi). v2.3 06/10/2026: sezione Fatture (fatture elettroniche da caricare sul portale Fatture e Corrispettivi, portiere gestionale-fatture v1), scheda cliente a schede con dati di fatturazione e fatture, fatture e documento Stripe negli Incassi, fatture tra le cose da fare. v2.2 04/10/2026: notifiche push su questo dispositivo (Altro e Notifiche), installabile come app (gestionale.webmanifest + gestionale-sw.js), azioni in Da controllare (Segna come controllato, Elimina, Riprova, Controllate). Azioni nuove dal portiere gestionale-azioni v1. v2.1 04/10/2026: allegati scaricati direttamente, Prove e omaggi sempre visibili, niente pulsante CSV spento. v2.0 (C7): Riepilogo, Clienti con stati veri, Scheda cliente, Incassi, Assistenza con risposte, Messaggi dal sito, Eventi, Venditori, Newsletter, Da controllare. Dati dal portiere gestionale-api v9. -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
@@ -372,7 +372,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     pagamenti: 'Pagamenti e abbonamento',
     altro: 'Altro'
   };
-  var PREZZI = { base: 2900, pro: 7900, agenzia_mensile: 6900, agenzia_annuale: 58800, info_mensile: 990, info_annuale: 7900 };
+  var PREZZI = { base: 2900, pro: 7900, agenzia_mensile: 6900, agenzia_annuale: 58800, info_mensile: 990, info_annuale: 7900, agenzia_team_mensile: 9900, agenzia_team_annuale: 99000 };
   var MESI = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
   var GIORNI = ['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
 
@@ -492,10 +492,20 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     p = String(p || '').toLowerCase();
     return p === 'base' ? 'Base' : p === 'pro' ? 'Pro' : p === 'agenzia' ? 'Agenzia' : p === 'info' ? 'Punto Info' : 'n.d.';
   }
-  function pianoPill(p){
+  function pianoPill(p, team){
     p = String(p || '').toLowerCase();
     var cls = p === 'base' ? 'p-base' : p === 'pro' ? 'p-pro' : p === 'agenzia' ? 'p-ag' : p === 'info' ? 'p-info' : 'p-neu';
-    return '<span class="pill ' + cls + '">' + esc(nomePiano(p).toUpperCase()) + '</span>';
+    return '<span class="pill ' + cls + '">' + esc((p === 'agenzia' && team ? 'Agenzia Team' : nomePiano(p)).toUpperCase()) + '</span>';
+  }
+  // v2.9: Agenzia Team e contatori dei collaboratori e dei clienti con l'accesso aperto
+  var MAX_COLLAB = 5, MAX_CLIENTI = 100, SOGLIA_CLIENTI = 80;
+  function nomePianoTeam(c){ return c && c.piano === 'agenzia' && c.team ? 'Agenzia Team' : nomePiano(c ? c.piano : ''); }
+  function vicinoLimite(c){
+    if(!c || c.piano !== 'agenzia') return [];
+    var v = [];
+    if(c.team && Number(c.n_collaboratori || 0) >= MAX_COLLAB) v.push('collaboratori ' + Number(c.n_collaboratori) + ' di ' + MAX_COLLAB);
+    if(Number(c.clienti_aperti || 0) >= SOGLIA_CLIENTI) v.push('clienti aperti ' + Number(c.clienti_aperti) + ' di ' + MAX_CLIENTI);
+    return v;
   }
   function abbonamento(p){ p = String(p || '').toLowerCase(); return p === 'agenzia' || p === 'info'; }
   function dashUrl(piano, token){
@@ -544,9 +554,9 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     if(p === 'base') return 'Base, ' + euroCorto(PREZZI.base);
     if(p === 'pro') return 'Pro, ' + euroCorto(PREZZI.pro);
     if(abbonamento(p)){
-      var nome = nomePiano(p);
+      var nome = nomePianoTeam(c);
       if(periodo === 'mensile' || periodo === 'annuale'){
-        return nome + ' ' + periodo + ', ' + euroCorto(PREZZI[p + '_' + periodo]);
+        return nome + ' ' + periodo + ', ' + euroCorto(PREZZI[(p === 'agenzia' && c.team ? 'agenzia_team' : p) + '_' + periodo]);
       }
       return codiceStato(c) === 'manuale' ? nome + ', accesso manuale' : nome;
     }
@@ -860,13 +870,14 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     var paganti = attivi.filter(function(c){ return !accessoManuale(c); }).length;
     var abb = cl.filter(abbonamentoAttivo);
     var abbAg = abb.filter(function(c){ return c.piano === 'agenzia'; }).length;
+    var abbTeam = abb.filter(function(c){ return c.piano === 'agenzia' && c.team; }).length;
     var abbInfo = abb.filter(function(c){ return c.piano === 'info'; }).length;
     var abbMan = abb.filter(function(c){ return codiceStato(c) === 'manuale'; }).length;
     var mese = MESI[o.m - 1], meseScorso = MESI[(o.m + 10) % 12];
     var numeri = '<div class="nums q4">';
     numeri += '<a class="num" href="#clienti/attivi"><div class="n">' + attivi.length + '</div><div class="l">Clienti attivi</div><div class="x">' + paganti + ' paganti, +' + (rp.clienti_nuovi_mese || 0) + ' questo mese</div></a>';
     numeri += '<a class="num" href="#incassi"><div class="n">' + esc(euro(rp.incassato_mese)) + '</div><div class="l">Incassato a ' + mese + '</div><div class="x">' + meseScorso.charAt(0).toUpperCase() + meseScorso.slice(1) + ': ' + esc(euro(rp.incassato_mese_scorso)) + '</div></a>';
-    numeri += '<a class="num" href="#clienti/abbonamenti"><div class="n">' + abb.length + '</div><div class="l">Abbonamenti attivi</div><div class="x">' + abbAg + ' Agenzia, ' + abbInfo + ' Punto Info' + (abbMan ? ', ' + abbMan + (abbMan === 1 ? ' manuale' : ' manuali') : '') + '</div></a>';
+    numeri += '<a class="num" href="#clienti/abbonamenti"><div class="n">' + abb.length + '</div><div class="l">Abbonamenti attivi</div><div class="x">' + abbAg + ' Agenzia' + (abbTeam ? ' (' + abbTeam + ' Team)' : '') + ', ' + abbInfo + ' Punto Info' + (abbMan ? ', ' + abbMan + (abbMan === 1 ? ' manuale' : ' manuali') : '') + '</div></a>';
     numeri += '<a class="num" href="#eventi"><div class="n">' + (rp.eventi_in_corso || 0) + '</div><div class="l">Eventi in corso</div><div class="x">' + (rp.iscritti_eventi_in_corso || 0) + ' iscritti in totale</div></a>';
     numeri += '</div>';
 
@@ -913,6 +924,26 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     abbH += rigaAbb('d-neu', 'Finiti, ultimi 7 giorni di accesso', nF, 'fine_accesso');
     abbH += '</div></div>';
 
+    // v2.9: Team e accesso clienti (agenzie con abbonamento attivo, omaggi compresi)
+    var ag = abb.filter(function(c){ return c.piano === 'agenzia'; });
+    var teamH = '';
+    if(ag.length){
+      var somma = function(campo, lista){ return lista.reduce(function(t, c){ return t + Number(c[campo] || 0); }, 0); };
+      var conTeam = ag.filter(function(c){ return c.team; });
+      var conClienti = ag.filter(function(c){ return Number(c.n_clienti_accesso || 0) > 0; }).length;
+      var rigaN = function(testo, n){ return '<div class="row"><div class="grow"><div class="t" style="font-weight:500">' + testo + '</div></div><b>' + n + '</b></div>'; };
+      teamH = '<div class="sec"><div class="h2">Team e accesso clienti <small>agenzie attive</small></div><div class="card">';
+      teamH += rigaN('Agenzie con Team', conTeam.length);
+      teamH += rigaN('Agenzie che usano l\'accesso dei clienti', conClienti);
+      teamH += rigaN('Collaboratori in tutto', somma('n_collaboratori', conTeam));
+      teamH += rigaN('Clienti con l\'accesso aperto', somma('clienti_aperti', ag));
+      ag.forEach(function(c){
+        var lim = vicinoLimite(c);
+        if(lim.length) teamH += '<a class="row" href="#cliente/' + esc(c.id) + '"><span class="dot d-warn"></span><div class="grow"><div class="t">' + esc(nomeCliente(c)) + '</div><div class="s" style="color:var(--warn)">Vicino al limite: ' + esc(lim.join(', ')) + '</div></div>' + ICO_CHEV + '</a>';
+      });
+      teamH += '</div></div>';
+    }
+
     // novita'
     var nov = DATI.novita || [];
     var novH = '<div class="sec"><div class="h2">Ultime novità <small>ultimi 30 giorni</small></div><div class="card">';
@@ -932,7 +963,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     novH += '</div></div>';
 
     h += '<div class="sec"><div class="h2">I numeri</div>' + numeri + '</div>';
-    h += '<div class="rgrid"><div>' + daFare + '</div><div>' + abbH + novH + '</div></div>';
+    h += '<div class="rgrid"><div>' + daFare + '</div><div>' + abbH + teamH + novH + '</div></div>';
     metti(h);
   }
 
@@ -1020,9 +1051,10 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
       var si = statoInfo(c);
       var extra = '';
       if(F.cliOrd === 'incassato') extra = '<div class="importo" style="font-size:13px">' + esc(euro(c.incassato_reale)) + '</div>';
-      h += '<a class="row" href="#cliente/' + esc(c.id) + '"><div class="grow"><div style="display:flex;align-items:center;gap:8px;min-width:0"><div class="t">' + esc(nomeCliente(c)) + '</div>' + pianoPill(c.piano) + '</div>';
+      h += '<a class="row" href="#cliente/' + esc(c.id) + '"><div class="grow"><div style="display:flex;align-items:center;gap:8px;min-width:0"><div class="t">' + esc(nomeCliente(c)) + '</div>' + pianoPill(c.piano, c.team) + '</div>';
       h += '<div class="s">' + (c.email ? esc(c.email) : '<span style="color:var(--bad)">email mancante</span>') + '</div>';
-      h += '<div class="s chiaro"><span class="dot ' + si.dot + '"></span>' + esc(si.testo) + (Number(c.assistenza_aperte) ? ', <span style="color:var(--warn)">assistenza aperta</span>' : '') + '</div></div>' + extra + ICO_CHEV + '</a>';
+      var lim = vicinoLimite(c);
+      h += '<div class="s chiaro"><span class="dot ' + si.dot + '"></span>' + esc(si.testo) + (Number(c.assistenza_aperte) ? ', <span style="color:var(--warn)">assistenza aperta</span>' : '') + (lim.length ? ', <span style="color:var(--warn)">' + esc(lim.join(', ')) + '</span>' : '') + '</div></div>' + extra + ICO_CHEV + '</a>';
     });
     $('cli_lista').innerHTML = h;
   }
@@ -1064,7 +1096,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     h += '<div class="stretta">';
     h += '<div class="sec" style="padding-top:2px"><h1 class="h1">' + esc(nomeCliente(c)) + '</h1>';
     h += '<div class="s" style="font-size:13px">' + (c.email ? esc(c.email) : '<span style="color:var(--bad)">email mancante</span>') + '</div>';
-    h += '<div class="pills" style="margin-top:10px">' + pianoPill(c.piano) + '<span class="pill ' + si.pill + '">' + esc(si.breve) + '</span>' + (accessoManuale({ n_pagamenti_reali: pag.filter(function(p){ return p.categoria === 'reale' && p.tipo !== 'rimborso'; }).length }) ? '<span class="pill p-neu">Nessun pagamento reale</span>' : '') + '</div>';
+    h += '<div class="pills" style="margin-top:10px">' + pianoPill(c.piano, c.team) + '<span class="pill ' + si.pill + '">' + esc(si.breve) + '</span>' + (accessoManuale({ n_pagamenti_reali: pag.filter(function(p){ return p.categoria === 'reale' && p.tipo !== 'rimborso'; }).length }) ? '<span class="pill p-neu">Nessun pagamento reale</span>' : '') + '</div>';
     h += '<div class="s chiaro" style="margin-top:8px"><span class="dot ' + si.dot + '"></span>' + esc(si.testo) + '</div></div>';
 
     // dati chiave
@@ -1072,8 +1104,16 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     var disdetta = c.subscription_cancel_at ? 'Programmata, fino ' + art('al', dataBreve(c.subscription_cancel_at)) : (c.subscription_expires_at && (codiceStato(c) === 'fine_accesso' || codiceStato(c) === 'scaduto') ? 'Annullato, accesso fino ' + art('al', dataBreve(c.subscription_expires_at)) : 'Nessuna');
     h += '<div class="sec"><div class="card"><div class="kv">';
     var senzaPagamenti = !pag.some(function(p){ return p.categoria === 'reale' && p.tipo !== 'rimborso'; });
-    var pianoTxt = senzaPagamenti ? nomePiano(c.piano) + ((c.omaggio_ente || c.omaggio_scade_il) ? ', omaggio' : ', accesso manuale') : pianoConPrezzo(c, c.periodo);
+    var pianoTxt = senzaPagamenti ? nomePianoTeam(c) + ((c.omaggio_ente || c.omaggio_scade_il) ? ', omaggio' : ', accesso manuale') : pianoConPrezzo(c, c.periodo);
     h += '<div><div class="k">Piano</div><div class="v">' + esc(pianoTxt) + '</div></div>';
+    if(c.piano === 'agenzia'){
+      var nCol = Number(c.n_collaboratori || 0), nApe = Number(c.clienti_aperti || 0), nCli = Number(c.n_clienti_accesso || 0);
+      if(c.team || nCol){
+        var colTxt = nCol + ' di ' + MAX_COLLAB + (nCol && Number(c.n_collaboratori_attivi || 0) !== nCol ? ', ' + Number(c.n_collaboratori_attivi || 0) + ' attivi' : '') + (c.team ? '' : ', Team spento');
+        h += '<div><div class="k">Collaboratori</div><div class="v"' + (c.team && nCol >= MAX_COLLAB ? ' style="color:var(--warn)"' : '') + '>' + esc(colTxt) + '</div></div>';
+      }
+      h += '<div><div class="k">Clienti con l\'accesso aperto</div><div class="v"' + (nApe >= SOGLIA_CLIENTI ? ' style="color:var(--warn)"' : '') + '>' + esc(nApe + ' di ' + MAX_CLIENTI + (nCli > nApe ? ', ' + nCli + ' in elenco' : '')) + '</div></div>';
+    }
     h += '<div><div class="k">Prossimo rinnovo</div><div class="v">' + esc(rinnovo) + '</div></div>';
     h += '<div><div class="k">Cliente dal</div><div class="v">' + esc(dataLunga(c.created_at)) + '</div></div>';
     h += '<div><div class="k">Incassato in totale</div><div class="v">' + esc(euro(d.totale_pagato)) + '</div></div>';
@@ -2536,7 +2576,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
 
   // ---------------- AZIONI SUL CLIENTE E ACCESSI OMAGGIO (v2.5) ----------------
   var AZCLI = { tipo: '' };
-  var FORM_OM = { piano: 'agenzia' };
+  var FORM_OM = { piano: 'agenzia', team: false };
   function dataTraMesi(n){
     var d = new Date(); d.setMonth(d.getMonth() + n);
     var p = function(x){ return (x < 10 ? '0' : '') + x; };
@@ -2547,6 +2587,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     var st = codiceStato(c);
     var nReali = (pag || []).filter(function(p){ return p.categoria === 'reale' && p.tipo !== 'rimborso'; }).length;
     var h = '<div class="sec"><div class="h2">Gestione accesso</div>';
+    if(c.piano === 'agenzia' && !c.ha_abbonamento_stripe) h += riquadroTeam(c);
     if(nReali === 0) h += riquadroOmaggio(c);
     h += '<div class="card pad">';
     if(st === 'sospeso'){
@@ -2567,6 +2608,29 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     if(nReali === 0 && c.email) h += '<button class="btn sec2 pieno" type="button" data-az="cli_benvenuto" id="cli_benv_btn" style="margin-top:8px">Rimanda email di benvenuto</button>';
     h += '<div class="msgx" id="cli_msg"></div></div></div>';
     return h;
+  }
+  // v2.9: interruttore Agenzia Team (solo clienti Agenzia senza abbonamento Stripe: per gli altri decide l'abbonamento)
+  function riquadroTeam(c){
+    var h = '<div class="card" style="margin-bottom:10px"><div style="padding:10px 14px 14px">';
+    h += '<label class="chk"><input type="checkbox" id="team_sw" data-az="team_sw"' + (c.team ? ' checked' : '') + '>Agenzia Team (fino a ' + MAX_COLLAB + ' collaboratori)</label>';
+    h += '<div class="note">' + (c.team ? 'Acceso: nella dashboard c\'è la sezione Team per aggiungere i collaboratori. Se lo spegni i collaboratori non entrano più, ma restano nell\'elenco; i clienti con l\'accesso continuano a vedere i loro eventi.' : 'Spento: è un\'Agenzia con l\'accesso dei clienti. Acceso, nella dashboard compare la sezione Team per aggiungere fino a ' + MAX_COLLAB + ' collaboratori.') + '</div>';
+    h += '<div class="msgx" id="team_msg"></div></div></div>';
+    return h;
+  }
+  async function cambiaTeam(el){
+    var c = SCHEDA.cliente, msg = $('team_msg'), voglio = el.checked;
+    nascondiMsg(msg);
+    if(!window.confirm(voglio ? 'Accendere Agenzia Team per ' + nomeCliente(c) + '?' : 'Spegnere Agenzia Team per ' + nomeCliente(c) + '? I collaboratori non potranno più entrare.')){ el.checked = !voglio; return; }
+    el.disabled = true;
+    try{
+      await chiediAz('team_imposta', { order_id: c.id, team: voglio });
+      toast(voglio ? 'Agenzia Team acceso' : 'Agenzia Team spento');
+      await aggiornaDati(false);
+      await ricaricaScheda(c.id);
+    }catch(e){
+      el.checked = !voglio; el.disabled = false;
+      if(!gestisciErrore(e)) mostraMsg(msg, e.message, 'err');
+    }
   }
   // v2.6: riquadro Omaggio (clienti senza pagamenti reali): avviso di scadenza e modifica della scadenza
   var ESITO_AVVISO = { inviata: 'email al cliente inviata', non_prevista: 'solo notifica a te (avviso al cliente spento)', pausa: 'email non inviata, account in pausa', errore: 'email al cliente NON partita' };
@@ -2712,6 +2776,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
       h += '<button type="button" data-az="om_piano" data-val="' + p[0] + '" class="' + (FORM_OM.piano === p[0] ? 'on' : '') + '" aria-pressed="' + (FORM_OM.piano === p[0]) + '">' + p[1] + '</button>';
     });
     h += '</div>';
+    h += '<div id="om_team_box"' + (FORM_OM.piano === 'agenzia' ? '' : ' hidden') + ' style="margin:-6px 0 14px"><label class="chk"><input type="checkbox" id="om_team" data-az="om_team"' + (FORM_OM.team ? ' checked' : '') + '>Con Team (fino a ' + MAX_COLLAB + ' collaboratori)</label><div class="note">Spuntata, l\'accesso nasce come Agenzia Team: nella dashboard c\'è la sezione Team per aggiungere i collaboratori. Puoi accenderlo o spegnerlo anche dopo, dalla sua scheda.</div></div>';
     h += '<div class="campo"><label class="lbl" for="om_ente">Ente o comitato (facoltativo)</label><input class="field" id="om_ente" type="text" maxlength="160" placeholder="Es. Comitato di ..."></div>';
     h += '<div class="campo"><label class="lbl" for="om_nome">Nome della persona di riferimento</label><input class="field" id="om_nome" type="text" maxlength="80" autocomplete="off"></div>';
     h += '<div class="campo"><label class="lbl" for="om_cognome">Cognome (facoltativo)</label><input class="field" id="om_cognome" type="text" maxlength="80" autocomplete="off"></div>';
@@ -2728,6 +2793,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     var prima = abbonamento(FORM_OM.piano);
     FORM_OM.piano = el.getAttribute('data-val');
     sceltaSeg(el, 'om_piano');
+    $('om_team_box').hidden = FORM_OM.piano !== 'agenzia';
     var ora = abbonamento(FORM_OM.piano);
     var campo = $('om_scade');
     if(ora && !prima && !campo.value) campo.value = dataTraMesi(12);
@@ -2748,11 +2814,12 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
       invia_email: $('om_mail').checked,
       avvisa_cliente: $('om_avvisa').checked
     };
+    if(d.piano === 'agenzia' && $('om_team').checked) d.team = true;
     if(!d.nome){ mostraMsg(msg, 'Scrivi il nome della persona di riferimento.', 'err'); return; }
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){ mostraMsg(msg, 'Controlla l\'email di accesso.', 'err'); return; }
     if(d.scade_il && d.scade_il < dataTraMesi(0)){ mostraMsg(msg, 'La scadenza deve essere una data futura.', 'err'); return; }
     if(d.avvisa_cliente && !d.scade_il){ mostraMsg(msg, 'Per avvisare il cliente serve una scadenza.', 'err'); return; }
-    var nomeP = { base: 'Base', pro: 'Pro', agenzia: 'Agenzia', info: 'Punto Info' }[d.piano];
+    var nomeP = d.team ? 'Agenzia Team' : { base: 'Base', pro: 'Pro', agenzia: 'Agenzia', info: 'Punto Info' }[d.piano];
     if(!window.confirm('Creare l\'accesso omaggio ' + nomeP + ' per ' + d.email + '?' + (d.invia_email ? ' Partirà subito l\'email di benvenuto.' : ''))) return;
     btn.disabled = true; btn.textContent = 'Creo l\'accesso...';
     try{
@@ -2952,8 +3019,12 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
   // Descrizione proposta per la riga della fattura (niente simbolo dell'euro: il tracciato non lo accetta)
   function descrizioneProposta(p){
     var t = 'EventsFun, ';
-    if(abbonamento(p.piano)){
-      t += 'abbonamento ' + nomePiano(p.piano) + (p.periodo ? ' ' + p.periodo : '');
+    var descr = String(p.descrizione || '');
+    var team = p.piano === 'agenzia' && /Agenzia Team/.test(descr);
+    if(abbonamento(p.piano) && /^Cambio di piano/.test(descr)){
+      t += (team ? 'passaggio ad abbonamento Agenzia Team' : 'cambio di abbonamento ' + nomePiano(p.piano)) + ', differenza per il periodo in corso.';
+    } else if(abbonamento(p.piano)){
+      t += 'abbonamento ' + (team ? 'Agenzia Team' : nomePiano(p.piano)) + (p.periodo ? ' ' + p.periodo : '');
       if(p.periodo){
         var inizio = giornoDi(p.pagato_il);
         var fine = piuGiorniIso(piuMesiIso(inizio, p.periodo === 'annuale' ? 12 : 1), -1);
@@ -3615,7 +3686,9 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
       case 'cli_benvenuto': rimandaBenvenuto(); break;
       case 'om_piano': sceltaPianoOmaggio(el); break;
       case 'om_crea': creaOmaggio(); break;
+      case 'om_team': FORM_OM.team = el.checked; break;
       case 'om_avvisa': cambiaAvvisoOmaggio(el); break;
+      case 'team_sw': cambiaTeam(el); break;
       case 'om_scad_apri': $('om_scad_box').hidden = false; $('om_scad_data').focus(); break;
       case 'om_scad_annulla': $('om_scad_box').hidden = true; nascondiMsg($('om_msg2')); break;
       case 'om_scad_salva': salvaScadenzaOmaggio(); break;
