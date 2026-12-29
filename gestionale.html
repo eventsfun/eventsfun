@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- EventsFun | Gestionale | v2.9 19/12/2026: Agenzia Team. Nel modulo "Nuovo accesso omaggio" la casella "Con Team (fino a 5 collaboratori)" per il pacchetto Agenzia; nella scheda di un cliente Agenzia senza abbonamento Stripe l'interruttore Agenzia Team; etichetta AGENZIA TEAM in elenco e scheda; nella scheda Collaboratori (n di 5) e Clienti con l'accesso aperto (n di 100), in arancione vicino al limite; nel Riepilogo quanti abbonamenti Agenzia sono Team e il riquadro "Team e accesso clienti"; in fattura la descrizione proposta riconosce Agenzia Team (99 euro al mese, 990 l'anno) e la differenza del cambio di piano. Richiede gestionale-azioni v5 e la migration gestionale_v29_team. Nient'altro cambiato. v2.8.7 16/12/2026: occhiolino nel campo password dell'accesso per vedere o nascondere quello che si scrive. v2.8.6 11/12/2026: Statistiche sito con la nuova pagina per le agenzie (agenzie-eventi.html): visite alla pagina Agenzie nel Percorso (con quante arrivano dai link della home), per etichetta, per provenienza e giorno per giorno; clic su Demo e sui piani contati anche da li'. Richiede gest_statistiche_sito v2. Nient'altro cambiato. v2.8.5 07/12/2026: in Messaggi dal sito la scheda "Sospetti" (messaggi con link o email usa e getta, segnati da contatti-sito v8 nella colonna sospetto): non entrano in Da gestire, non contano nel numero rosso e nel Riepilogo, etichetta rossa Sospetto con il motivo. v2.8.4 16/11/2026: in Messaggi dal sito il nome non viene piu' schiacciato in colonna quando ci sono tutte e tre le etichette (Da gestire, Gia' cliente, Consenso aggiornamenti): se lo spazio non basta le etichette vanno sotto il nome. v2.8.3 05/11/2026: menu a tendina disegnati dalla pagina (Safari li mostrava bianchi e illeggibili sul fondo scuro); percentuale mancante mostrata come "-". v2.8.2 03/11/2026: gli eventi senza data (Punto Info e Agenzia "Solo informazioni") mostrano "Senza data" invece di "n.d." e negli eventi in corso vanno in fondo all'elenco. v2.8.1 02/11/2026: testi dei Rinnovi aggiornati: per i servizi mensili solo l'avviso dei 7 giorni (annuali e altri 30 e 7). v2.8 01/11/2026: sezione "Rinnovi servizi esterni" (Altro e barra laterale): elenco dei servizi con costo di oggi e a regime, prossima scadenza, link al pannello; totali al mese e all'anno in euro (dollari convertiti con il cambio modificabile); Aggiungi, Modifica, Disattiva/Riattiva, Segna come rinnovato. Scadenze entro 7 giorni (o passate) in Da fare adesso, con numero su Altro e barra laterale. Dati da gest_snapshot (voce rinnovi), azioni dal portiere gestionale-azioni v4. v2.7 01/11/2026: pausa dimenticata. In Da controllare la sezione "In pausa da oltre 90 giorni" (solo pausa, il blocco resta fuori), contata nel numero rosso di Da controllare, Altro e barra laterale, con riga nel Riepilogo. Dati da gest_snapshot (voce pause_lunghe); la notifica una tantum parte da avvisa-omaggi v2. v2.6 01/11/2026: avvisi di scadenza degli omaggi. Nel modulo "Nuovo accesso omaggio" la casella "Avvisa il cliente della scadenza"; nella scheda di un cliente senza pagamenti reali il riquadro Omaggio con interruttore dell'avviso, stato degli avvisi dei 30 e 7 giorni e "Modifica scadenza"; in Da controllare la sezione "Omaggi in scadenza" (entro 30 giorni o gia' scaduti), con il numero rosso per quelli entro 7 giorni; riga nel Riepilogo. Portiere gestionale-azioni v3 (azione omaggio_imposta). v2.5.3 31/10/2026: nella scheda di un cliente senza pagamenti il piano compare come "omaggio" o "accesso manuale" invece del prezzo di listino (anche se in pausa). v2.5.2 31/10/2026: in Clienti il pulsante "Nuovo accesso omaggio" a tutta larghezza con il suo spazio sopra. v2.5.1 31/10/2026: pulsanti della Gestione accesso su una riga (Pausa, Blocca, Termina) e "Rimanda email di benvenuto" a tutta larghezza, per occupare meno spazio sul telefono. v2.5 31/10/2026: azioni sul cliente (Metti in pausa, Blocca, Riattiva, Termina, Rimanda email di benvenuto) e nuovo accesso omaggio per tutti i pacchetti (portiere gestionale-azioni v2). v2.4 19/10/2026: sezione Statistiche sito (solo amministratore, portiere gestionale-statistiche v1, aggiornamento automatico ogni 30 secondi). v2.3 06/10/2026: sezione Fatture (fatture elettroniche da caricare sul portale Fatture e Corrispettivi, portiere gestionale-fatture v1), scheda cliente a schede con dati di fatturazione e fatture, fatture e documento Stripe negli Incassi, fatture tra le cose da fare. v2.2 04/10/2026: notifiche push su questo dispositivo (Altro e Notifiche), installabile come app (gestionale.webmanifest + gestionale-sw.js), azioni in Da controllare (Segna come controllato, Elimina, Riprova, Controllate). Azioni nuove dal portiere gestionale-azioni v1. v2.1 04/10/2026: allegati scaricati direttamente, Prove e omaggi sempre visibili, niente pulsante CSV spento. v2.0 (C7): Riepilogo, Clienti con stati veri, Scheda cliente, Incassi, Assistenza con risposte, Messaggi dal sito, Eventi, Venditori, Newsletter, Da controllare. Dati dal portiere gestionale-api v9. -->
+<!-- EventsFun | Gestionale | v3.0 29/12/2026: una riga per cliente (stessa email) con tutti i suoi pacchetti e pagina riassuntiva (#persona/id) con pacchetti, eventi, pagamenti e numeri; filtro Attivi, Non attivi, Tutti con il motivo (Base e Pro non attivi dal giorno dopo l'evento, Agenzia e Punto Info a fine accesso, piu' pacchetti = attivo se almeno uno lo e'); Elimina (pacchetto o cliente intero, email riscritta per conferma) e Cestino di 30 giorni con Ripristina ed Elimina subito; "Consenso offerte" in elenco e scheda; iscritti raccolti anche dopo la cancellazione dei dati; nei Rinnovi la casella "Si rinnova in automatico" (niente avvisi, la data va avanti da sola). Richiede gestionale-azioni v6, gestionale-api v10 e la migration gestionale_v30_cestino_rinnovo_automatico_storico. v2.9 19/12/2026: Agenzia Team. Nel modulo "Nuovo accesso omaggio" la casella "Con Team (fino a 5 collaboratori)" per il pacchetto Agenzia; nella scheda di un cliente Agenzia senza abbonamento Stripe l'interruttore Agenzia Team; etichetta AGENZIA TEAM in elenco e scheda; nella scheda Collaboratori (n di 5) e Clienti con l'accesso aperto (n di 100), in arancione vicino al limite; nel Riepilogo quanti abbonamenti Agenzia sono Team e il riquadro "Team e accesso clienti"; in fattura la descrizione proposta riconosce Agenzia Team (99 euro al mese, 990 l'anno) e la differenza del cambio di piano. Richiede gestionale-azioni v5 e la migration gestionale_v29_team. Nient'altro cambiato. v2.8.7 16/12/2026: occhiolino nel campo password dell'accesso per vedere o nascondere quello che si scrive. v2.8.6 11/12/2026: Statistiche sito con la nuova pagina per le agenzie (agenzie-eventi.html): visite alla pagina Agenzie nel Percorso (con quante arrivano dai link della home), per etichetta, per provenienza e giorno per giorno; clic su Demo e sui piani contati anche da li'. Richiede gest_statistiche_sito v2. Nient'altro cambiato. v2.8.5 07/12/2026: in Messaggi dal sito la scheda "Sospetti" (messaggi con link o email usa e getta, segnati da contatti-sito v8 nella colonna sospetto): non entrano in Da gestire, non contano nel numero rosso e nel Riepilogo, etichetta rossa Sospetto con il motivo. v2.8.4 16/11/2026: in Messaggi dal sito il nome non viene piu' schiacciato in colonna quando ci sono tutte e tre le etichette (Da gestire, Gia' cliente, Consenso aggiornamenti): se lo spazio non basta le etichette vanno sotto il nome. v2.8.3 05/11/2026: menu a tendina disegnati dalla pagina (Safari li mostrava bianchi e illeggibili sul fondo scuro); percentuale mancante mostrata come "-". v2.8.2 03/11/2026: gli eventi senza data (Punto Info e Agenzia "Solo informazioni") mostrano "Senza data" invece di "n.d." e negli eventi in corso vanno in fondo all'elenco. v2.8.1 02/11/2026: testi dei Rinnovi aggiornati: per i servizi mensili solo l'avviso dei 7 giorni (annuali e altri 30 e 7). v2.8 01/11/2026: sezione "Rinnovi servizi esterni" (Altro e barra laterale): elenco dei servizi con costo di oggi e a regime, prossima scadenza, link al pannello; totali al mese e all'anno in euro (dollari convertiti con il cambio modificabile); Aggiungi, Modifica, Disattiva/Riattiva, Segna come rinnovato. Scadenze entro 7 giorni (o passate) in Da fare adesso, con numero su Altro e barra laterale. Dati da gest_snapshot (voce rinnovi), azioni dal portiere gestionale-azioni v4. v2.7 01/11/2026: pausa dimenticata. In Da controllare la sezione "In pausa da oltre 90 giorni" (solo pausa, il blocco resta fuori), contata nel numero rosso di Da controllare, Altro e barra laterale, con riga nel Riepilogo. Dati da gest_snapshot (voce pause_lunghe); la notifica una tantum parte da avvisa-omaggi v2. v2.6 01/11/2026: avvisi di scadenza degli omaggi. Nel modulo "Nuovo accesso omaggio" la casella "Avvisa il cliente della scadenza"; nella scheda di un cliente senza pagamenti reali il riquadro Omaggio con interruttore dell'avviso, stato degli avvisi dei 30 e 7 giorni e "Modifica scadenza"; in Da controllare la sezione "Omaggi in scadenza" (entro 30 giorni o gia' scaduti), con il numero rosso per quelli entro 7 giorni; riga nel Riepilogo. Portiere gestionale-azioni v3 (azione omaggio_imposta). v2.5.3 31/10/2026: nella scheda di un cliente senza pagamenti il piano compare come "omaggio" o "accesso manuale" invece del prezzo di listino (anche se in pausa). v2.5.2 31/10/2026: in Clienti il pulsante "Nuovo accesso omaggio" a tutta larghezza con il suo spazio sopra. v2.5.1 31/10/2026: pulsanti della Gestione accesso su una riga (Pausa, Blocca, Termina) e "Rimanda email di benvenuto" a tutta larghezza, per occupare meno spazio sul telefono. v2.5 31/10/2026: azioni sul cliente (Metti in pausa, Blocca, Riattiva, Termina, Rimanda email di benvenuto) e nuovo accesso omaggio per tutti i pacchetti (portiere gestionale-azioni v2). v2.4 19/10/2026: sezione Statistiche sito (solo amministratore, portiere gestionale-statistiche v1, aggiornamento automatico ogni 30 secondi). v2.3 06/10/2026: sezione Fatture (fatture elettroniche da caricare sul portale Fatture e Corrispettivi, portiere gestionale-fatture v1), scheda cliente a schede con dati di fatturazione e fatture, fatture e documento Stripe negli Incassi, fatture tra le cose da fare. v2.2 04/10/2026: notifiche push su questo dispositivo (Altro e Notifiche), installabile come app (gestionale.webmanifest + gestionale-sw.js), azioni in Da controllare (Segna come controllato, Elimina, Riprova, Controllate). Azioni nuove dal portiere gestionale-azioni v1. v2.1 04/10/2026: allegati scaricati direttamente, Prove e omaggi sempre visibili, niente pulsante CSV spento. v2.0 (C7): Riepilogo, Clienti con stati veri, Scheda cliente, Incassi, Assistenza con risposte, Messaggi dal sito, Eventi, Venditori, Newsletter, Da controllare. Dati dal portiere gestionale-api v9. -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
@@ -122,7 +122,10 @@ input[type=date].field{color-scheme:dark}
 .back:hover{color:var(--gold)}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line2)}
 .kv > div{background:var(--card);padding:11px 14px;min-width:0}
+.kv > div:last-child:nth-child(odd){grid-column:1 / -1}
 .k{font-size:11px;color:var(--dim)}
+.nomepill{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0}
+.nomepill .t{max-width:100%}
 .v{font-size:14px;font-weight:700;margin-top:2px;word-break:break-word}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .seg.q4{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -355,7 +358,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
   var ST_SEQ = 0;         // evita che una risposta vecchia sovrascriva una nuova
   var ULTIMA_ROTTA = '';
   var F = {
-    cli: 'tutti', cliOrd: 'recenti', q: '',
+    cli: 'tutti', cliOrd: 'recenti', cliStato: 'attivi', q: '',
     ev: 'corso', evQ: '',
     ass: 'gestire', msg: 'gestire',
     incPer: 'mese', incDal: '', incAl: '', incPiano: '', incSconto: false,
@@ -518,11 +521,63 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     return 'landing.html?id=' + encodeURIComponent(ev.id);
   }
   function codiceStato(c){ return (c && c.stato && c.stato.codice) ? c.stato.codice : ''; }
-  var CODICI_ATTIVI = ['attivo','sospeso','manuale','disdetta_programmata','pagamento_non_riuscito','annullato_senza_data','senza_evento','evento_in_arrivo','concluso'];
+  // v3.0: "concluso" (evento passato) non e' piu' attivo; "fine_accesso" (ultimi 7 giorni) lo e' ancora
+  var CODICI_ATTIVI = ['attivo','sospeso','manuale','disdetta_programmata','pagamento_non_riuscito','annullato_senza_data','fine_accesso','senza_evento','evento_in_arrivo'];
   var CODICI_ABB_ATTIVI = ['attivo','manuale','disdetta_programmata','pagamento_non_riuscito','annullato_senza_data'];
   function clienteAttivo(c){ return CODICI_ATTIVI.indexOf(codiceStato(c)) >= 0; }
   function abbonamentoAttivo(c){ return abbonamento(c.piano) && CODICI_ABB_ATTIVI.indexOf(codiceStato(c)) >= 0; }
   function accessoManuale(c){ return Number(c.n_pagamenti_reali || 0) === 0; }
+  // v3.0: un cliente = tutti i pacchetti con la stessa email
+  function chiaveCliente(c){ var e = String(c.email || '').trim().toLowerCase(); return e || 'id:' + c.id; }
+  function plur(n, uno, tanti){ n = Number(n || 0); return n + ' ' + (n === 1 ? uno : tanti); }
+  function gruppiClienti(lista){
+    var m = {}, out = [];
+    (lista || []).forEach(function(c){
+      var k = chiaveCliente(c);
+      if(!m[k]){ m[k] = { chiave: k, email: c.email, pacchetti: [] }; out.push(m[k]); }
+      m[k].pacchetti.push(c);
+    });
+    out.forEach(function(g){
+      g.pacchetti.sort(function(a, b){
+        var d = (clienteAttivo(b) ? 1 : 0) - (clienteAttivo(a) ? 1 : 0);
+        return d || new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+      });
+      var p = g.pacchetti;
+      var conNome = p.filter(function(c){ return c.nome && c.cognome; })[0] || p.filter(function(c){ return c.nome; })[0] || p[0];
+      g.nome = nomeCliente(conNome);
+      g.attivi = p.filter(clienteAttivo);
+      g.attivo = g.attivi.length > 0;
+      g.consenso = p.some(function(c){ return !!c.newsletter; });
+      g.dal = p.reduce(function(x, c){ return !x || new Date(c.created_at) < new Date(x) ? c.created_at : x; }, null);
+      g.ultimo = p.reduce(function(x, c){ return Math.max(x, new Date(c.created_at).getTime() || 0); }, 0);
+      g.incassato = somma0(p, function(c){ return c.incassato_reale; });
+      g.eventi = somma0(p, function(c){ return c.storico && c.storico.eventi; });
+      g.iscritti = somma0(p, function(c){ return c.storico && c.storico.iscritti; });
+      g.presenti = somma0(p, function(c){ return c.storico && c.storico.presenti; });
+      g.assistenza = somma0(p, function(c){ return c.assistenza_aperte; });
+    });
+    return out;
+  }
+  function somma0(lista, f){ return lista.reduce(function(t, x){ return t + Number(f(x) || 0); }, 0); }
+  function gruppoDi(id){
+    return gruppiClienti(DATI.clienti).filter(function(g){ return g.pacchetti.some(function(c){ return c.id === id; }); })[0] || null;
+  }
+  function linkGruppo(g){ return g.pacchetti.length > 1 ? '#persona/' + g.pacchetti[0].id : '#cliente/' + g.pacchetti[0].id; }
+  function pillsPacchetti(lista){
+    var m = {}, ord = [];
+    lista.forEach(function(c){ var k = nomePianoTeam(c); if(!m[k]){ m[k] = { c: c, n: 0 }; ord.push(k); } m[k].n++; });
+    return ord.map(function(k){ return pianoPill(m[k].c.piano, m[k].c.team) + (m[k].n > 1 ? '<span class="tag">x' + m[k].n + '</span>' : ''); }).join('');
+  }
+  // perche' un pacchetto non e' piu' attivo
+  function motivoNonAttivo(c){
+    var st = (c && c.stato) || {};
+    if(st.codice === 'concluso' || st.codice === 'archiviato') return 'Evento già fatto ' + art('il', dataBreve(st.evento_data));
+    if(st.codice === 'scaduto') return (Number(c.n_pagamenti_reali || 0) ? 'Non rinnovato, scaduto ' : 'Accesso scaduto ') + art('il', dataBreve(st.fino_al));
+    return statoInfo(c).testo;
+  }
+  function testoStatoPacchetto(c){ return clienteAttivo(c) ? statoInfo(c).testo : motivoNonAttivo(c); }
+  function consensoTxt(si){ return si ? '<span style="color:var(--ok)">Consenso offerte: sì</span>' : '<span style="color:var(--dim)">Consenso offerte: no</span>'; }
+  function cestino(){ return (DATI && DATI.cestino) || []; }
   function rinnovoEntro7(c){
     if(!abbonamento(c.piano) || codiceStato(c) !== 'attivo' || !c.subscription_renews_at) return false;
     var t = new Date(c.subscription_renews_at).getTime();
@@ -539,7 +594,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
       case 'manuale': return { dot: 'd-ok', pill: 'p-neu', breve: 'Accesso manuale', testo: 'Accesso manuale, senza abbonamento' };
       case 'disdetta_programmata': return { dot: 'd-warn', pill: 'p-warn', breve: 'Disdetta programmata', testo: 'Disdetta programmata, attivo fino ' + art('al', dataBreve(st.fino_al)) };
       case 'pagamento_non_riuscito': return { dot: 'd-bad', pill: 'p-bad', breve: 'Pagamento non riuscito', testo: 'Pagamento non riuscito, Stripe sta riprovando' };
-      case 'fine_accesso': return { dot: 'd-neu', pill: 'p-warn', breve: 'Annullato', testo: 'Annullato, accesso fino ' + art('al', dataBreve(st.fino_al)) };
+      case 'fine_accesso': return { dot: 'd-warn', pill: 'p-warn', breve: 'Annullato', testo: 'Annullato, accesso fino ' + art('al', dataBreve(st.fino_al)) };
       case 'scaduto': return { dot: 'd-neu', pill: 'p-neu', breve: 'Scaduto', testo: 'Scaduto ' + art('il', dataBreve(st.fino_al)) };
       case 'annullato_senza_data': return { dot: 'd-warn', pill: 'p-warn', breve: 'Annullato senza data', testo: 'Annullato, senza data di fine: da controllare' };
       case 'senza_evento': return { dot: 'd-neu', pill: 'p-neu', breve: 'Nessun evento', testo: 'Nessun evento creato' };
@@ -598,7 +653,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
   // v2.8: rinnovi dei servizi esterni
   function rinnDati(){ return (DATI && DATI.rinnovi) || { cambio_usd_eur: null, servizi: [] }; }
   function rinnServizi(){ return (rinnDati().servizi || []).filter(function(x){ return x.attivo; }); }
-  function rinnUrgenti(){ return rinnServizi().filter(function(x){ return x.giorni !== null && x.giorni !== undefined && Number(x.giorni) <= 7; }); }
+  function rinnUrgenti(){ return rinnServizi().filter(function(x){ return !x.rinnovo_automatico && x.giorni !== null && x.giorni !== undefined && Number(x.giorni) <= 7; }); }
   function rinnCambio(){ var c = Number(rinnDati().cambio_usd_eur); return c > 0 ? c : 0; }
   function numIt(n, dec){ return Number(n || 0).toLocaleString('it-IT', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
   function soldi(n, valuta){ return numIt(n, 2) + (valuta === 'USD' ? ' $' : ' €'); }
@@ -808,8 +863,8 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
   function vai(h){
     if(location.hash === '#' + h) disegnaRotta(true); else location.hash = h;
   }
-  var SEZIONE_NAV = { riepilogo: 'riepilogo', clienti: 'clienti', cliente: 'clienti', omaggio: 'clienti', incassi: 'incassi', assistenza: 'assistenza', richiesta: 'assistenza', altro: 'altro', eventi: 'altro', messaggi: 'altro', venditori: 'altro', newsletter: 'altro', statistiche: 'altro', controllo: 'altro', rinnovi: 'altro', rinnovo: 'altro', notifiche: 'altro', fatture: 'altro', fattura: 'altro', prepara: 'altro', anteprima: 'altro', 'fatture-impostazioni': 'altro' };
-  var SEZIONE_SIDE = { riepilogo: 'riepilogo', clienti: 'clienti', cliente: 'clienti', omaggio: 'clienti', incassi: 'incassi', assistenza: 'assistenza', richiesta: 'assistenza', altro: 'riepilogo', eventi: 'eventi', messaggi: 'messaggi', venditori: 'venditori', newsletter: 'newsletter', statistiche: 'statistiche', controllo: 'controllo', rinnovi: 'rinnovi', rinnovo: 'rinnovi', notifiche: 'notifiche', fatture: 'fatture', fattura: 'fatture', prepara: 'fatture', anteprima: 'fatture', 'fatture-impostazioni': 'fatture' };
+  var SEZIONE_NAV = { riepilogo: 'riepilogo', clienti: 'clienti', cliente: 'clienti', persona: 'clienti', cestino: 'clienti', omaggio: 'clienti', incassi: 'incassi', assistenza: 'assistenza', richiesta: 'assistenza', altro: 'altro', eventi: 'altro', messaggi: 'altro', venditori: 'altro', newsletter: 'altro', statistiche: 'altro', controllo: 'altro', rinnovi: 'altro', rinnovo: 'altro', notifiche: 'altro', fatture: 'altro', fattura: 'altro', prepara: 'altro', anteprima: 'altro', 'fatture-impostazioni': 'altro' };
+  var SEZIONE_SIDE = { riepilogo: 'riepilogo', clienti: 'clienti', cliente: 'clienti', persona: 'clienti', cestino: 'clienti', omaggio: 'clienti', incassi: 'incassi', assistenza: 'assistenza', richiesta: 'assistenza', altro: 'riepilogo', eventi: 'eventi', messaggi: 'messaggi', venditori: 'venditori', newsletter: 'newsletter', statistiche: 'statistiche', controllo: 'controllo', rinnovi: 'rinnovi', rinnovo: 'rinnovi', notifiche: 'notifiche', fatture: 'fatture', fattura: 'fatture', prepara: 'fatture', anteprima: 'fatture', 'fatture-impostazioni': 'fatture' };
   function disegnaRotta(inCima){
     if(!DATI) return;
     var r = rotta();
@@ -831,6 +886,8 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     switch(r.v){
       case 'clienti': vistaClienti(r.id); break;
       case 'cliente': vistaCliente(r.id); break;
+      case 'persona': vistaPersona(r.id); break;
+      case 'cestino': vistaCestino(); break;
       case 'incassi': vistaIncassi(); break;
       case 'assistenza': vistaAssistenza(); break;
       case 'richiesta': vistaRichiesta(r.id); break;
@@ -866,8 +923,10 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     h += '<div class="sec" style="padding-bottom:0"><div class="tag">' + GIORNI[dow].charAt(0).toUpperCase() + GIORNI[dow].slice(1) + ' ' + dataLunga(oggi()) + '</div></div>';
 
     // numeri
-    var attivi = cl.filter(clienteAttivo);
-    var paganti = attivi.filter(function(c){ return !accessoManuale(c); }).length;
+    var gruppi = gruppiClienti(cl);
+    var attivi = gruppi.filter(function(g){ return g.attivo; });
+    var paganti = attivi.filter(function(g){ return g.attivi.some(function(c){ return !accessoManuale(c); }); }).length;
+    var nuoviMese = gruppi.filter(function(g){ return giornoDi(g.dal).slice(0, 7) === oggi().slice(0, 7); }).length;
     var abb = cl.filter(abbonamentoAttivo);
     var abbAg = abb.filter(function(c){ return c.piano === 'agenzia'; }).length;
     var abbTeam = abb.filter(function(c){ return c.piano === 'agenzia' && c.team; }).length;
@@ -875,7 +934,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     var abbMan = abb.filter(function(c){ return codiceStato(c) === 'manuale'; }).length;
     var mese = MESI[o.m - 1], meseScorso = MESI[(o.m + 10) % 12];
     var numeri = '<div class="nums q4">';
-    numeri += '<a class="num" href="#clienti/attivi"><div class="n">' + attivi.length + '</div><div class="l">Clienti attivi</div><div class="x">' + paganti + ' paganti, +' + (rp.clienti_nuovi_mese || 0) + ' questo mese</div></a>';
+    numeri += '<a class="num" href="#clienti/attivi"><div class="n">' + attivi.length + '</div><div class="l">Clienti attivi</div><div class="x">' + paganti + ' paganti, +' + nuoviMese + ' questo mese</div></a>';
     numeri += '<a class="num" href="#incassi"><div class="n">' + esc(euro(rp.incassato_mese)) + '</div><div class="l">Incassato a ' + mese + '</div><div class="x">' + meseScorso.charAt(0).toUpperCase() + meseScorso.slice(1) + ': ' + esc(euro(rp.incassato_mese_scorso)) + '</div></a>';
     numeri += '<a class="num" href="#clienti/abbonamenti"><div class="n">' + abb.length + '</div><div class="l">Abbonamenti attivi</div><div class="x">' + abbAg + ' Agenzia' + (abbTeam ? ' (' + abbTeam + ' Team)' : '') + ', ' + abbInfo + ' Punto Info' + (abbMan ? ', ' + abbMan + (abbMan === 1 ? ' manuale' : ' manuali') : '') + '</div></a>';
     numeri += '<a class="num" href="#eventi"><div class="n">' + (rp.eventi_in_corso || 0) + '</div><div class="l">Eventi in corso</div><div class="x">' + (rp.iscritti_eventi_in_corso || 0) + ' iscritti in totale</div></a>';
@@ -968,6 +1027,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
   }
 
   // ---------------- CLIENTI ----------------
+  // v3.0: ogni riga e' un cliente (gruppo di pacchetti con la stessa email)
   var FILTRI_STATO = {
     sospesi: { testo: 'In pausa o bloccati', f: function(c){ return codiceStato(c) === 'sospeso'; } },
     attivi: { testo: 'Clienti attivi', f: clienteAttivo },
@@ -985,10 +1045,11 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
   function vistaClienti(filtroStato){
     var h = '';
     if(ME.ruolo === 'admin'){
-      var nSosp = (DATI.clienti || []).filter(function(c){ return codiceStato(c) === 'sospeso'; }).length;
+      var nSosp = gruppiClienti(DATI.clienti).filter(function(g){ return g.pacchetti.some(FILTRI_STATO.sospesi.f); }).length;
       h += '<div class="sec"><a class="btn sec2 pieno" href="#omaggio">+ Nuovo accesso omaggio</a>' + (nSosp && filtroStato !== 'sospesi' ? '<a class="btn sec2 pieno" style="margin-top:8px" href="#clienti/sospesi">' + (nSosp === 1 ? '1 cliente in pausa o bloccato' : nSosp + ' clienti in pausa o bloccati') + '</a>' : '') + '</div>';
     }
     h += '<div class="sec"><div style="position:relative"><span style="position:absolute;left:13px;top:13px;color:rgba(245,240,232,0.5)">' + ICO_CERCA + '</span><input class="field" style="padding-left:40px" type="search" id="cli_q" aria-label="Cerca un cliente" placeholder="Cerca per nome, email o evento" value="' + esc(F.q) + '"></div></div>';
+    if(!FILTRI_STATO[filtroStato]) h += '<div class="sec" style="padding-top:12px"><div class="seg" id="cli_stato" role="group" aria-label="Clienti da mostrare"></div></div>';
     h += '<div class="chips" style="padding-top:12px" id="cli_chips"></div>';
     h += '<div class="sec" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;flex-wrap:wrap"><div class="tag" id="cli_n"></div>';
     h += '<label style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(245,240,232,0.75)">Ordina <select class="field" id="cli_ord" style="width:auto;padding:8px 10px;font-size:14px;min-height:40px">';
@@ -996,67 +1057,245 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
       h += '<option value="' + o[0] + '"' + (F.cliOrd === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
     });
     h += '</select></label></div>';
-    h += '<div class="sec" style="padding-top:8px"><div class="card" id="cli_lista"></div></div>';
+    h += '<div class="sec" style="padding-top:8px"><div class="card" id="cli_lista"></div><div id="cli_altri"></div></div>';
+    if(ME.ruolo === 'admin' && cestino().length) h += '<div class="sec"><a class="btn sec2 pieno" href="#cestino">Cestino (' + gruppiClienti(cestino()).length + ')</a></div>';
     metti(h);
     $('cli_q').addEventListener('input', function(){ F.q = this.value; listaClienti(filtroStato); });
     $('cli_ord').addEventListener('change', function(){ F.cliOrd = this.value; listaClienti(filtroStato); });
     listaClienti(filtroStato);
   }
   function listaClienti(filtroStato){
-    var tutti = DATI.clienti || [];
+    var tutti = gruppiClienti(DATI.clienti);
     var fs = FILTRI_STATO[filtroStato] || null;
-    var base = fs ? tutti.filter(fs.f) : tutti;
-    var conta = function(fn){ return base.filter(fn).length; };
+    var ha = function(fn){ return function(g){ return g.pacchetti.some(fn); }; };
+    var STATI = [
+      ['attivi', 'Attivi', function(g){ return g.attivo; }],
+      ['nonattivi', 'Non attivi', function(g){ return !g.attivo; }],
+      ['tutti', 'Tutti', function(){ return true; }]
+    ];
     var chipsDef = [
       ['tutti', 'Tutti', function(){ return true; }],
-      ['base', 'Base', function(c){ return c.piano === 'base'; }],
-      ['pro', 'Pro', function(c){ return c.piano === 'pro'; }],
-      ['agenzia', 'Agenzia', function(c){ return c.piano === 'agenzia'; }],
-      ['info', 'Punto Info', function(c){ return c.piano === 'info'; }],
-      ['manuali', 'Accessi manuali', accessoManuale]
+      ['base', 'Base', ha(function(c){ return c.piano === 'base'; })],
+      ['pro', 'Pro', ha(function(c){ return c.piano === 'pro'; })],
+      ['agenzia', 'Agenzia', ha(function(c){ return c.piano === 'agenzia'; })],
+      ['info', 'Punto Info', ha(function(c){ return c.piano === 'info'; })],
+      ['manuali', 'Accessi manuali', function(g){ return g.pacchetti.every(accessoManuale); }]
     ];
+    var statoF = STATI.filter(function(s){ return s[0] === F.cliStato; })[0] || STATI[0];
+    var base = fs ? tutti.filter(ha(fs.f)) : tutti.filter(statoF[2]);
+    if(!fs && $('cli_stato')){
+      $('cli_stato').innerHTML = STATI.map(function(s){
+        var on = s[0] === statoF[0];
+        return '<button type="button" data-fstato="' + s[0] + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">' + s[1] + '<b>' + tutti.filter(s[2]).length + '</b></button>';
+      }).join('');
+    }
     var ch = '';
     if(fs) ch += '<a class="chip filtro" href="#clienti" aria-label="Togli il filtro">' + esc(fs.testo) + ' <span aria-hidden="true">&#10005;</span></a>';
     var filtroPiano = function(){ return true; };
     chipsDef.forEach(function(d){
       if(F.cli === d[0]) filtroPiano = d[2];
-      ch += '<button class="chip' + (F.cli === d[0] ? ' on' : '') + '" type="button" data-fcli="' + d[0] + '">' + d[1] + ' <b>' + conta(d[2]) + '</b></button>';
+      ch += '<button class="chip' + (F.cli === d[0] ? ' on' : '') + '" type="button" data-fcli="' + d[0] + '">' + d[1] + ' <b>' + base.filter(d[2]).length + '</b></button>';
     });
     $('cli_chips').innerHTML = ch;
     var q = F.q.trim().toLowerCase();
     var evMap = q ? eventiPerCliente() : {};
-    var lista = base.filter(filtroPiano).filter(function(c){
+    var cerca = function(g){
       if(!q) return true;
-      var testo = (nomeCliente(c) + ' ' + (c.email || '')).toLowerCase();
-      if(testo.indexOf(q) >= 0) return true;
-      return (evMap[c.id] || []).some(function(n){ return n.indexOf(q) >= 0; });
-    });
+      return g.pacchetti.some(function(c){
+        return (nomeCliente(c) + ' ' + (c.email || '')).toLowerCase().indexOf(q) >= 0 || (evMap[c.id] || []).some(function(n){ return n.indexOf(q) >= 0; });
+      });
+    };
+    var lista = base.filter(filtroPiano).filter(cerca);
+    var rinn = function(g){ return g.pacchetti.reduce(function(x, c){ return c.subscription_renews_at ? Math.min(x, new Date(c.subscription_renews_at).getTime()) : x; }, Infinity); };
     lista.sort(function(a, b){
-      if(F.cliOrd === 'nome') return nomeCliente(a).localeCompare(nomeCliente(b), 'it', { sensitivity: 'base' });
+      if(F.cliOrd === 'nome') return a.nome.localeCompare(b.nome, 'it', { sensitivity: 'base' });
       if(F.cliOrd === 'rinnovo'){
-        var ra = a.subscription_renews_at ? new Date(a.subscription_renews_at).getTime() : Infinity;
-        var rb = b.subscription_renews_at ? new Date(b.subscription_renews_at).getTime() : Infinity;
+        var ra = rinn(a), rb = rinn(b);
         if(ra !== rb) return ra - rb;
       }
       if(F.cliOrd === 'incassato'){
-        var d = Number(b.incassato_reale || 0) - Number(a.incassato_reale || 0);
+        var d = b.incassato - a.incassato;
         if(d) return d;
       }
-      return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+      return b.ultimo - a.ultimo;
     });
-    $('cli_n').textContent = lista.length === 1 ? '1 cliente' : lista.length + ' clienti';
+    var nPac = somma0(lista, function(g){ return g.pacchetti.length; });
+    $('cli_n').textContent = plur(lista.length, 'cliente', 'clienti') + (nPac !== lista.length ? ', ' + nPac + ' pacchetti' : '');
     var h = '';
     if(!lista.length) h = '<div class="vuoto">Nessun cliente con questi filtri.</div>';
-    lista.forEach(function(c){
-      var si = statoInfo(c);
-      var extra = '';
-      if(F.cliOrd === 'incassato') extra = '<div class="importo" style="font-size:13px">' + esc(euro(c.incassato_reale)) + '</div>';
-      h += '<a class="row" href="#cliente/' + esc(c.id) + '"><div class="grow"><div style="display:flex;align-items:center;gap:8px;min-width:0"><div class="t">' + esc(nomeCliente(c)) + '</div>' + pianoPill(c.piano, c.team) + '</div>';
-      h += '<div class="s">' + (c.email ? esc(c.email) : '<span style="color:var(--bad)">email mancante</span>') + '</div>';
-      var lim = vicinoLimite(c);
-      h += '<div class="s chiaro"><span class="dot ' + si.dot + '"></span>' + esc(si.testo) + (Number(c.assistenza_aperte) ? ', <span style="color:var(--warn)">assistenza aperta</span>' : '') + (lim.length ? ', <span style="color:var(--warn)">' + esc(lim.join(', ')) + '</span>' : '') + '</div></div>' + extra + ICO_CHEV + '</a>';
+    lista.forEach(function(g){
+      var p = g.pacchetti, uno = p.length === 1;
+      var princ = (fs ? p.filter(fs.f)[0] : null) || p[0];
+      var stato;
+      if(uno) stato = testoStatoPacchetto(princ);
+      else if(fs) stato = nomePianoTeam(princ) + ': ' + testoStatoPacchetto(princ);
+      else if(g.attivo) stato = p.length + ' pacchetti, ' + (g.attivi.length === 1 ? 'attivo: ' : 'attivi: ') + g.attivi.map(nomePianoTeam).join(', ');
+      else stato = p.length + ' pacchetti, nessuno attivo. ' + nomePianoTeam(princ) + ': ' + testoStatoPacchetto(princ);
+      var extra = F.cliOrd === 'incassato' ? '<div class="importo" style="font-size:13px">' + esc(euro(g.incassato)) + '</div>' : '';
+      var lim = [];
+      p.forEach(function(c){ lim = lim.concat(vicinoLimite(c)); });
+      h += '<a class="row" href="' + esc(linkGruppo(g)) + '"><div class="grow"><div class="nomepill"><div class="t">' + esc(g.nome) + '</div>' + pillsPacchetti(p) + '</div>';
+      h += '<div class="s">' + (g.email ? esc(g.email) : '<span style="color:var(--bad)">email mancante</span>') + '</div>';
+      h += '<div class="s chiaro"><span class="dot ' + (clienteAttivo(princ) ? statoInfo(princ).dot : 'd-neu') + '"></span>' + esc(stato) + (g.assistenza ? ', <span style="color:var(--warn)">assistenza aperta</span>' : '') + (lim.length ? ', <span style="color:var(--warn)">' + esc(lim.join(', ')) + '</span>' : '') + '</div>';
+      h += '<div class="s">' + consensoTxt(g.consenso) + '</div></div>' + extra + ICO_CHEV + '</a>';
     });
+    // la ricerca trova anche chi sta nell'altro gruppo
+    var altri = '';
+    if(q && !fs && statoF[0] !== 'tutti'){
+      var nAltri = tutti.filter(function(g){ return !statoF[2](g); }).filter(filtroPiano).filter(cerca).length;
+      if(nAltri) altri = '<button class="btn sec2 pieno" type="button" style="margin-top:10px" data-fstato="tutti">' + (nAltri === 1 ? '1 altro risultato' : nAltri + ' altri risultati') + ' tra i ' + (statoF[0] === 'attivi' ? 'non attivi' : 'attivi') + '</button>';
+    }
+    $('cli_altri').innerHTML = altri;
     $('cli_lista').innerHTML = h;
+  }
+
+  // ---------------- CLIENTE CON PIU' PACCHETTI (v3.0) ----------------
+  async function vistaPersona(id){
+    var g = gruppoDi(id);
+    if(!g){ metti('<a class="back" href="#clienti">' + ICO_BACK + 'Clienti</a><div class="sec"><div class="msgx err">Cliente non trovato: forse è nel cestino o è stato eliminato.</div></div>'); return; }
+    if(g.pacchetti.length === 1){ location.replace('#cliente/' + g.pacchetti[0].id); return; }
+    metti('<a class="back" href="#clienti">' + ICO_BACK + 'Clienti</a><div class="caricamento">Caricamento del cliente...</div>');
+    try{
+      var esiti = await Promise.all(g.pacchetti.map(function(c){ return chiedi('cliente', { order_id: c.id }); }));
+      if(rotta().v !== 'persona' || rotta().id !== id) return;
+      disegnaPersona(gruppoDi(id) || g, esiti.map(function(e){ return e.dati || {}; }));
+    }catch(e){
+      if(rotta().v !== 'persona' || rotta().id !== id) return;
+      if(!gestisciErrore(e)) metti('<a class="back" href="#clienti">' + ICO_BACK + 'Clienti</a><div class="sec"><div class="msgx err">Cliente non disponibile: ' + esc(e.message) + '</div></div>');
+    }
+  }
+  function disegnaPersona(g, schede){
+    var h = '<a class="back" href="#clienti">' + ICO_BACK + 'Clienti</a><div class="stretta">';
+    h += '<div class="sec" style="padding-top:2px"><h1 class="h1">' + esc(g.nome) + '</h1><div class="s" style="font-size:13px">' + esc(g.email || '') + '</div>';
+    h += '<div class="pills" style="margin-top:10px"><span class="pill ' + (g.attivo ? 'p-ok' : 'p-neu') + '">' + (g.attivo ? 'Cliente attivo' : 'Non attivo') + '</span><span class="pill ' + (g.consenso ? 'p-ok' : 'p-neu') + '">Consenso offerte: ' + (g.consenso ? 'sì' : 'no') + '</span></div></div>';
+    h += '<div class="sec"><div class="nums q4">';
+    h += '<div class="num"><div class="n">' + g.pacchetti.length + '</div><div class="l">Pacchetti</div><div class="x">' + plur(g.attivi.length, 'attivo', 'attivi') + '</div></div>';
+    h += '<div class="num"><div class="n">' + g.eventi + '</div><div class="l">' + (g.eventi === 1 ? 'Evento creato' : 'Eventi creati') + '</div><div class="x">bozze escluse</div></div>';
+    h += '<div class="num"><div class="n">' + g.iscritti + '</div><div class="l">' + (g.iscritti === 1 ? 'Iscritto raccolto' : 'Iscritti raccolti') + '</div><div class="x">' + plur(g.presenti, 'presente', 'presenti') + '</div></div>';
+    h += '<div class="num"><div class="n">' + esc(euro(g.incassato)) + '</div><div class="l">Incassato in totale</div><div class="x">prove e omaggi esclusi</div></div>';
+    h += '</div><div class="note" style="margin-top:8px">Cliente ' + esc(art('dal', dataLunga(g.dal))) + '. Gli iscritti cancellati prima del 29 dicembre 2026 non sono nel conteggio.</div></div>';
+    h += '<div class="sec"><div class="h2">Pacchetti <small>' + g.pacchetti.length + '</small></div><div class="card">';
+    g.pacchetti.forEach(function(c){
+      var st = c.storico || {};
+      h += '<a class="row" href="#cliente/' + esc(c.id) + '"><div class="grow"><div class="nomepill">' + pianoPill(c.piano, c.team) + '<span class="pill ' + (clienteAttivo(c) ? 'p-ok' : 'p-neu') + '">' + (clienteAttivo(c) ? 'Attivo' : 'Non attivo') + '</span></div>';
+      h += '<div class="s chiaro" style="margin-top:6px"><span class="dot ' + (clienteAttivo(c) ? statoInfo(c).dot : 'd-neu') + '"></span>' + esc(testoStatoPacchetto(c)) + '</div>';
+      h += '<div class="s">' + esc(art('Dal', dataLunga(c.created_at))) + ', ' + esc(plur(st.eventi, 'evento', 'eventi')) + ', ' + esc(plur(st.iscritti, 'iscritto', 'iscritti')) + (Number(c.assistenza_aperte) ? ', <span style="color:var(--warn)">assistenza aperta</span>' : '') + '</div></div>' + ICO_CHEV + '</a>';
+    });
+    h += '</div><div class="note" style="margin-top:6px">Tocca un pacchetto per aprire la sua scheda con dashboard, fatture, assistenza, note e gestione dell\'accesso.</div></div>';
+    var eventi = [], pag = [];
+    schede.forEach(function(d){
+      var c = d.cliente || {};
+      (d.eventi || []).forEach(function(e){ eventi.push({ e: e, c: c }); });
+      (d.pagamenti || []).forEach(function(p){ pag.push({ p: p, c: c }); });
+    });
+    eventi.sort(function(a, b){ return String(b.e.data_iso || '9999').localeCompare(String(a.e.data_iso || '9999')); });
+    pag.sort(function(a, b){ return new Date(b.p.pagato_il) - new Date(a.p.pagato_il); });
+    h += '<div class="sec"><div class="h2">Eventi <small>' + eventi.length + '</small></div><div class="card">';
+    if(!eventi.length) h += '<div class="vuoto">Nessun evento creato.</div>';
+    eventi.forEach(function(x){ h += rigaEventoCliente(x.e, nomePianoTeam(x.c)); });
+    h += '</div></div>';
+    h += '<div class="sec"><div class="h2">Pagamenti <small>' + pag.length + '</small></div><div class="card">';
+    if(!pag.length) h += '<div class="vuoto">Nessun pagamento registrato.</div>';
+    pag.forEach(function(x){
+      var p = x.p, cat = p.categoria === 'prova' ? '<span class="pill p-neu">Prova</span>' : p.categoria === 'omaggio' ? '<span class="pill p-neu">Omaggio</span>' : '';
+      h += '<a class="row" href="#cliente/' + esc(x.c.id) + '"><div class="grow"><div class="t">' + esc(tipoPagamento(p)) + ', ' + esc(nomePianoTeam(x.c)) + '</div><div class="s">' + esc(dataLunga(p.pagato_il)) + (p.codice_sconto ? ', codice ' + esc(p.codice_sconto) : '') + '</div></div>' + cat + '<div class="importo">' + esc(euro(p.importo)) + '</div>' + ICO_CHEV + '</a>';
+    });
+    h += '</div></div>';
+    h += bloccoElimina(g.pacchetti[0], true, g.pacchetti);
+    metti(h + '</div>');
+  }
+  function tipoPagamento(p){
+    return p.tipo === 'rinnovo' ? 'Rinnovo' : p.tipo === 'rimborso' ? 'Rimborso' : p.tipo === 'manuale' ? 'Registrato a mano' : (abbonamento(p.piano) ? 'Primo pagamento' : 'Acquisto');
+  }
+  function rigaEventoCliente(e, prefisso){
+    var sotto = (prefisso ? prefisso + ', ' : '') + (e.bozza ? 'bozza' : ((e.data_iso ? dataBreve(e.data_iso) : 'senza data') + ', ' + numeriEvento(e)));
+    if(!prefisso) sotto = maiuscola(sotto);
+    if(!e.bozza && e.dati_fino_al && e.concluso) sotto += e.dati_fino_al < oggi() ? ', dati cancellati ' + art('il', dataBreve(e.dati_fino_al)) : ', dati fino ' + art('al', dataBreve(e.dati_fino_al));
+    var dentro = '<div class="grow"><div class="t">' + esc(e.nome || 'Evento senza nome') + '</div><div class="s">' + esc(sotto) + '</div></div>' + etichettaEvento(e);
+    return e.bozza ? '<div class="row">' + dentro + '</div>' : '<a class="row" target="_blank" rel="noopener" href="' + esc(landingUrl(e)) + '" title="Apri la pagina pubblica">' + dentro + '</a>';
+  }
+
+  // ---------------- ELIMINA E CESTINO (v3.0) ----------------
+  // tutto = tutti i pacchetti del cliente; altrimenti solo il pacchetto aperto
+  function bloccoElimina(c, tutto, pacchetti){
+    if(ME.ruolo !== 'admin') return '';
+    var motivo = '';
+    (pacchetti || [c]).forEach(function(x){ if(!motivo && x.elimina_blocco) motivo = x.elimina_blocco; });
+    var n = (pacchetti || []).length;
+    var tit = tutto ? 'Elimina cliente' : 'Elimina questo pacchetto';
+    var h = '<div class="sec"><div class="h2">' + tit + '</div><div class="card pad">';
+    if(motivo) return h + '<div class="note">' + esc(motivo) + '</div></div></div>';
+    if(!c.email) return h + '<div class="note">Manca l\'email: questo cliente non si può eliminare da qui.</div></div></div>';
+    h += '<div class="note" style="margin-bottom:12px">' + (tutto && n > 1 ? 'Tutti i ' + n + ' pacchetti vanno' : (tutto ? 'Va' : 'Solo questo pacchetto va')) + ' nel cestino: pagine, dashboard ed email si fermano subito. Per 30 giorni puoi ripristinare tutto, poi si cancella da solo.</div>';
+    h += '<button class="btn rosso pieno" type="button" data-az="del_apri">' + tit + '</button>';
+    h += '<div id="del_box" hidden style="margin-top:14px"><div class="note" style="margin-bottom:10px">Alla cancellazione spariscono eventi, iscritti, richieste, rubrica, fornitori, newsletter, team, note e assistenza' + (tutto ? ', e l\'accesso all\'area personale' : '') + '.</div>';
+    h += '<div class="campo"><label class="lbl" for="del_email">Per confermare riscrivi l\'email: ' + esc(c.email) + '</label><input class="field" id="del_email" type="email" maxlength="254" autocomplete="off" autocapitalize="none" spellcheck="false"></div>';
+    h += '<div class="bottoni"><button class="btn sec2" type="button" data-az="del_annulla">Annulla</button><button class="btn rosso" type="button" data-az="del_conferma" id="del_btn" data-id="' + esc(c.id) + '" data-email="' + esc(c.email) + '" data-tutto="' + (tutto ? '1' : '0') + '">Sposta nel cestino</button></div><div class="msgx" id="del_msg"></div></div>';
+    return h + '</div></div>';
+  }
+  function emailUguale(a, b){ return String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase(); }
+  async function spostaNelCestino(btn){
+    var msg = $('del_msg'), v = $('del_email').value, id = btn.getAttribute('data-id'), tutto = btn.getAttribute('data-tutto') === '1';
+    nascondiMsg(msg);
+    if(!emailUguale(v, btn.getAttribute('data-email'))){ mostraMsg(msg, 'L\'email non corrisponde: riscrivila come la vedi qui sopra.', 'err'); return; }
+    var resta = tutto ? null : gruppoDi(id);
+    btn.disabled = true; btn.textContent = 'Attendi...';
+    try{
+      var res = await chiediAz('cliente_cestino', { order_id: id, tutto: tutto, conferma: v.trim() });
+      SCHEDA = null; SCHEDA_F = null;
+      await aggiornaDati(false);
+      toast('Nel cestino fino ' + art('al', dataBreve(res.esito && res.esito.fino_al)));
+      var altro = resta ? resta.pacchetti.filter(function(c){ return c.id !== id; })[0] : null;
+      vai(altro ? 'persona/' + altro.id : 'clienti');
+    }catch(e){
+      btn.disabled = false; btn.textContent = 'Sposta nel cestino';
+      if(!gestisciErrore(e)) mostraMsg(msg, e.message, 'err');
+    }
+  }
+  function vistaCestino(){
+    var h = '<a class="back" href="#clienti">' + ICO_BACK + 'Clienti</a><div class="stretta">';
+    if(ME.ruolo !== 'admin'){ metti(h + '<div class="sec"><div class="msgx err">Solo un amministratore può aprire il cestino.</div></div></div>'); return; }
+    var gr = gruppiClienti(cestino());
+    h += '<div class="sec" style="padding-top:2px"><h1 class="h1">Cestino</h1><div class="note" style="margin-top:4px">I clienti eliminati restano qui 30 giorni, bloccati e fuori da elenchi, conteggi e newsletter. Poi si cancellano da soli, per sempre.</div></div>';
+    h += '<div class="sec"><div class="card">';
+    if(!gr.length) h += '<div class="vuoto">Il cestino è vuoto.</div>';
+    gr.forEach(function(g, i){
+      var c = g.pacchetti[0];
+      var fine = g.pacchetti.reduce(function(x, p){ return !x || new Date(p.cancellazione_il) < new Date(x) ? p.cancellazione_il : x; }, null);
+      var gg = diffGiorni(oggi(), giornoDi(fine));
+      h += '<div class="an"><div class="row top-al"><div class="grow"><div class="nomepill"><div class="t">' + esc(g.nome) + '</div>' + pillsPacchetti(g.pacchetti) + '</div><div class="s">' + esc(g.email || '') + '</div>';
+      h += '<div class="s chiaro">' + (gg !== null && gg <= 0 ? 'Si cancella stanotte' : 'Si cancella ' + esc(art('il', dataLunga(fine))) + ' (' + (gg === 1 ? 'domani' : 'tra ' + gg + ' giorni') + ')') + '</div>';
+      h += '<div class="s">' + esc(plur(g.eventi, 'evento', 'eventi')) + ', ' + esc(plur(g.iscritti, 'iscritto', 'iscritti')) + '</div></div></div>';
+      h += '<div class="an-az"><button class="btn sec2 piccolo" type="button" data-az="ces_ripristina" data-id="' + esc(c.id) + '">Ripristina</button><button class="btn rosso piccolo" type="button" data-az="ces_apri" data-i="' + i + '">Elimina subito</button></div>';
+      h += '<div id="ces_box' + i + '" hidden style="padding:0 14px 14px"><div class="note" style="margin-bottom:10px">Cancellazione definitiva: non si può annullare e non esiste una copia.</div><div class="campo"><label class="lbl" for="ces_email' + i + '">Per confermare riscrivi l\'email: ' + esc(g.email || '') + '</label><input class="field" id="ces_email' + i + '" type="email" maxlength="254" autocomplete="off" autocapitalize="none" spellcheck="false"></div>';
+      h += '<div class="bottoni"><button class="btn sec2" type="button" data-az="ces_chiudi" data-i="' + i + '">Annulla</button><button class="btn rosso" type="button" data-az="ces_elimina" data-i="' + i + '" data-id="' + esc(c.id) + '" data-email="' + esc(g.email || '') + '">Elimina per sempre</button></div></div><div class="msgx" id="ces_msg' + i + '" style="margin:0 14px 14px"></div></div>';
+    });
+    metti(h + '</div></div></div>');
+  }
+  async function ripristinaCestino(btn){
+    btn.disabled = true; btn.textContent = 'Attendi...';
+    try{
+      await chiediAz('cestino_ripristina', { order_id: btn.getAttribute('data-id'), tutto: true });
+      toast('Cliente ripristinato');
+      await aggiornaDati(true);
+    }catch(e){
+      btn.disabled = false; btn.textContent = 'Ripristina';
+      if(!gestisciErrore(e)) toast(e.message, true);
+    }
+  }
+  async function eliminaCestino(btn){
+    var i = btn.getAttribute('data-i'), msg = $('ces_msg' + i), v = $('ces_email' + i).value;
+    nascondiMsg(msg);
+    if(!emailUguale(v, btn.getAttribute('data-email'))){ mostraMsg(msg, 'L\'email non corrisponde: riscrivila come la vedi qui sopra.', 'err'); return; }
+    btn.disabled = true; btn.textContent = 'Attendi...';
+    try{
+      await chiediAz('cestino_elimina', { order_id: btn.getAttribute('data-id'), tutto: true, conferma: v.trim() });
+      toast('Cliente eliminato per sempre');
+      await aggiornaDati(true);
+    }catch(e){
+      btn.disabled = false; btn.textContent = 'Elimina per sempre';
+      if(!gestisciErrore(e)) mostraMsg(msg, e.message, 'err');
+    }
   }
 
   // ---------------- SCHEDA CLIENTE ----------------
@@ -1085,6 +1324,8 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     var d = SCHEDA || {};
     var c = d.cliente;
     if(!c){ metti('<a class="back" href="#clienti">' + ICO_BACK + 'Clienti</a><div class="sec"><div class="msgx err">Scheda non disponibile.</div></div>'); return; }
+    if(c.eliminato_il){ metti('<a class="back" href="#clienti">' + ICO_BACK + 'Clienti</a><div class="sec"><div class="msgx info">' + esc(nomeCliente(c)) + ' è nel cestino. Per aprire la scheda ripristinalo.</div><a class="btn sec2" style="margin-top:12px" href="#cestino">Apri il cestino</a></div>'); return; }
+    var gruppo = gruppoDi(c.id), nPac = gruppo ? gruppo.pacchetti.length : 1;
     var si = statoInfo(c);
     var accessi = d.accessi || [], eventi = d.eventi || [], pag = d.pagamenti || [], ass = d.assistenza || [], note = d.note || [];
     var sf = SCHEDA_F || {};
@@ -1092,7 +1333,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     var sueF = sf.fatture || [], prepF = sf.da_preparare || [];
     var scartate = sueF.filter(function(f){ return f.stato === 'scartata'; });
     var assAperte = ass.filter(function(r){ return r.stato !== 'risolta'; });
-    var h = '<a class="back" href="#clienti">' + ICO_BACK + 'Clienti</a>';
+    var h = nPac > 1 ? '<a class="back" href="#persona/' + esc(c.id) + '">' + ICO_BACK + 'Tutti i ' + nPac + ' pacchetti di ' + esc(gruppo.nome) + '</a>' : '<a class="back" href="#clienti">' + ICO_BACK + 'Clienti</a>';
     h += '<div class="stretta">';
     h += '<div class="sec" style="padding-top:2px"><h1 class="h1">' + esc(nomeCliente(c)) + '</h1>';
     h += '<div class="s" style="font-size:13px">' + (c.email ? esc(c.email) : '<span style="color:var(--bad)">email mancante</span>') + '</div>';
@@ -1120,7 +1361,10 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     h += '<div><div class="k">Disdetta</div><div class="v">' + esc(disdetta) + '</div></div>';
     h += '<div><div class="k">Venditore</div><div class="v">' + esc(venditoreNome(c.sales_agent)) + '</div></div>';
     h += '<div><div class="k">Area personale</div><div class="v">' + (c.ha_accesso_al_sito ? 'Password impostata' : 'Mai entrato') + '</div></div>';
-    h += '<div><div class="k">Newsletter</div><div class="v">' + (c.newsletter ? 'Consenso dato' : 'Nessun consenso') + '</div></div>';
+    h += '<div><div class="k">Consenso offerte</div><div class="v">' + (c.newsletter ? '<span style="color:var(--ok)">Sì</span>' : 'No') + '</div></div>';
+    var sto = c.storico || {};
+    h += '<div><div class="k">Eventi creati</div><div class="v">' + Number(sto.eventi || 0) + '</div></div>';
+    h += '<div><div class="k">Iscritti raccolti</div><div class="v">' + Number(sto.iscritti || 0) + (Number(sto.presenti) ? ', ' + plur(sto.presenti, 'presente', 'presenti') : '') + '</div></div>';
     h += '</div></div>';
     // azioni
     h += '<div class="bottoni" style="margin-top:10px">';
@@ -1177,15 +1421,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     if(tab === 'eventi'){
       h += '<div class="card">';
       if(!eventi.length) h += '<div class="vuoto">Nessun evento creato.</div>';
-      eventi.forEach(function(e){
-        var sotto = e.bozza ? 'Bozza' : ((e.data_iso ? dataBreve(e.data_iso) : 'Senza data') + ', ' + numeriEvento(e));
-        if(e.dati_fino_al && e.concluso) sotto += ', dati fino ' + art('al', dataBreve(e.dati_fino_al));
-        if(e.bozza){
-          h += '<div class="row"><div class="grow"><div class="t">' + esc(e.nome || 'Evento senza nome') + '</div><div class="s">' + esc(sotto) + '</div></div>' + etichettaEvento(e) + '</div>';
-        }else{
-          h += '<a class="row" target="_blank" rel="noopener" href="' + esc(landingUrl(e)) + '" title="Apri la pagina pubblica"><div class="grow"><div class="t">' + esc(e.nome || 'Evento senza nome') + '</div><div class="s">' + esc(sotto) + '</div></div>' + etichettaEvento(e) + '</a>';
-        }
-      });
+      eventi.forEach(function(e){ h += rigaEventoCliente(e, ''); });
       h += '</div>' + (eventi.some(function(e){ return !e.bozza; }) ? '<div class="note" style="margin-top:6px">Tocca un evento per aprire la sua pagina pubblica.</div>' : '');
     } else if(tab === 'pagamenti'){
       var perPag = {};
@@ -1194,7 +1430,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
       h += '<div class="card">';
       if(!pag.length) h += '<div class="vuoto">Nessun pagamento registrato.</div>';
       pag.forEach(function(p){
-        var tipo = p.tipo === 'rinnovo' ? 'Rinnovo' : p.tipo === 'rimborso' ? 'Rimborso' : p.tipo === 'manuale' ? 'Registrato a mano' : (abbonamento(p.piano) ? 'Primo pagamento' : 'Acquisto');
+        var tipo = tipoPagamento(p);
         var cat = p.categoria === 'prova' ? '<span class="pill p-neu">Prova</span>' : p.categoria === 'omaggio' ? '<span class="pill p-neu">Omaggio</span>' : '';
         var sotto = dataBreve(p.pagato_il) + (p.periodo ? ', ' + p.periodo : '') + (p.codice_sconto ? ', codice ' + p.codice_sconto : '');
         var x = perPag[p.id] || {};
@@ -1269,6 +1505,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
       h += '</div>';
     }
     h += '</div>';
+    h += bloccoElimina(c, nPac === 1, [c]);
     h += '</div>';
     metti(h);
     sincronizzaAttr();
@@ -1291,7 +1528,8 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     var ric = Number(e.n_richieste || 0);
     var testoRic = ric === 1 ? '1 richiesta' : ric + ' richieste';
     if(mod === 'info') return 'solo informazioni, ' + testoRic;
-    var t = (e.n_iscritti || 0) + (e.capienza ? ' iscritti su ' + e.capienza : ' iscritti');
+    var nIsc = Math.max(Number(e.n_iscritti || 0), Number(e.iscritti_salvati || 0));
+    var t = nIsc + (nIsc === 1 ? ' iscritto' : ' iscritti') + (e.capienza ? ' su ' + e.capienza : '');
     if(Number(e.n_attesa || 0)) t += ', ' + e.n_attesa + ' in lista d\'attesa';
     if(mod === 'entrambe') t += ', ' + testoRic;
     return t;
@@ -2395,19 +2633,22 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
       if(x.costo_a_regime !== null && x.costo_a_regime !== undefined && Number(x.costo_a_regime) !== Number(x.costo)) costo += ', a regime ' + soldi(x.costo_a_regime, x.valuta) + perPeriodo(x.periodicita);
     }
     h += '<div class="s">' + esc(costo) + '</div>';
-    if(x.prossima_scadenza){
+    if(x.prossima_scadenza && x.rinnovo_automatico){
+      h += '<div class="s" style="color:var(--ok)">Si rinnova da solo ' + esc(art('il', dataLunga(x.prossima_scadenza))) + (Number(x.giorni) < 0 ? ' (la data si aggiorna stanotte)' : Number(x.giorni) === 0 ? ' (oggi)' : Number(x.giorni) === 1 ? ' (domani)' : ' (tra ' + esc(x.giorni) + ' giorni)') + '</div>';
+    }else if(x.prossima_scadenza){
       var g = Number(x.giorni), col = g <= 7 ? 'var(--bad)' : g <= 30 ? 'var(--warn)' : '';
       h += '<div class="s"' + (col ? ' style="color:' + col + '"' : '') + '>Prossima scadenza: ' + esc(dataLunga(x.prossima_scadenza)) + ' (' + esc(quandoRinnovo(g)) + ')</div>';
     }
     if(x.nota) h += '<div class="note" style="margin-top:6px">' + esc(x.nota) + '</div>';
     h += '</div>';
-    if(x.attivo && x.prossima_scadenza && Number(x.giorni) <= 7) h += '<span class="pill ' + (Number(x.giorni) < 0 ? 'p-bad' : 'p-warn') + '">' + (Number(x.giorni) < 0 ? 'Scaduto' : Number(x.giorni) === 0 ? 'Oggi' : Number(x.giorni) === 1 ? 'Domani' : Number(x.giorni) + ' giorni') + '</span>';
+    if(x.attivo && x.prossima_scadenza && x.rinnovo_automatico) h += '<span class="pill p-ok">Automatico</span>';
+    else if(x.attivo && x.prossima_scadenza && Number(x.giorni) <= 7) h += '<span class="pill ' + (Number(x.giorni) < 0 ? 'p-bad' : 'p-warn') + '">' + (Number(x.giorni) < 0 ? 'Scaduto' : Number(x.giorni) === 0 ? 'Oggi' : Number(x.giorni) === 1 ? 'Domani' : Number(x.giorni) + ' giorni') + '</span>';
     h += '</div><div class="an-az">';
     if(x.link) h += '<a class="btn sec2 piccolo" target="_blank" rel="noopener" href="' + esc(x.link) + '">Apri il pannello</a>';
     if(admin){
       if(x.attivo){
         h += '<a class="btn sec2 piccolo" href="#rinnovo/' + esc(x.id) + '">Modifica</a>';
-        if(x.prossima_scadenza && (x.periodicita === 'mensile' || x.periodicita === 'annuale')) h += '<button class="btn sec2 piccolo" type="button" data-az="rin_rinnovato" data-id="' + esc(x.id) + '">Segna come rinnovato</button>';
+        if(x.prossima_scadenza && !x.rinnovo_automatico && (x.periodicita === 'mensile' || x.periodicita === 'annuale')) h += '<button class="btn sec2 piccolo" type="button" data-az="rin_rinnovato" data-id="' + esc(x.id) + '">Segna come rinnovato</button>';
         h += '<button class="btn sec2 piccolo" type="button" data-az="rin_attivo" data-id="' + esc(x.id) + '" data-val="0">Disattiva</button>';
       }else{
         h += '<button class="btn sec2 piccolo" type="button" data-az="rin_attivo" data-id="' + esc(x.id) + '" data-val="1">Riattiva</button>';
@@ -2421,7 +2662,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     var attivi = tutti.filter(function(x){ return x.attivo; }), spenti = tutti.filter(function(x){ return !x.attivo; });
     var t = rinnTotali(), cambio = rinnCambio();
     var h = '<a class="back" href="#altro">' + ICO_BACK + 'Altro</a><div class="stretta">';
-    h += '<div class="sec" style="padding-top:2px"><h1 class="h1">Rinnovi servizi esterni</h1><div class="note" style="margin-top:4px">I servizi che fanno funzionare EventsFun e quanto costano. Per quelli con una data di scadenza ricevi una notifica prima del pagamento: 30 e 7 giorni prima, solo 7 giorni prima per quelli mensili.</div></div>';
+    h += '<div class="sec" style="padding-top:2px"><h1 class="h1">Rinnovi servizi esterni</h1><div class="note" style="margin-top:4px">I servizi che fanno funzionare EventsFun e quanto costano. Per quelli con una data di scadenza ricevi una notifica prima del pagamento: 30 e 7 giorni prima, solo 7 giorni prima per quelli mensili. Quelli con il rinnovo automatico non mandano avvisi: la data va avanti da sola.</div></div>';
     h += '<div class="sec"><div class="nums">';
     h += '<div class="num"><div class="n">' + esc(soldi(t.oggi / 12, 'EUR')) + '</div><div class="l">Oggi al mese</div><div class="x">' + esc(soldi(t.oggi, 'EUR')) + ' all\'anno</div></div>';
     h += '<div class="num"><div class="n">' + esc(soldi(t.regime / 12, 'EUR')) + '</div><div class="l">A regime al mese</div><div class="x">' + esc(soldi(t.regime, 'EUR')) + ' all\'anno</div></div>';
@@ -2466,11 +2707,13 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
     h += '<div><label class="lbl" for="rin_regime">Costo a regime</label><input class="field" id="rin_regime" type="text" inputmode="decimal" maxlength="10" value="' + esc(num(x.costo_a_regime)) + '" placeholder="uguale a oggi"></div></div>';
     h += '<div class="note" style="margin-bottom:12px">Costo per ogni pagamento (al mese o all\'anno, come scelto sopra). "A regime" è quanto costerà quando servirà il piano a pagamento: lascialo vuoto se resta uguale.</div>';
     h += '<div class="campo"><label class="lbl" for="rin_scad">Prossima scadenza (facoltativa)</label><input class="field" id="rin_scad" type="date" value="' + esc(x.prossima_scadenza || '') + '"><div class="note" style="margin-top:6px">Serve per gli avvisi: 30 e 7 giorni prima, solo 7 giorni prima se si paga ogni mese. Se cambi la data, gli avvisi ripartono. Lasciala vuota per i servizi senza una data.</div></div>';
+    h += '<div class="campo" id="rin_auto_box"' + (x.periodicita === 'mensile' || x.periodicita === 'annuale' ? '' : ' hidden') + '><label class="chk"><input type="checkbox" id="rin_auto"' + (x.rinnovo_automatico ? ' checked' : '') + '>Si rinnova in automatico</label><div class="note">Accesa: nessuna notifica e nessun avviso. Passata la scadenza, la data va avanti da sola di un mese o di un anno. Il gestionale non può sapere se il pagamento è andato a buon fine o se il prezzo è cambiato.</div></div>';
     h += '<div class="campo"><label class="lbl" for="rin_link">Link al pannello (facoltativo)</label><input class="field" id="rin_link" type="url" maxlength="500" autocapitalize="none" value="' + esc(x.link || '') + '" placeholder="https://..."></div>';
     h += '<div class="campo"><label class="lbl" for="rin_nota">Nota (la vedi solo tu)</label><textarea class="field" id="rin_nota" rows="3" maxlength="1000">' + esc(x.nota || '') + '</textarea></div>';
     h += '<button class="btn" type="button" data-az="rin_salva" data-id="' + (nuovo ? '' : esc(x.id)) + '" id="rin_btn">' + (nuovo ? 'Aggiungi il servizio' : 'Salva le modifiche') + '</button><div class="msgx" id="rin_form_msg"></div>';
     h += '</div></div></div>';
     metti(h);
+    $('rin_per').addEventListener('change', function(){ $('rin_auto_box').hidden = !(this.value === 'mensile' || this.value === 'annuale'); });
   }
   function numDaCampo(v){ v = String(v || '').trim().replace(/\s/g, '').replace(',', '.'); return v; }
   async function salvaRinnovo(btn){
@@ -2480,9 +2723,11 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
       servizio: $('rin_serv').value.trim(), descrizione: $('rin_desc').value.trim(),
       valuta: $('rin_val').value, periodicita: $('rin_per').value,
       costo: numDaCampo($('rin_costo').value), costo_a_regime: numDaCampo($('rin_regime').value),
-      prossima_scadenza: $('rin_scad').value, link: $('rin_link').value.trim(), nota: $('rin_nota').value.trim()
+      prossima_scadenza: $('rin_scad').value, link: $('rin_link').value.trim(), nota: $('rin_nota').value.trim(),
+      rinnovo_automatico: $('rin_auto').checked && ($('rin_per').value === 'mensile' || $('rin_per').value === 'annuale')
     };
     if(!d.servizio){ mostraMsg(msg, 'Scrivi il nome del servizio.', 'err'); return; }
+    if(d.rinnovo_automatico && !d.prossima_scadenza){ mostraMsg(msg, 'Per il rinnovo automatico serve la prossima scadenza.', 'err'); return; }
     if(d.costo && !/^\d+(\.\d{1,2})?$/.test(d.costo)){ mostraMsg(msg, 'Controlla il costo di oggi (esempio: 19,98).', 'err'); return; }
     if(d.costo_a_regime && !/^\d+(\.\d{1,2})?$/.test(d.costo_a_regime)){ mostraMsg(msg, 'Controlla il costo a regime (esempio: 25,00).', 'err'); return; }
     if(d.link && !/^https:\/\//i.test(d.link)){ mostraMsg(msg, 'Il link deve iniziare con https://', 'err'); return; }
@@ -2856,7 +3101,7 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
       h += '<label class="nl-check"><input type="checkbox" class="nl-seg" value="' + s.code + '"' + (nlScelti[s.code] ? ' checked' : '') + '><span class="grow">' + s.label + '</span><span class="nl-n" id="nln_' + s.code + '">..</span></label>';
     });
     h += '</div>';
-    h += '<label class="chk" style="margin-top:8px"><input type="checkbox" id="nl_consenso">Ai clienti solo se hanno dato il consenso newsletter</label>';
+    h += '<label class="chk" style="margin-top:8px"><input type="checkbox" id="nl_consenso">Ai clienti solo se hanno dato il consenso newsletter</label><div class="note">Per offerte e proposte tienila accesa: la privacy le permette solo con il consenso. Spenta va bene per le comunicazioni sul servizio.</div>';
     h += '<div class="note">Il consenso riguarda i clienti. I contatti dal sito sono solo quelli che hanno dato il consenso agli aggiornamenti; i venditori sono sempre inclusi.</div>';
     h += '<div class="card" style="margin-top:12px"><div class="row"><div class="grow"><b id="nl_tot">0</b> destinatari selezionati</div></div><div class="nl-lista" id="nl_lista"></div></div></div>';
     h += '<div class="sec"><div class="h2">Messaggio</div><div class="card pad">';
@@ -3653,8 +3898,9 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
 
   // ---------------- comandi ----------------
   document.addEventListener('click', function(ev){
-    var el = ev.target.closest('[data-az],[data-fcli],[data-per],[data-piano],[data-ass],[data-fev],[data-fmsg],[data-st]');
+    var el = ev.target.closest('[data-az],[data-fcli],[data-fstato],[data-per],[data-piano],[data-ass],[data-fev],[data-fmsg],[data-st]');
     if(!el || !$('vista').contains(el)) return;
+    if(el.hasAttribute('data-fstato')){ F.cliStato = el.getAttribute('data-fstato'); listaClienti(rotta().id); return; }
     if(el.hasAttribute('data-fcli')){ F.cli = el.getAttribute('data-fcli'); listaClienti(rotta().id); return; }
     if(el.hasAttribute('data-per')){ F.incPer = el.getAttribute('data-per'); INC = null; vistaIncassi(); return; }
     if(el.hasAttribute('data-piano')){ F.incPiano = el.getAttribute('data-piano'); INC = null; vistaIncassi(); return; }
@@ -3684,6 +3930,13 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
       case 'cli_conferma': confermaAzioneCliente(); break;
       case 'cli_riattiva': riattivaCliente(); break;
       case 'cli_benvenuto': rimandaBenvenuto(); break;
+      case 'del_apri': $('del_box').hidden = false; $('del_email').focus(); break;
+      case 'del_annulla': $('del_box').hidden = true; $('del_email').value = ''; nascondiMsg($('del_msg')); break;
+      case 'del_conferma': spostaNelCestino(el); break;
+      case 'ces_ripristina': ripristinaCestino(el); break;
+      case 'ces_apri': $('ces_box' + el.getAttribute('data-i')).hidden = false; $('ces_email' + el.getAttribute('data-i')).focus(); break;
+      case 'ces_chiudi': $('ces_box' + el.getAttribute('data-i')).hidden = true; nascondiMsg($('ces_msg' + el.getAttribute('data-i'))); break;
+      case 'ces_elimina': eliminaCestino(el); break;
       case 'om_piano': sceltaPianoOmaggio(el); break;
       case 'om_crea': creaOmaggio(); break;
       case 'om_team': FORM_OM.team = el.checked; break;
