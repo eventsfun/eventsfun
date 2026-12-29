@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- EventsFun | Pagina per agenzie e organizzatori professionisti | v1.2 11/12/2026: scritte della prima schermata piu' leggibili (sottotitolo e riga sotto i pulsanti piu' chiari e con ombra netta, titolo con ombra piu' corta per bordi nitidi; sul telefono velo piu' scuro dietro testo e pulsanti). v1.1 11/12/2026: foto di apertura piu' visibile (velo piu' leggero, zona scura solo dietro il testo, inquadratura spostata in basso per mostrare il banco con il tablet) e titolo piu' compatto (due righe su computer). v1.0 11/12/2026: prima versione. Testi approvati da Gio l'11/12/2026 (documento "Pagina per le agenzie: struttura e testi"). Foto di apertura creata con Figma AI (agenzie-bg.webp e agenzie-bg-mobile.webp). Misurata da misura.js v2 come pagina "agenzie" (agenzie_vista, clic_demo, clic_acquisto); i link della home arrivano con ?via=home. -->
+<!-- EventsFun | Pagina per agenzie e organizzatori professionisti | v1.3 20/12/2026: Agenzia Team e accesso del cliente: due schede tra le funzioni (Accesso per i tuoi clienti, Lavora in squadra), frase ed etichetta nel valore per i clienti, tre video nuovi (Accesso del cliente, Il tuo team, Lavorare come collaboratore: cinque in tutto, l'ultimo al centro sul computer), sezione "I piani Agenzia" con la scheda Agenzia Team accanto alla scheda Agenzia (stesso interruttore mensile/annuale per prezzi e link di tutte e due), riga "Hai gia' l'Agenzia? Passa a Team", due domande frequenti. v1.2 11/12/2026: scritte della prima schermata piu' leggibili (sottotitolo e riga sotto i pulsanti piu' chiari e con ombra netta, titolo con ombra piu' corta per bordi nitidi; sul telefono velo piu' scuro dietro testo e pulsanti). v1.1 11/12/2026: foto di apertura piu' visibile (velo piu' leggero, zona scura solo dietro il testo, inquadratura spostata in basso per mostrare il banco con il tablet) e titolo piu' compatto (due righe su computer). v1.0 11/12/2026: prima versione. Testi approvati da Gio l'11/12/2026 (documento "Pagina per le agenzie: struttura e testi"). Foto di apertura creata con Figma AI (agenzie-bg.webp e agenzie-bg-mobile.webp). Misurata da misura.js v2 come pagina "agenzie" (agenzie_vista, clic_demo, clic_acquisto); i link della home arrivano con ?via=home. -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
@@ -164,6 +164,9 @@ body.vtut-lock{overflow:hidden}
 .plan-feat::before{content:'✓';color:var(--gold);font-weight:700;font-size:12px;flex-shrink:0;margin-top:1px}
 .plan-btn{display:block;text-align:center;padding:14px;border-radius:9px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#0A0A0A;font-size:14px;font-weight:700;text-decoration:none;transition:opacity .2s}
 .plan-btn:hover{opacity:.87}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,460px));gap:30px;justify-content:center;align-items:start}
+.plans .plan{margin:0;max-width:none}
+.vtut-grid > .vtut-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 11px)}
 .plan-under{text-align:center;margin-top:22px;font-size:14px;color:var(--text-muted);line-height:1.6}
 .plan-under a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,169,110,0.4)}
 
@@ -201,6 +204,8 @@ footer{padding:44px 40px;border-top:1px solid var(--border);position:relative;z-
   .feat-grid{grid-template-columns:1fr 1fr}
   .feat-grid > .feat:last-child:nth-child(3n+2){grid-column:auto}
   .vtut-grid{grid-template-columns:1fr;max-width:460px}
+  .vtut-grid > .vtut-card:last-child:nth-child(odd){width:auto;justify-self:stretch}
+  .plans{grid-template-columns:minmax(0,460px);gap:40px}
 }
 @media(max-width:768px){
   nav{padding:0 16px}
@@ -334,6 +339,16 @@ footer{padding:44px 40px;border-top:1px solid var(--border);position:relative;z-
         <h3>Check-in e liste</h3>
         <p>Check-in con il QR dal telefono, lista presenze in PDF pronta da stampare, export CSV con tutti i campi.</p>
       </div>
+      <div class="feat">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></div>
+        <h3>Accesso per i tuoi clienti</h3>
+        <p>Il tuo cliente segue il suo evento in sola lettura: iscrizioni, posti e presenze sempre aggiornati. Nomi e contatti li vede solo se li mostri tu.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2a4.6 4.6 0 0 1 6 4.3"/></svg></div>
+        <h3>Lavora in squadra</h3>
+        <p>Con Agenzia Team hai fino a 5 collaboratori, ognuno con il suo accesso: scegli tu i permessi e quali eventi affidare.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -343,10 +358,11 @@ footer{padding:44px 40px;border-top:1px solid var(--border);position:relative;z-
   <div class="valore">
     <div class="section-label">Per i tuoi clienti</div>
     <h2 class="section-title">Un valore in più da offrire ai tuoi clienti</h2>
-    <p>Ogni evento ha la sua pagina con modulo di iscrizione, QR code da mettere in locandina e sponsor con logo e link. Gli iscritti ricevono conferma e promemoria in automatico. Le email agli iscritti partono con il tuo nome e senza il logo EventsFun, e chi risponde scrive a te. E i dati restano tuoi: nessun marketplace, nessun intermediario.</p>
+    <p>Ogni evento ha la sua pagina con modulo di iscrizione, QR code da mettere in locandina e sponsor con logo e link. Gli iscritti ricevono conferma e promemoria in automatico. Le email agli iscritti partono con il tuo nome e senza il logo EventsFun, e chi risponde scrive a te. E i dati restano tuoi: nessun marketplace, nessun intermediario. Con l'accesso del cliente, chi ti ha commissionato l'evento segue iscrizioni e presenze in tempo reale, senza doverti chiedere i numeri.</p>
     <div class="valore-tags">
       <span>Pagina e QR per ogni evento</span>
       <span>Conferme e promemoria automatici</span>
+      <span>I clienti seguono il loro evento</span>
       <span>I contatti restano tuoi</span>
     </div>
   </div>
@@ -358,7 +374,7 @@ footer{padding:44px 40px;border-top:1px solid var(--border);position:relative;z-
     <div class="sec-head">
       <div class="section-label">Video tutorial</div>
       <h2 class="section-title">Guarda come funziona</h2>
-      <p class="section-sub">Due video brevi, girati sul programma vero. Sul telefono li vedi in verticale, sul computer in orizzontale.</p>
+      <p class="section-sub">Cinque video brevi, girati sul programma vero. Sul telefono li vedi in verticale, sul computer in orizzontale.</p>
     </div>
     <div class="vtut-grid">
       <button type="button" class="vtut-card" data-vtut="rubrica" data-tit="Rubrica" aria-label="Guarda il video: Rubrica, 1:43">
@@ -368,6 +384,18 @@ footer{padding:44px 40px;border-top:1px solid var(--border);position:relative;z-
       <button type="button" class="vtut-card" data-vtut="fornitori-costi" data-tit="Fornitori e costi" aria-label="Guarda il video: Fornitori e costi, 1:45">
         <span class="vtut-thumb"><img src="video/fornitori-costi-orizzontale.jpg" alt="" loading="lazy" width="960" height="540"><span class="vtut-play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="#F5F0E8"/></svg></span></span>
         <span class="vtut-body"><span class="vtut-title">Fornitori e costi</span><span class="vtut-dur">Video &middot; 1:45</span><span class="vtut-desc">Stato, costo preventivo ed effettivo di ogni fornitore, con i totali dell'evento.</span></span>
+      </button>
+      <button type="button" class="vtut-card" data-vtut="accesso-cliente" data-tit="Accesso del cliente" aria-label="Guarda il video: Accesso del cliente, 1:59">
+        <span class="vtut-thumb"><img src="video/accesso-cliente-orizzontale.jpg" alt="" loading="lazy" width="960" height="540"><span class="vtut-play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="#F5F0E8"/></svg></span></span>
+        <span class="vtut-body"><span class="vtut-title">Accesso del cliente</span><span class="vtut-dur">Video &middot; 1:59</span><span class="vtut-desc">Dai al tuo cliente un accesso per seguire il suo evento, solo con i numeri o anche con i nomi.</span></span>
+      </button>
+      <button type="button" class="vtut-card" data-vtut="il-tuo-team" data-tit="Il tuo team" aria-label="Guarda il video: Il tuo team, 1:55">
+        <span class="vtut-thumb"><img src="video/il-tuo-team-orizzontale.jpg" alt="" loading="lazy" width="960" height="540"><span class="vtut-play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="#F5F0E8"/></svg></span></span>
+        <span class="vtut-body"><span class="vtut-title">Il tuo team</span><span class="vtut-dur">Video &middot; 1:55</span><span class="vtut-desc">Agenzia Team: aggiungi i collaboratori, scegli i permessi e affida gli eventi.</span></span>
+      </button>
+      <button type="button" class="vtut-card" data-vtut="lavorare-come-collaboratore" data-tit="Lavorare come collaboratore" aria-label="Guarda il video: Lavorare come collaboratore, 1:46">
+        <span class="vtut-thumb"><img src="video/lavorare-come-collaboratore-orizzontale.jpg" alt="" loading="lazy" width="960" height="540"><span class="vtut-play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="#F5F0E8"/></svg></span></span>
+        <span class="vtut-body"><span class="vtut-title">Lavorare come collaboratore</span><span class="vtut-dur">Video &middot; 1:46</span><span class="vtut-desc">Agenzia Team: cosa vede e cosa fa chi lavora come collaboratore.</span></span>
       </button>
     </div>
   </div>
@@ -400,8 +428,8 @@ footer{padding:44px 40px;border-top:1px solid var(--border);position:relative;z-
   <div class="sec-inner">
     <div class="sec-head" style="margin-bottom:36px">
       <div class="section-label">Prezzo</div>
-      <h2 class="section-title">Il piano Agenzia</h2>
-      <p class="section-sub">Eventi e iscritti illimitati, tutto incluso.</p>
+      <h2 class="section-title">I piani Agenzia</h2>
+      <p class="section-sub">Eventi e iscritti illimitati, tutto incluso. Con Agenzia Team lavorate in più persone.</p>
     </div>
 
     <div class="toggle-row">
@@ -410,6 +438,7 @@ footer{padding:44px 40px;border-top:1px solid var(--border);position:relative;z-
       <button type="button" class="toggle-lbl" id="lblAnnuale" data-periodo="annuale">Annuale <span class="badge-verde">2 MESI GRATIS</span></button>
     </div>
 
+    <div class="plans">
     <div class="plan">
       <div class="plan-badge">Per agenzie</div>
       <div class="plan-name">Agenzia</div>
@@ -442,12 +471,33 @@ footer{padding:44px 40px;border-top:1px solid var(--border);position:relative;z-
         <div class="plan-feat">Rubrica contatti e fornitori</div>
         <div class="plan-feat">Fornitori e costi per evento (preventivo, effettivo, stato)</div>
         <div class="plan-feat">Cliente associato a ogni evento</div>
+        <div class="plan-feat">Accesso in sola lettura per i tuoi clienti</div>
         <div class="plan-feat">Guida interattiva alla creazione del primo evento</div>
         <div class="plan-feat">Supporto prioritario</div>
       </div>
       <a id="agenziaBtn" href="https://buy.stripe.com/3cIaEPbsye7ug2I7qk14402" target="_blank" rel="noopener" class="plan-btn">Abbonati →</a>
     </div>
-    <p class="plan-under">Organizzi un solo evento? <a href="index.html#prezzi">Confronta tutti i piani</a></p>
+    <div class="plan">
+      <div class="plan-badge">Per i team</div>
+      <div class="plan-name">Agenzia Team</div>
+      <div class="plan-price"><span id="teamPrice" style="font-size:inherit;color:inherit;letter-spacing:inherit;font-weight:inherit">€99</span><span id="teamPeriod"> / mese</span></div>
+      <div class="plan-annual" id="teamAnnualNote">€990 / anno, risparmi 2 mesi rispetto al mensile</div>
+      <div class="plan-conv" id="teamConvenienza">Per tutto il team, 30 € al mese in più dell'Agenzia.</div>
+      <div class="plan-desc">Per chi lavora in più persone. Tutto il piano Agenzia, con fino a 5 collaboratori.</div>
+      <div class="plan-feats">
+        <div class="plan-feat">Tutto il piano Agenzia</div>
+        <div class="plan-feat">Fino a 5 collaboratori</div>
+        <div class="plan-feat">Ognuno con la sua email e la sua password</div>
+        <div class="plan-feat">Permessi scelti da te per ognuno</div>
+        <div class="plan-feat">Ogni collaboratore vede solo gli eventi che gli affidi</div>
+        <div class="plan-feat">Preventivi e costi visibili solo a te</div>
+        <div class="plan-feat">Accesso in sola lettura per i tuoi clienti</div>
+        <div class="plan-feat">Supporto prioritario</div>
+      </div>
+      <a id="teamBtn" href="https://buy.stripe.com/7sY9ALeEK0gE6s86mg14408" target="_blank" rel="noopener" class="plan-btn">Abbonati →</a>
+    </div>
+    </div>
+    <p class="plan-under">Hai già l'Agenzia? <a href="area-personale.html">Passa a Team dalla tua area personale</a>: paghi solo la differenza.<br>Organizzi un solo evento? <a href="index.html#prezzi">Confronta tutti i piani</a></p>
   </div>
 </section>
 
@@ -474,6 +524,14 @@ footer{padding:44px 40px;border-top:1px solid var(--border);position:relative;z-
       <div class="faq-item">
         <button type="button" class="faq-q" aria-expanded="false"><span>Dove sono i dati?</span><span class="faq-icon">+</span></button>
         <div class="faq-a">Su server in Europa. I dati dei tuoi iscritti restano solo tuoi.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span>Possiamo lavorare in più persone?</span><span class="faq-icon">+</span></button>
+        <div class="faq-a">Sì, con Agenzia Team: fino a 5 collaboratori, ognuno con il suo accesso e i permessi che scegli tu. Preventivi e costi restano visibili solo a te.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span>I miei clienti possono seguire il loro evento?</span><span class="faq-icon">+</span></button>
+        <div class="faq-a">Sì: gli dai un accesso in sola lettura per vedere iscrizioni, posti e presenze. Nomi e contatti li vede solo se decidi tu.</div>
       </div>
     </div>
   </div>
@@ -557,6 +615,7 @@ footer{padding:44px 40px;border-top:1px solid var(--border);position:relative;z-
   var nota = document.getElementById('proAnnualNote');
   var conv = document.getElementById('proConvenienza');
   var btn = document.getElementById('agenziaBtn');
+  var tPrezzo = document.getElementById('teamPrice'), tPeriodo = document.getElementById('teamPeriod'), tNota = document.getElementById('teamAnnualNote'), tConv = document.getElementById('teamConvenienza'), tBtn = document.getElementById('teamBtn');
   function imposta(a){
     annuale = a;
     tg.classList.toggle('on', a);
@@ -568,6 +627,13 @@ footer{padding:44px 40px;border-top:1px solid var(--border);position:relative;z-
     nota.style.display = a ? 'block' : 'none';
     conv.textContent = a ? 'Pagamento annuale anticipato. Disdici prima del rinnovo: rimane attivo fino alla scadenza.' : 'Costa meno di un solo Evento Pro.';
     btn.href = a ? 'https://buy.stripe.com/aFa6ozgMSfby8Agh0U14403' : 'https://buy.stripe.com/3cIaEPbsye7ug2I7qk14402';
+    if (tPrezzo) {
+      tPrezzo.textContent = a ? '€990' : '€99';
+      tPeriodo.textContent = a ? ' / anno' : ' / mese';
+      tNota.style.display = a ? 'block' : 'none';
+      tConv.textContent = a ? 'Pagamento annuale anticipato. Disdici prima del rinnovo: rimane attivo fino alla scadenza.' : 'Per tutto il team, 30 € al mese in più dell\'Agenzia.';
+      tBtn.href = a ? 'https://buy.stripe.com/9B6eV57ci0gEcQw7qk14409' : 'https://buy.stripe.com/7sY9ALeEK0gE6s86mg14408';
+    }
   }
   tg.addEventListener('click', function(){ imposta(!annuale); });
   lm.addEventListener('click', function(){ imposta(false); });
@@ -607,7 +673,7 @@ footer{padding:44px 40px;border-top:1px solid var(--border);position:relative;z-
 })();
 </script>
 
-<div style="position:fixed;bottom:6px;right:8px;font-size:9px;color:rgba(255,255,255,0.18);font-family:monospace;z-index:9999;pointer-events:none">v1.2</div>
+<div style="position:fixed;bottom:6px;right:8px;font-size:9px;color:rgba(255,255,255,0.18);font-family:monospace;z-index:9999;pointer-events:none">v1.3</div>
 <script src="/misura.js" defer></script>
 </body>
 </html>

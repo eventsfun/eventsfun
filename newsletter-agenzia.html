@@ -1,8 +1,39 @@
 <!DOCTYPE html>
+<!-- EventsFun | Newsletter Agenzia | v2.9 24/12/2026: Agenzia Team, il collaboratore con il permesso newsletter scrive ai suoi eventi. Pagina definitiva dalla copia di prova team v1.4: link alle pagine vere, chiavi ef_membro ed ef_modo, tolto il noindex. Storia della copia di prova: team v1.4 17/12/2026 (v1.4: anche per il capogruppo, con ?token=, Dashboard e logo riportano alla dashboard di prova) | team v1.3 17/12/2026 (v1.3: come la v2.8 vera, link di cancellazione in fondo alla newsletter). team v1.0 16/12/2026: copia di newsletter-agenzia v2.8 con la modalita' collaboratore: aperta dalla dashboard di prova da un collaboratore con il permesso newsletter, mostra solo i suoi eventi; invio e allegati passano dalla funzione team-membro (che controlla permesso ed eventi e chiama send-newsletter e materiale-signed-upload con il codice del capogruppo, che non arriva mai alla pagina); newsletter programmate con le regole del collaboratore; nello storico solo le sue newsletter (membro_newsletter_storico). Con ?token= funziona come la pagina vera. Area personale verso la copia di prova. -->
 <!-- EventsFun | Newsletter Agenzia | v2.8 17/12/2026: in fondo alla newsletter, al posto di "rispondi con oggetto Cancellami", il link "Non voglio piu' ricevere queste email" ({{EF_DISISCRIZIONE}}, che send-newsletter v11 sostituisce con il link personale di ogni destinatario; nelle anteprime diventa #). Nella scheda Gestione una riga su chi si cancella con il link. v2.7 17/12/2026: nella scheda Gestione la nota dice come rimettere chi e' stato tolto per errore (dalla dashboard, Modifica sull'iscritto, spuntando di nuovo il consenso) e di farlo solo se la persona non ha chiesto di essere cancellata. Non nomina strumenti tecnici. Nient'altro cambiato. v2.5 05/11/2026: menu a tendina con la freccina, uguali su tutti i dispositivi (Safari compreso); nella scelta degli eventi "data - N iscritti newsletter" senza doppio trattino. v2.4 31/10/2026: titolo della pagina senza doppio trattino. v2.3 31/10/2026: schermata "Account sospeso" per gli account messi in pausa o bloccati dal gestionale. v2.2 B27: invio immediato protetto (codice di accesso + eventi, destinatari calcolati dal server, limite 24 ore, storico scritto dal server) -->
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
+<script>
+/* Team (prova) -- collaboratore? Se nell'indirizzo c'e' ?token= e' il capogruppo, come sempre.
+   Altrimenti, se su questo dispositivo l'ultima modalita' usata e' "collaboratore", si usa il suo codice personale. */
+(function () {
+  try {
+    var p = new URLSearchParams(window.location.search);
+    if (p.get('token')) return;
+    if (localStorage.getItem('ef_modo') === 'membro') window.EF_MEMBRO = localStorage.getItem('ef_membro') || null;
+  } catch (e) {}
+})();
+function efMembroMessaggio(icona, titolo, testo) {
+  document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:#0A0A0A;font-family:DM Sans,Arial,sans-serif">'
+    + '<div style="max-width:440px;width:100%;background:#111;border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:32px 26px;text-align:center">'
+    + '<div style="font-size:34px">' + icona + '</div><h2 style="font-size:20px;color:#F5F0E8;margin:10px 0">' + titolo + '</h2>'
+    + '<p style="font-size:14px;line-height:1.6;color:rgba(240,237,232,0.75);margin:0 0 18px">' + testo + '</p>'
+    + '<a href="agenzia-dashboard.html" style="display:inline-block;padding:12px 22px;border-radius:10px;background:#C9A96E;color:#0A0A0A;font-weight:700;font-size:14px;text-decoration:none">Torna alla dashboard</a></div></div>';
+}
+async function efMembroRpc(nome, args, token) {
+  var r = await fetch('https://vousendridklswygvqpl.supabase.co/rest/v1/rpc/' + nome, {
+    method: 'POST',
+    headers: { 'apikey': 'sb_publishable_E1TzusZXAVuEY5aFqqsv6g_ilytdBP1', 'Authorization': 'Bearer sb_publishable_E1TzusZXAVuEY5aFqqsv6g_ilytdBP1', 'Content-Type': 'application/json', 'x-ef-token': token },
+    body: JSON.stringify(args || {})
+  });
+  var t = await r.text(); var j = null;
+  try { j = t ? JSON.parse(t) : null; } catch (e) { j = null; }
+  if (!r.ok) throw new Error((j && j.message) ? j.message : 'Operazione non riuscita');
+  return j;
+}
+</script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Newsletter | EventsFun</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -991,6 +1022,8 @@ select:not([multiple]):not([size])::-ms-expand{display:none}
   document.addEventListener('DOMContentLoaded', async () => {
     const params = new URLSearchParams(window.location.search);
     currentToken = params.get('token');
+    /* Team (prova): collaboratore */
+    if (!currentToken && window.EF_MEMBRO) { await membroAvvioNewsletter(); return; }
 
     if (!currentToken) {
       showAuthError('Token mancante. Accedi dalla tua area personale.');
@@ -2181,6 +2214,65 @@ ${mittente ? '<div>' + escHtml(mittente) + '</div>' : ''}
     ed.addEventListener('blur', function () { if (!ed.textContent.trim()) ed.classList.add('empty'); });
     ed.classList.add('empty');
   });
+</script>
+
+<script>
+/* ============================================================
+   TEAM (prova) -- MODALITA' COLLABORATORE DELLA NEWSLETTER
+   ============================================================ */
+async function membroAvvioNewsletter() {
+  currentToken = window.EF_MEMBRO;
+  let io = null;
+  try { io = await efMembroRpc('membro_io', {}, currentToken); } catch (e) { io = null; }
+  if (!io || io.ruolo !== 'operativo') {
+    efMembroMessaggio('&#128274;', 'Accesso non disponibile', 'Il tuo accesso al team non &egrave; attivo in questo momento. Se pensi sia un errore, chiedi al titolare dell&#39;agenzia.');
+    return;
+  }
+  if (!io.permessi || !io.permessi.newsletter) {
+    efMembroMessaggio('&#9993;&#65039;', 'Newsletter non attiva', 'Il titolare non ti ha dato il permesso di inviare newsletter. Se ti serve, chiediglielo: lo attiva dalla sua sezione Team.');
+    return;
+  }
+  const membroTok = currentToken;
+  const oFetch = window.fetch;
+  const risposta = (obj, status) => Promise.resolve(new Response(JSON.stringify(obj), { status: status || 200, headers: { 'Content-Type': 'application/json' } }));
+  const versoTeam = (corpo) => oFetch(SUPA_URL + '/functions/v1/team-membro', {
+    method: 'POST',
+    headers: { 'apikey': SUPA_ANON, 'Authorization': 'Bearer ' + SUPA_ANON, 'Content-Type': 'application/json', 'x-ef-token': membroTok },
+    body: JSON.stringify(corpo)
+  });
+  window.fetch = function (u, o) {
+    const url = String(u && u.url ? u.url : u);
+    const metodo = String((o && o.method) || 'GET').toUpperCase();
+    let b = {};
+    try { b = (o && typeof o.body === 'string') ? JSON.parse(o.body) : {}; } catch (e) { b = {}; }
+    /* eventi: solo quelli affidati al collaboratore */
+    if (url.indexOf('/rest/v1/events?') >= 0 && metodo === 'GET') {
+      return efMembroRpc('membro_eventi', {}, membroTok).then(function (evs) {
+        return risposta((evs || []).slice().sort(function (a, c) { return String(c.created_at || '').localeCompare(String(a.created_at || '')); }));
+      });
+    }
+    /* storico: solo le sue newsletter */
+    if (url.indexOf('/rest/v1/newsletter_logs') >= 0) {
+      if (metodo === 'GET') return efMembroRpc('membro_newsletter_storico', {}, membroTok).then(function (l) { return risposta(l || []); });
+      return risposta({}, 201); /* lo storico lo scrive il server */
+    }
+    /* invio e allegati: la funzione del team controlla e chiama quelle vere */
+    if (url.indexOf('/functions/v1/send-newsletter') >= 0) {
+      const c = Object.assign({}, b, { azione: 'newsletter' }); delete c.token;
+      return versoTeam(c);
+    }
+    if (url.indexOf('/functions/v1/materiale-signed-upload') >= 0) {
+      return versoTeam({ azione: 'materiale_upload', event_id: b.event_id, filename: b.filename });
+    }
+    return oFetch.apply(this, arguments);
+  };
+  ['nav-dashboard', 'nav-dashboard-mob', 'navbarLogo'].forEach(function (id) {
+    const el = document.getElementById(id); if (el) el.href = 'agenzia-dashboard.html';
+  });
+  document.getElementById('auth-screen').style.display = 'none';
+  document.getElementById('main-app').style.display = 'block';
+  await caricaDati();
+}
 </script>
 </body>
 </html>

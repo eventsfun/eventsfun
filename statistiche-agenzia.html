@@ -1,8 +1,39 @@
 <!DOCTYPE html>
+<!-- EventsFun | Statistiche Agenzia | v1.8 24/12/2026: Agenzia Team, il collaboratore vede le statistiche dei suoi eventi. Pagina definitiva dalla copia di prova team v1.1: link alle pagine vere, chiavi ef_membro ed ef_modo, tolto il noindex. Storia della copia di prova: team v1.1 17/12/2026 (v1.1: anche per il capogruppo, con ?token=, Dashboard e logo riportano alla dashboard di prova e Newsletter apre la copia di prova) | team v1.0 16/12/2026: copia di statistiche-agenzia v1.7 con la modalita' collaboratore: aperta dalla dashboard di prova da un collaboratore (nessun ?token, ultima modalita' usata sul dispositivo = collaboratore) mostra solo i suoi eventi (membro_eventi) e salva le schede con membro_evento_modifica. Con ?token= funziona come la pagina vera. Area personale verso la copia di prova. -->
 <!-- EventsFun | Statistiche Agenzia | v1.7 05/11/2026: menu degli eventi disegnato dalla pagina (Safari lo mostrava bianco e illeggibile sul fondo scuro). v1.6 03/11/2026: nel menu degli eventi "Seleziona un evento" e "Nome - data" (prima con doppio trattino) e "(senza data)" per gli eventi senza data. v1.5 31/10/2026: titolo della pagina senza doppio trattino. v1.4 31/10/2026: schermata "Account sospeso" per gli account messi in pausa o bloccati dal gestionale. v1.3 28/10/2026: negli eventi impostati su "Ritirato" compare la card "Ritirati" e le parole cambiano da presenti/assenti a ritirati/da ritirare. v1.2 28/10/2026: card come nella dashboard (stessa lista salvata sull'evento, fino a 12), anche i totali dei campi Numero e le opzioni dei campi aggiuntivi. v1.1 abbonamento scaduto: rimando alla dashboard Agenzia (schermata dedicata) -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
+<script>
+/* Team (prova) -- collaboratore? Se nell'indirizzo c'e' ?token= e' il capogruppo, come sempre.
+   Altrimenti, se su questo dispositivo l'ultima modalita' usata e' "collaboratore", si usa il suo codice personale. */
+(function () {
+  try {
+    var p = new URLSearchParams(window.location.search);
+    if (p.get('token')) return;
+    if (localStorage.getItem('ef_modo') === 'membro') window.EF_MEMBRO = localStorage.getItem('ef_membro') || null;
+  } catch (e) {}
+})();
+function efMembroMessaggio(icona, titolo, testo) {
+  document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:#0A0A0A;font-family:DM Sans,Arial,sans-serif">'
+    + '<div style="max-width:440px;width:100%;background:#111;border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:32px 26px;text-align:center">'
+    + '<div style="font-size:34px">' + icona + '</div><h2 style="font-size:20px;color:#F5F0E8;margin:10px 0">' + titolo + '</h2>'
+    + '<p style="font-size:14px;line-height:1.6;color:rgba(240,237,232,0.75);margin:0 0 18px">' + testo + '</p>'
+    + '<a href="agenzia-dashboard.html" style="display:inline-block;padding:12px 22px;border-radius:10px;background:#C9A96E;color:#0A0A0A;font-weight:700;font-size:14px;text-decoration:none">Torna alla dashboard</a></div></div>';
+}
+async function efMembroRpc(nome, args, token) {
+  var r = await fetch('https://vousendridklswygvqpl.supabase.co/rest/v1/rpc/' + nome, {
+    method: 'POST',
+    headers: { 'apikey': 'sb_publishable_E1TzusZXAVuEY5aFqqsv6g_ilytdBP1', 'Authorization': 'Bearer sb_publishable_E1TzusZXAVuEY5aFqqsv6g_ilytdBP1', 'Content-Type': 'application/json', 'x-ef-token': token },
+    body: JSON.stringify(args || {})
+  });
+  var t = await r.text(); var j = null;
+  try { j = t ? JSON.parse(t) : null; } catch (e) { j = null; }
+  if (!r.ok) throw new Error((j && j.message) ? j.message : 'Operazione non riuscita');
+  return j;
+}
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Statistiche | EventsFun</title>
@@ -331,6 +362,8 @@ function escAttr(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'
 var DASH_PER_PIANO = { base: 'base-dashboard.html', pro: 'pro-dashboard.html', agenzia: 'agenzia-dashboard.html', info: 'info-dashboard.html' };
 
 async function init() {
+  /* Team (prova): collaboratore */
+  if (!TOKEN && window.EF_MEMBRO) { await membroInitStat(); return; }
   if (!TOKEN) { document.body.innerHTML = '<div style="text-align:center;padding:80px 20px;color:rgba(245,240,232,0.4)"><p style="font-size:18px">Token mancante</p></div>'; return; }
 
   /* Controllo token e piano: le statistiche sono solo per il piano Agenzia */
@@ -803,6 +836,46 @@ window.addEventListener('resize', function() {
 /* ============================================================
    START
    ============================================================ */
+
+/* ============================================================
+   TEAM (prova) -- MODALITA' COLLABORATORE
+   ============================================================ */
+async function membroInitStat() {
+  TOKEN = window.EF_MEMBRO;
+  var io = null;
+  try { io = await efMembroRpc('membro_io', {}, TOKEN); } catch (e) { io = null; }
+  if (!io || io.ruolo !== 'operativo') {
+    efMembroMessaggio('&#128274;', 'Accesso non disponibile', 'Il tuo accesso al team non &egrave; attivo in questo momento. Se pensi sia un errore, chiedi al titolare dell&#39;agenzia.');
+    return;
+  }
+  /* Le schede delle statistiche si salvano sull'evento con la funzione del team */
+  var oPatch = sbPatch;
+  sbPatch = async function (t, id, d) {
+    if (t === 'events') return await efMembroRpc('membro_evento_modifica', { p_id: id, p_dati: d }, TOKEN);
+    return oPatch(t, id, d);
+  };
+  document.getElementById('navDashLink').href = 'agenzia-dashboard.html';
+  var navbarLogo = document.getElementById('navbarLogo');
+  if (navbarLogo) navbarLogo.href = 'agenzia-dashboard.html';
+  var nl = document.getElementById('navNlLink');
+  if (nl) {
+    if (io.permessi && io.permessi.newsletter) nl.href = 'newsletter-agenzia.html';
+    else nl.style.display = 'none';
+  }
+  try {
+    var evs = await efMembroRpc('membro_eventi', {}, TOKEN);
+    allEvents = (evs || []).filter(function (e) { return !e.bozza; });
+    allEvents.sort(function (a, b) { return (b.data_iso || '').localeCompare(a.data_iso || ''); });
+    populateSelect();
+    if (allEvents.length === 1) {
+      document.getElementById('evSelect').value = allEvents[0].id;
+      selectEvent();
+    }
+  } catch (e) {
+    console.error(e);
+  }
+}
+
 init();
 </script>
 </body>

@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- EventsFun | Area Personale | v5.1 24/12/2026: Agenzia Team e accesso del cliente. Pagina definitiva dalla copia di prova team v1.6: schede "Team di ..." e "I tuoi eventi con ..." per collaboratori e clienti, "Pacchetto Agenzia Team", riquadro "Passa a Team", link alla dashboard e alla pagina del cliente vere. Storia della copia di prova: team v1.6 19/12/2026 (v1.6: sulla scheda di un abbonamento Agenzia attivo pagato con Stripe e senza Team, il riquadro "Passa ad Agenzia Team" con il pulsante Passa a Team verso il portale dei pagamenti e Come funziona verso guida.html#passa-team; gli acquisti con Team si chiamano "Pacchetto Agenzia Team" con l'etichetta AGENZIA TEAM; gli acquisti si leggono anche con team e subscription_id). team v1.5 17/12/2026 (v1.5: nel campo Nuova password del Mio account il suggerimento dice "Minimo 8 caratteri" (prima 6), come il controllo che gia' chiede almeno 8). team v1.4 17/12/2026 (v1.4: la scheda del cliente si chiama "I tuoi eventi con ..." e non nomina il team, perche' il cliente puo' avere l'accesso anche da un'agenzia senza il pacchetto Team; se l'accesso del cliente si e' chiuso (30 giorni dopo l'evento) la scheda dice "Accesso concluso" con la data e come farlo riaprire, senza pulsante). team v1.3 17/12/2026 (v1.3: sulla scheda del cliente il pulsante "Segui il tuo evento", verso la pagina del cliente di prova). team v1.2 16/12/2026 (v1.2: sulla scheda del collaboratore il pulsante "Apri la dashboard", che apre la dashboard di prova in modalita' collaboratore con il suo codice personale). team v1.1 15/12/2026: copia di area-personale v4.9 (con occhiolino). In piu': dopo l'accesso chiede al server gli accessi del team collegati all'email (membro_miei_accessi) e li mostra come schede "Team di ..." con gli eventi affidati (membro_eventi); chi e' solo membro di un team non vede piu' "Nessun acquisto trovato". La dashboard Agenzia apre la copia di prova (agenzia-dashboard-team-prova.html). Il resto e' identico. -->
 <!-- EventsFun | Area Personale | v5.0 17/12/2026: nel campo Nuova password il suggerimento dice "Minimo 8 caratteri" (come il controllo della pagina e Supabase). v4.9 15/12/2026: occhiolino nei campi password (accesso e cambio password) per vedere o nascondere quello che si scrive. v4.8 31/10/2026: titolo della pagina senza doppio trattino. v4.7 31/10/2026: i pacchetti messi in pausa o bloccati dal gestionale compaiono come "Sospeso", senza accesso alla dashboard; v4.6 meta noindex (pagina privata); v4.5 disdetta programmata dal portale Stripe (stato "Disdetta programmata" con data di fine), letta da orders.subscription_cancel_at scritta da stripe-webhook v13 (base: v4.4 regola di fine abbonamento Agenzia + stato pagamento non riuscito + collegamento ai dettagli (base: v4.3 Supabase Auth, Punto Info, avviso dopo il pagamento, recupero password, data di rinnovo solo se futura) -->
 <html lang="it">
 <head>
@@ -74,6 +75,13 @@ body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);min
 @keyframes spin{to{transform:rotate(360deg)}}
 .topbar-user{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:10px}
 .topbar-user p{font-size:14px;color:var(--text-muted)}
+.team-up{margin-top:16px;padding:16px 18px;border-radius:10px;background:rgba(168,130,201,0.07);border:1px solid rgba(168,130,201,0.25)}
+.team-up-t{font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px}
+.team-up-d{font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:8px}
+.team-up-btns{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px}
+.btn-team{display:inline-block;padding:11px 18px;border-radius:9px;background:rgba(168,130,201,0.16);border:1px solid rgba(168,130,201,0.45);color:#d4c0ea;font-size:13px;font-weight:700;text-decoration:none}
+.btn-team:hover{background:rgba(168,130,201,0.26)}
+.team-up-link{font-size:12px;color:var(--gold);text-decoration:underline}
 .upgrade-link{display:block;text-align:center;margin-top:12px;font-size:12px;color:var(--text-dim);text-decoration:none;padding:9px;border-radius:7px;border:1px solid var(--border);transition:all .2s}
 .upgrade-link:hover{border-color:rgba(201,169,110,0.4);color:var(--gold);background:rgba(201,169,110,0.05)}
 .upgrade-link strong{color:var(--gold)}
@@ -287,7 +295,12 @@ async function loadDashboards(){
   var area=document.getElementById('resultArea');
   area.innerHTML='<div class="card"><div class="loading"><div class="spinner"></div><p style="font-size:13px;color:var(--text-muted)">Carico le tue dashboard...</p></div></div>';
   try{
-    var orders=await sbGet('orders',{email:currentEmail},'id,piano,nome,subscription_status,subscription_expires_at,subscription_renews_at,subscription_cancel_at,created_at,sospeso_tipo',accessToken);
+    var orders=await sbGet('orders',{email:currentEmail},'id,piano,nome,subscription_status,subscription_expires_at,subscription_renews_at,subscription_cancel_at,created_at,sospeso_tipo,team,subscription_id',accessToken);
+    var teamHtml=await teamSchede();
+    if((!orders||!orders.length)&&teamHtml){
+      area.innerHTML='<div class="topbar-user"><p>Ciao'+(teamNomeUtente?', <strong style="color:var(--text)">'+teamEsc(teamNomeUtente)+'</strong>':'')+'</p><div style="display:flex;gap:8px;align-items:center"><button class="link-btn" onclick="doLogout()">Esci</button></div></div>'+teamHtml;
+      return;
+    }
     if(!orders||!orders.length){
       area.innerHTML='<div class="card"><p style="text-align:center;color:var(--text-muted);font-size:14px">Nessun acquisto trovato con questa email.</p><div style="text-align:center;margin-top:14px"><button class="link-btn" onclick="doLogout()">Esci</button></div></div>';
       return;
@@ -300,14 +313,14 @@ async function loadDashboards(){
       var order=orders[i];var piano=order.piano||'base';var token=null;
       try{var acts=await sbGet('activations',{order_id:order.id},'token',accessToken);if(acts&&acts.length)token=acts[0].token;}catch(e){}
       if(!token){
-        html+=cardWrap(piano,'<div class="status-line"><span class="dot dot-gray"></span><span style="color:var(--text-dim)">Attivazione in corso</span></div><div class="plan-info">Acquisto registrato. Ricarica tra poco.</div>');
+        html+=cardWrap(piano,'<div class="status-line"><span class="dot dot-gray"></span><span style="color:var(--text-dim)">Attivazione in corso</span></div><div class="plan-info">Acquisto registrato. Ricarica tra poco.</div>',order.team===true);
         continue;
       }
       var dashUrl=DASH_FILE[piano]+'?token='+token;
       /* v4.7 -- account in pausa o bloccato dal gestionale: nessun accesso alla dashboard */
-      if(order.sospeso_tipo){html+=cardWrap(piano,renderSospeso());continue;}
+      if(order.sospeso_tipo){html+=cardWrap(piano,renderSospeso(),order.team===true);continue;}
       if(piano==='agenzia'){
-        html+=cardWrap(piano,renderAgenzia(order,dashUrl));
+        html+=cardWrap(piano,renderAgenzia(order,dashUrl),order.team===true);
       }else if(piano==='info'){
         html+=cardWrap(piano,renderInfo(order,dashUrl));
       }else{
@@ -327,6 +340,7 @@ async function loadDashboards(){
     var hasInfo=orders.some(function(o){return o.piano==='info';});
     if(hasSingleUse&&!hasActiveAgenzia){html+=buildUpsell();}
     else if(hasInfo&&!hasActiveAgenzia){html+=buildUpsellInfo();}
+    html+=teamHtml;
     area.innerHTML=html;
   }catch(e){
     area.innerHTML='<div class="card"><p style="text-align:center;color:var(--red);font-size:14px">Errore nel caricamento. <button class="link-btn" onclick="loadDashboards()">Riprova</button></p></div>';
@@ -339,9 +353,11 @@ function renderSospeso(){
     +'<div class="plan-info">Il tuo account &egrave; momentaneamente sospeso. Per informazioni scrivi a <a href="mailto:info@eventsfun.com" style="color:var(--gold)">info@eventsfun.com</a>.</div>';
 }
 
-function cardWrap(piano,inner){
+function cardWrap(piano,inner,team){
   var titolo=(piano==='info')?PLAN_LABEL[piano]:('Pacchetto '+PLAN_LABEL[piano]);
   var etichetta=(piano==='info')?'PUNTO INFO':piano.toUpperCase();
+  /* team v1.6 -- abbonamento Agenzia con Team */
+  if(team&&piano==='agenzia'){titolo='Pacchetto Agenzia Team';etichetta='AGENZIA TEAM';}
   return '<div class="plan-card"><div class="plan-card-head"><span class="plan-name">'+titolo+'</span><span class="plan-badge badge-'+piano+'">'+etichetta+'</span></div>'+inner+'</div>';
 }
 
@@ -402,6 +418,14 @@ function fineConservazione(order){
   return fine;
 }
 
+/* team v1.6 -- Agenzia pagata con Stripe e senza Team: passaggio ad Agenzia Team dal portale dei pagamenti */
+function passaTeamBlock(){
+  return '<div class="team-up"><div class="team-up-t">Lavori in pi&ugrave; persone? Passa ad Agenzia Team</div>'
+    +'<div class="team-up-d">Fino a 5 collaboratori, ognuno con la sua email e la sua password, e decidi tu cosa pu&ograve; fare ognuno. Il passaggio &egrave; immediato, paghi solo la differenza per il periodo in corso e resta tutto com&#39;&egrave;: eventi, iscritti e clienti.</div>'
+    +'<div class="team-up-d">Nel portale dei pagamenti cambia il piano e scegli <strong>Agenzia Team</strong>. Se il tuo abbonamento &egrave; annuale, scegli Agenzia Team annuale.</div>'
+    +'<div class="team-up-btns"><a href="'+PORTAL_URL+'" target="_blank" rel="noopener" class="btn-team">Passa a Team &rarr;</a><a href="guida.html#passa-team" target="_blank" rel="noopener" class="team-up-link">Come funziona</a></div></div>';
+}
+
 function renderAgenzia(order,dashUrl){
   var state=agenziaState(order);
   if(state==='active'){
@@ -409,7 +433,8 @@ function renderAgenzia(order,dashUrl){
     return '<div class="status-line"><span class="dot dot-green"></span><span style="color:var(--green)">Abbonamento attivo</span></div>'
       +'<div class="plan-info">Eventi illimitati. Gestisci tutto dalla tua dashboard.'+rinnovo+'</div>'
       +'<a href="'+dashUrl+'" class="btn-dashboard">Accedi alla Dashboard Agenzia →</a>'
-      +'<a href="'+PORTAL_URL+'" target="_blank" class="upgrade-link">Gestisci abbonamento, metodo di pagamento o cambio piano →</a>';
+      +'<a href="'+PORTAL_URL+'" target="_blank" class="upgrade-link">Gestisci abbonamento, metodo di pagamento o cambio piano →</a>'
+      +((order.subscription_id&&order.team!==true)?passaTeamBlock():'');
   }
   if(state==='payment_issue'){
     return renderPaymentIssue(dashUrl,'Agenzia');
@@ -659,6 +684,57 @@ function doLogout(){
   document.getElementById('loginCard').style.display='block';
   hideAlert();
   updateBuyNotice();
+}
+
+/* ============================================================
+   TEAM (ambiente di prova): accessi come collaboratore o cliente di un'agenzia
+   ============================================================ */
+var teamNomeUtente='';
+function teamEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+async function teamPost(nome,headers){
+  var r=await fetch(SB_URL+'/rest/v1/rpc/'+nome,{method:'POST',headers:headers,body:'{}'});
+  if(!r.ok)throw new Error('rpc');
+  return r.json();
+}
+async function teamSchede(){
+  teamNomeUtente='';
+  var accessi=[];
+  try{accessi=await teamPost('membro_miei_accessi',sbH(accessToken))||[];}catch(e){accessi=[];}
+  if(!accessi.length)return '';
+  var out='';
+  for(var i=0;i<accessi.length;i++){
+    var a=accessi[i];
+    if(!teamNomeUtente&&a.nome)teamNomeUtente=a.nome;
+    var ag=teamEsc(a.agenzia||'la tua agenzia');
+    if(a.chiuso){
+      out+='<div class="plan-card"><div class="plan-card-head"><span class="plan-name">I tuoi eventi con '+ag+'</span><span class="plan-badge badge-agenzia">CLIENTE</span></div>'
+        +'<div class="status-line"><span class="dot dot-gray"></span><span style="color:var(--text-dim)">Accesso concluso</span></div>'
+        +'<div class="plan-info">Il tuo accesso si &egrave; chiuso'+(a.chiuso_il?' il '+isoToIt(a.chiuso_il):'')+', 30 giorni dopo l&#39;evento. Se ti serve ancora, chiedi a '+ag+' di riaprirlo.</div>'
+        +'</div>';
+      continue;
+    }
+    var h=sbH(accessToken);h['x-ef-token']=a.token;
+    var evs=null;
+    try{evs=await teamPost('membro_eventi',h);}catch(e){evs=null;}
+    var cliente=a.ruolo==='cliente';
+    var lista;
+    if(evs===null){lista='<div class="plan-info">Non riesco a leggere gli eventi in questo momento. <button class="link-btn" onclick="loadDashboards()">Riprova</button></div>';}
+    else if(!evs.length){lista='<div class="plan-info">'+(cliente?'Per ora non ti &egrave; stato assegnato nessun evento da seguire.':'Per ora non ti &egrave; stato affidato nessun evento.')+'</div>';}
+    else{
+      lista='<div class="plan-info" style="margin-bottom:8px">'+(cliente?'Eventi che puoi seguire:':'Eventi affidati a te:')+'</div><ul style="list-style:none;margin:0 0 16px;padding:0">';
+      evs.forEach(function(e){lista+='<li style="font-size:13px;line-height:1.6;padding:6px 0;border-bottom:1px solid var(--border)"><strong style="color:var(--text)">'+teamEsc(e.nome||'')+'</strong>'+(e.data_iso?' <span style="color:var(--text-dim)">'+isoToIt(e.data_iso)+'</span>':'')+'</li>';});
+      lista+='</ul>';
+    }
+    out+='<div class="plan-card"><div class="plan-card-head"><span class="plan-name">'+(cliente?'I tuoi eventi con '+ag:'Team di '+teamEsc(a.agenzia||'un\'agenzia'))+'</span><span class="plan-badge badge-agenzia">'+(cliente?'CLIENTE':'COLLABORATORE')+'</span></div>'
+      +'<div class="status-line"><span class="dot dot-green"></span><span style="color:var(--green)">Accesso attivo</span></div>'
+      +'<div class="plan-info">'+(cliente?'Puoi seguire l\'andamento dei tuoi eventi: iscrizioni, posti disponibili e presenze.':'Gestisci gli eventi che l\'agenzia ti affida, con i permessi che ha scelto per te.')+'</div>'
+      +lista
+      +(cliente
+        ?(evs&&evs.length?'<a href="evento-cliente.html?membro='+encodeURIComponent(a.token)+'" class="btn-dashboard">Segui il tuo evento &rarr;</a>':'')
+        :'<a href="agenzia-dashboard.html?membro='+encodeURIComponent(a.token)+'" class="btn-dashboard">Apri la dashboard &rarr;</a>')
+      +'</div>';
+  }
+  return out;
 }
 
 (function(){
