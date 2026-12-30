@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- EventsFun | Pagina per agenzie e organizzatori professionisti | v1.3 20/12/2026: Agenzia Team e accesso del cliente: due schede tra le funzioni (Accesso per i tuoi clienti, Lavora in squadra), frase ed etichetta nel valore per i clienti, tre video nuovi (Accesso del cliente, Il tuo team, Lavorare come collaboratore: cinque in tutto, l'ultimo al centro sul computer), sezione "I piani Agenzia" con la scheda Agenzia Team accanto alla scheda Agenzia (stesso interruttore mensile/annuale per prezzi e link di tutte e due), riga "Hai gia' l'Agenzia? Passa a Team", due domande frequenti. v1.2 11/12/2026: scritte della prima schermata piu' leggibili (sottotitolo e riga sotto i pulsanti piu' chiari e con ombra netta, titolo con ombra piu' corta per bordi nitidi; sul telefono velo piu' scuro dietro testo e pulsanti). v1.1 11/12/2026: foto di apertura piu' visibile (velo piu' leggero, zona scura solo dietro il testo, inquadratura spostata in basso per mostrare il banco con il tablet) e titolo piu' compatto (due righe su computer). v1.0 11/12/2026: prima versione. Testi approvati da Gio l'11/12/2026 (documento "Pagina per le agenzie: struttura e testi"). Foto di apertura creata con Figma AI (agenzie-bg.webp e agenzie-bg-mobile.webp). Misurata da misura.js v2 come pagina "agenzie" (agenzie_vista, clic_demo, clic_acquisto); i link della home arrivano con ?via=home. -->
+<!-- EventsFun | Pagina per agenzie e organizzatori professionisti | v1.4 30/12/2026: sezione "Un valore in piu' da offrire ai tuoi clienti" rifatta: il paragrafo unico e le etichette diventano tre blocchi (pagina dell'evento, email agli iscritti, accesso del cliente) con schermate vere del prodotto e una voce per ogni caratteristica, piu' il riquadro "I contatti restano tuoi". Schermate con dati inventati: agenzie-pagina-evento.webp, agenzie-sponsor.webp, agenzie-email.webp, agenzie-vista-cliente.webp. v1.3 20/12/2026: Agenzia Team e accesso del cliente: due schede tra le funzioni (Accesso per i tuoi clienti, Lavora in squadra), frase ed etichetta nel valore per i clienti, tre video nuovi (Accesso del cliente, Il tuo team, Lavorare come collaboratore: cinque in tutto, l'ultimo al centro sul computer), sezione "I piani Agenzia" con la scheda Agenzia Team accanto alla scheda Agenzia (stesso interruttore mensile/annuale per prezzi e link di tutte e due), riga "Hai gia' l'Agenzia? Passa a Team", due domande frequenti. v1.2 11/12/2026: scritte della prima schermata piu' leggibili (sottotitolo e riga sotto i pulsanti piu' chiari e con ombra netta, titolo con ombra piu' corta per bordi nitidi; sul telefono velo piu' scuro dietro testo e pulsanti). v1.1 11/12/2026: foto di apertura piu' visibile (velo piu' leggero, zona scura solo dietro il testo, inquadratura spostata in basso per mostrare il banco con il tablet) e titolo piu' compatto (due righe su computer). v1.0 11/12/2026: prima versione. Testi approvati da Gio l'11/12/2026 (documento "Pagina per le agenzie: struttura e testi"). Foto di apertura creata con Figma AI (agenzie-bg.webp e agenzie-bg-mobile.webp). Misurata da misura.js v2 come pagina "agenzie" (agenzie_vista, clic_demo, clic_acquisto); i link della home arrivano con ?via=home. -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
@@ -107,10 +107,30 @@ h1 em{font-style:normal;color:var(--gold)}
 .feat p{font-size:14px;line-height:1.7;color:var(--text-muted)}
 
 /* VALORE PER I CLIENTI */
-.valore{max-width:760px;margin:0 auto;text-align:center}
-.valore p{font-size:17px;line-height:1.75;color:var(--text-muted);max-width:640px;margin:0 auto;font-weight:300}
-.valore-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
-.valore-tags span{font-size:13px;font-weight:600;color:var(--gold);border:1px solid rgba(201,169,110,0.3);border-radius:999px;padding:9px 18px}
+.vr{display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-areas:"fig ." "fig head" "fig list" "fig .";grid-template-rows:1fr auto auto 1fr;column-gap:72px;margin-top:88px}
+.sec-head + .vr{margin-top:0}
+.vr-dx{grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:". fig" "head fig" "list fig" ". fig"}
+.vr-fig{grid-area:fig;align-self:center;margin:0}
+.vr-fig img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid rgba(201,169,110,0.32);box-shadow:0 24px 60px rgba(0,0,0,0.5)}
+.vr-fig img + img{margin-top:14px;border-radius:14px}
+.vr-fig figcaption{margin-top:14px;font-size:12px;line-height:1.5;color:var(--text-dim);text-align:center}
+.vr-head{grid-area:head;margin-bottom:30px}
+.vr-lbl{font-size:13px;font-weight:600;color:var(--gold);margin-bottom:10px}
+.vr-head h3{font-family:'Syne',sans-serif;font-size:clamp(23px,2.7vw,31px);font-weight:800;letter-spacing:-.6px;line-height:1.2}
+.vr-list{grid-area:list}
+.vr-voce{display:flex;align-items:flex-start;gap:18px;padding:20px 0;border-top:1px solid var(--border)}
+.vr-ico{width:44px;height:44px;border-radius:11px;background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.28);display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0}
+.vr-ico svg{width:22px;height:22px}
+.vr-voce h4{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;letter-spacing:-.3px;line-height:1.3;margin-bottom:6px}
+.vr-voce p{font-size:15px;line-height:1.65;color:var(--text-muted)}
+.vr-video{display:inline-flex;align-items:center;gap:10px;margin-top:10px;padding:13px 22px;border-radius:10px;border:1px solid rgba(201,169,110,0.45);background:transparent;color:var(--text);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s}
+.vr-video:hover{background:rgba(201,169,110,0.1);border-color:var(--gold)}
+.vr-video:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.vr-dati{display:flex;align-items:center;gap:28px;margin-top:88px;padding:36px 40px;border:1px solid rgba(201,169,110,0.4);border-radius:18px;background:linear-gradient(135deg,rgba(201,169,110,0.1),rgba(201,169,110,0.02))}
+.vr-dati .vr-ico{width:64px;height:64px;border-radius:16px}
+.vr-dati .vr-ico svg{width:32px;height:32px}
+.vr-dati h3{font-family:'Syne',sans-serif;font-size:clamp(21px,2.4vw,27px);font-weight:800;letter-spacing:-.5px;line-height:1.2;margin-bottom:8px}
+.vr-dati p{font-size:16px;line-height:1.65;color:var(--text-muted)}
 
 /* VIDEO */
 .vtut-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:760px;margin:0 auto}
@@ -206,6 +226,11 @@ footer{padding:44px 40px;border-top:1px solid var(--border);position:relative;z-
   .vtut-grid{grid-template-columns:1fr;max-width:460px}
   .vtut-grid > .vtut-card:last-child:nth-child(odd){width:auto;justify-self:stretch}
   .plans{grid-template-columns:minmax(0,460px);gap:40px}
+  .vr,.vr-dx{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "fig" "list";grid-template-rows:auto;max-width:520px;margin:76px auto 0}
+  .vr-head{margin-bottom:26px}
+  .vr-fig{width:100%;max-width:340px;justify-self:center;margin-bottom:26px}
+  .vr-list .vr-voce:first-child{border-top:none}
+  .vr-dati{flex-direction:column;align-items:flex-start;gap:20px;max-width:520px;margin:64px auto 0;padding:28px 24px}
 }
 @media(max-width:768px){
   nav{padding:0 16px}
@@ -355,15 +380,44 @@ footer{padding:44px 40px;border-top:1px solid var(--border);position:relative;z-
 
 <!-- 4. UN SERVIZIO IN PIU' PER I TUOI CLIENTI -->
 <section class="sec">
-  <div class="valore">
-    <div class="section-label">Per i tuoi clienti</div>
-    <h2 class="section-title">Un valore in più da offrire ai tuoi clienti</h2>
-    <p>Ogni evento ha la sua pagina con modulo di iscrizione, QR code da mettere in locandina e sponsor con logo e link. Gli iscritti ricevono conferma e promemoria in automatico. Le email agli iscritti partono con il tuo nome e senza il logo EventsFun, e chi risponde scrive a te. E i dati restano tuoi: nessun marketplace, nessun intermediario. Con l'accesso del cliente, chi ti ha commissionato l'evento segue iscrizioni e presenze in tempo reale, senza doverti chiedere i numeri.</p>
-    <div class="valore-tags">
-      <span>Pagina e QR per ogni evento</span>
-      <span>Conferme e promemoria automatici</span>
-      <span>I clienti seguono il loro evento</span>
-      <span>I contatti restano tuoi</span>
+  <div class="sec-inner">
+    <div class="sec-head">
+      <div class="section-label">Per i tuoi clienti</div>
+      <h2 class="section-title">Un valore in più da offrire ai tuoi clienti</h2>
+      <p class="section-sub">Chi ti affida un evento riceve un servizio completo: una pagina dedicata, iscritti sempre informati e i numeri da seguire quando vuole.</p>
+    </div>
+    <div class="vr">
+      <div class="vr-head"><div class="vr-lbl">La pagina dell'evento</div><h3>Una pagina dedicata a ogni evento</h3></div>
+      <figure class="vr-fig"><img src="agenzie-pagina-evento.webp" alt="Pagina di un evento di esempio sul telefono, con foto, data, luogo, posti disponibili e modulo di iscrizione" width="680" height="1214" loading="lazy"><img src="agenzie-sponsor.webp" alt="Sponsor di esempio in fondo alla pagina, con logo e nome" width="680" height="195" loading="lazy"><figcaption>La pagina di un evento di esempio e, sotto, i suoi sponsor</figcaption></figure>
+      <div class="vr-list">
+        <div class="vr-voce"><span class="vr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span><div><h4>Modulo di iscrizione</h4><p>Si compila in poco tempo, anche dal telefono, senza app e senza creare un account. Puoi aggiungere i campi che ti servono.</p></div></div>
+        <div class="vr-voce"><span class="vr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2"/><path d="M14 14h2.5v2.5M20.5 14v.01M18 18.5v2M14 20.5h.01M20.5 18v2.5h-2"/></svg></span><div><h4>QR code per la locandina</h4><p>Lo scarichi già pronto e lo metti su locandine, inviti e volantini. Chi lo inquadra arriva subito alla pagina.</p></div></div>
+        <div class="vr-voce"><span class="vr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 20.5l5-2.6 5 2.6-1.5-7"/></svg></span><div><h4>Sponsor in evidenza</h4><p>Logo, nome e link al sito di chi sostiene l'evento: uno spazio in più che il tuo cliente può offrire ai suoi sponsor.</p></div></div>
+      </div>
+    </div>
+    <div class="vr vr-dx">
+      <div class="vr-head"><div class="vr-lbl">Le email agli iscritti</div><h3>Le email partono da sole, con il tuo nome</h3></div>
+      <figure class="vr-fig"><img src="agenzie-email.webp" alt="Email di conferma di esempio: Iscrizione confermata, con data, ora e luogo dell'evento" width="680" height="775" loading="lazy"><figcaption>L'email di conferma che riceve chi si iscrive</figcaption></figure>
+      <div class="vr-list">
+        <div class="vr-voce"><span class="vr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><div><h4>Conferma immediata</h4><p>Chi si iscrive riceve subito l'email con data, ora e luogo dell'evento.</p></div></div>
+        <div class="vr-voce"><span class="vr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></svg></span><div><h4>Promemoria automatici</h4><p>Una settimana prima e il giorno prima dell'evento. Partono senza che tu debba attivare niente.</p></div></div>
+        <div class="vr-voce"><span class="vr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><div><h4>Il tuo nome come mittente</h4><p>Nella casella degli iscritti compare il nome della tua agenzia, seguito da &quot;tramite EventsFun&quot;. Nell'email non c'è il logo EventsFun.</p></div></div>
+        <div class="vr-voce"><span class="vr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6L4 11.5 9.5 17"/><path d="M4 11.5h9.5a6.5 6.5 0 0 1 6.5 6.5v.5"/></svg></span><div><h4>Le risposte arrivano a te</h4><p>Chi risponde scrive all'indirizzo che hai indicato come contatto dell'evento.</p></div></div>
+      </div>
+    </div>
+    <div class="vr">
+      <div class="vr-head"><div class="vr-lbl">L'accesso del cliente</div><h3>Il tuo cliente segue il suo evento</h3></div>
+      <figure class="vr-fig"><img src="agenzie-vista-cliente.webp" alt="Pagina del cliente in sola lettura per un evento di esempio: 168 iscrizioni, 82 posti rimasti su 250" width="680" height="1151" loading="lazy"><figcaption>Quello che vede il cliente, con i dati di un evento di esempio</figcaption></figure>
+      <div class="vr-list">
+        <div class="vr-voce"><span class="vr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5h16"/><path d="M5 15l4.5-4.5 3.5 3L19.5 7"/><path d="M15.5 7h4v4"/></svg></span><div><h4>Numeri sempre aggiornati</h4><p>Iscrizioni, posti rimasti e presenze in una pagina che si aggiorna da sola ogni 2 minuti.</p></div></div>
+        <div class="vr-voce"><span class="vr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.6a8 8 0 1 1 15.1-3.9z"/><path d="M9 11.7l2.2 2.2 4-4.2"/></svg></span><div><h4>Meno telefonate per te</h4><p>Il cliente trova i numeri quando vuole, senza doverli chiedere a te.</p></div></div>
+        <div class="vr-voce"><span class="vr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><div><h4>Decidi tu cosa vede</h4><p>Il suo accesso è in sola lettura. Nomi e contatti degli iscritti li vede solo se glieli mostri tu.</p></div></div>
+        <button type="button" class="vr-video" data-vtut="accesso-cliente" data-tit="Accesso del cliente"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="#C9A96E"/></svg>Guarda il video, 1:59</button>
+      </div>
+    </div>
+    <div class="vr-dati">
+      <span class="vr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12l2.3 2.3 4.2-4.4"/></svg></span>
+      <div><h3>I contatti restano tuoi</h3><p>I dati degli iscritti sono tuoi e li gestisci tu: nessun marketplace, nessun intermediario. Li esporti in CSV quando ti servono.</p></div>
     </div>
   </div>
 </section>
@@ -673,7 +727,7 @@ footer{padding:44px 40px;border-top:1px solid var(--border);position:relative;z-
 })();
 </script>
 
-<div style="position:fixed;bottom:6px;right:8px;font-size:9px;color:rgba(255,255,255,0.18);font-family:monospace;z-index:9999;pointer-events:none">v1.3</div>
+<div style="position:fixed;bottom:6px;right:8px;font-size:9px;color:rgba(255,255,255,0.18);font-family:monospace;z-index:9999;pointer-events:none">v1.4</div>
 <script src="/misura.js" defer></script>
 </body>
 </html>
