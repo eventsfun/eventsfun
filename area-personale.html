@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- EventsFun | Area Personale | v5.2 01/01/2027: nuova password con almeno 8 caratteri, lettere e numeri (come Supabase), consiglio sotto i campi e messaggio chiaro se Supabase la rifiuta; dopo "Password dimenticata" si dice che il link vale 1 ora. -->
 <!-- EventsFun | Area Personale | v5.1 24/12/2026: Agenzia Team e accesso del cliente. Pagina definitiva dalla copia di prova team v1.6: schede "Team di ..." e "I tuoi eventi con ..." per collaboratori e clienti, "Pacchetto Agenzia Team", riquadro "Passa a Team", link alla dashboard e alla pagina del cliente vere. Storia della copia di prova: team v1.6 19/12/2026 (v1.6: sulla scheda di un abbonamento Agenzia attivo pagato con Stripe e senza Team, il riquadro "Passa ad Agenzia Team" con il pulsante Passa a Team verso il portale dei pagamenti e Come funziona verso guida.html#passa-team; gli acquisti con Team si chiamano "Pacchetto Agenzia Team" con l'etichetta AGENZIA TEAM; gli acquisti si leggono anche con team e subscription_id). team v1.5 17/12/2026 (v1.5: nel campo Nuova password del Mio account il suggerimento dice "Minimo 8 caratteri" (prima 6), come il controllo che gia' chiede almeno 8). team v1.4 17/12/2026 (v1.4: la scheda del cliente si chiama "I tuoi eventi con ..." e non nomina il team, perche' il cliente puo' avere l'accesso anche da un'agenzia senza il pacchetto Team; se l'accesso del cliente si e' chiuso (30 giorni dopo l'evento) la scheda dice "Accesso concluso" con la data e come farlo riaprire, senza pulsante). team v1.3 17/12/2026 (v1.3: sulla scheda del cliente il pulsante "Segui il tuo evento", verso la pagina del cliente di prova). team v1.2 16/12/2026 (v1.2: sulla scheda del collaboratore il pulsante "Apri la dashboard", che apre la dashboard di prova in modalita' collaboratore con il suo codice personale). team v1.1 15/12/2026: copia di area-personale v4.9 (con occhiolino). In piu': dopo l'accesso chiede al server gli accessi del team collegati all'email (membro_miei_accessi) e li mostra come schede "Team di ..." con gli eventi affidati (membro_eventi); chi e' solo membro di un team non vede piu' "Nessun acquisto trovato". La dashboard Agenzia apre la copia di prova (agenzia-dashboard-team-prova.html). Il resto e' identico. -->
 <!-- EventsFun | Area Personale | v5.0 17/12/2026: nel campo Nuova password il suggerimento dice "Minimo 8 caratteri" (come il controllo della pagina e Supabase). v4.9 15/12/2026: occhiolino nei campi password (accesso e cambio password) per vedere o nascondere quello che si scrive. v4.8 31/10/2026: titolo della pagina senza doppio trattino. v4.7 31/10/2026: i pacchetti messi in pausa o bloccati dal gestionale compaiono come "Sospeso", senza accesso alla dashboard; v4.6 meta noindex (pagina privata); v4.5 disdetta programmata dal portale Stripe (stato "Disdetta programmata" con data di fine), letta da orders.subscription_cancel_at scritta da stripe-webhook v13 (base: v4.4 regola di fine abbonamento Agenzia + stato pagamento non riuscito + collegamento ai dettagli (base: v4.3 Supabase Auth, Punto Info, avviso dopo il pagamento, recupero password, data di rinnovo solo se futura) -->
 <html lang="it">
@@ -184,12 +185,13 @@ body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);min
     <div class="acc-section-title">Password</div>
     <div class="acc-row">
       <label>Nuova password</label>
-      <input type="password" id="accNewPwd" placeholder="Minimo 8 caratteri">
+      <input type="password" id="accNewPwd" placeholder="Minimo 8 caratteri, lettere e numeri">
     </div>
     <div class="acc-row">
       <label>Conferma password</label>
       <input type="password" id="accConfPwd" placeholder="Ripeti la password">
     </div>
+    <p style="font-size:12px;color:var(--text-muted);line-height:1.6;margin:-4px 0 14px">Almeno 8 caratteri, con lettere e numeri. Consiglio: pi&ugrave; &egrave; lunga meglio &egrave;, puoi usare anche una frase di pi&ugrave; parole. Non usare la stessa password di altri siti.</p>
     <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
       <button class="btn-acc-save" id="accSavePwd" onclick="savePassword()">Cambia password</button>
     </div>
@@ -284,7 +286,7 @@ async function forgotPwd(){
   if(!email||!email.includes('@')){showAlert('Inserisci prima la tua email, poi clicca "Password dimenticata".');return;}
   try{
     await authReset(email);
-    showAlert('Se l\'email corrisponde a un account, ti abbiamo inviato il link per reimpostare la password. Controlla anche la cartella spam.','ok');
+    showAlert('Se l\'email corrisponde a un account, ti abbiamo inviato il link per reimpostare la password. Il link vale 1 ora. Controlla anche la cartella spam.','ok');
   }catch(e){
     if(e.message==='TROPPE_RICHIESTE'){showAlert('Hai già chiesto un link da poco. Attendi un minuto e riprova.');}
     else{showAlert('Errore nell\'invio. Riprova.');}
@@ -656,7 +658,7 @@ async function saveProfile(){
 async function savePassword(){
   var pwd = document.getElementById('accNewPwd').value;
   var conf = document.getElementById('accConfPwd').value;
-  if(!pwd || pwd.length < 8){ showAccErr('La password deve essere di almeno 8 caratteri.'); return; }
+  if(!pwd || pwd.length < 8 || !/[A-Za-z]/.test(pwd) || !/[0-9]/.test(pwd)){ showAccErr('La password deve avere almeno 8 caratteri, con lettere e numeri.'); return; }
   if(pwd !== conf){ showAccErr('Le due password non coincidono.'); return; }
   var btn = document.getElementById('accSavePwd');
   btn.disabled = true; btn.textContent = 'Salvo...';
@@ -666,7 +668,13 @@ async function savePassword(){
       headers: sbH(accessToken),
       body: JSON.stringify({ password: pwd })
     });
-    if(!r.ok) throw new Error('Errore aggiornamento password');
+    if(!r.ok){
+      var dErr = {}; try { dErr = await r.json(); } catch(x) {}
+      var cod = ((dErr.error_code || dErr.code || '') + ' ' + (dErr.msg || dErr.message || '')).toLowerCase();
+      if(cod.indexOf('weak') >= 0){ showAccErr('Password troppo debole: usa almeno 8 caratteri, con lettere e numeri.'); btn.disabled = false; btn.textContent = 'Cambia password'; return; }
+      if(cod.indexOf('same_password') >= 0 || cod.indexOf('different from the old') >= 0){ showAccErr('Questa è già la tua password attuale: scegline una diversa.'); btn.disabled = false; btn.textContent = 'Cambia password'; return; }
+      throw new Error('Errore aggiornamento password');
+    }
     document.getElementById('accNewPwd').value = '';
     document.getElementById('accConfPwd').value = '';
     showAccOk('Password aggiornata correttamente.');
